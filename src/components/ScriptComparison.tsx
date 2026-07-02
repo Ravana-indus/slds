@@ -1,26 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { useLanguage, type Language } from "@/components/LanguageContext";
 import { scriptComparisonMobile, type ScriptSizeRow } from "@/data/scriptComparison";
 
-const COLUMNS: { code: Language; label: string; sample: string; px: (r: ScriptSizeRow) => number }[] = [
+const COLUMNS: { code: string; label: string; sample: string; px: (r: ScriptSizeRow) => number }[] = [
   { code: "en", label: "English", sample: "Aa", px: (r) => r.en },
   { code: "si", label: "Sinhala", sample: "අආ", px: (r) => r.si },
   { code: "ta", label: "Tamil", sample: "அஆ", px: (r) => r.ta },
 ];
 
-function Cell({ row, col, active }: { row: ScriptSizeRow; col: (typeof COLUMNS)[number]; active: boolean }) {
+function Cell({ row, col }: { row: ScriptSizeRow; col: (typeof COLUMNS)[number] }) {
   const px = col.px(row);
   const delta = px - row.en;
   return (
-    <div
-      className={`flex flex-col items-center gap-2 rounded-[var(--radius-lg)] border p-4 text-center transition-colors ${
-        active
-          ? "border-[var(--gold-500)] bg-[var(--gold-50)] ring-1 ring-[var(--gold-500)]"
-          : "border-[var(--color-border-decorative)] bg-[var(--color-surface-card)]"
-      }`}
-    >
+    <div className="flex flex-col items-center gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border-decorative)] bg-[var(--color-surface-card)] p-4 text-center transition-colors">
       <span className="leading-none text-[var(--color-text-primary)]" style={{ fontSize: `${px}px` }}>
         {col.sample}
       </span>
@@ -37,7 +30,6 @@ function Cell({ row, col, active }: { row: ScriptSizeRow; col: (typeof COLUMNS)[
 }
 
 export function ScriptComparison() {
-  const { language } = useLanguage();
   const [showFull, setShowFull] = useState(false);
 
   const rows = scriptComparisonMobile.filter((r) => showFull || r.featured);
@@ -53,7 +45,7 @@ export function ScriptComparison() {
             </div>
             <div className="grid grid-cols-3 gap-3">
               {COLUMNS.map((col) => (
-                <Cell key={col.code} row={row} col={col} active={language === col.code} />
+                <Cell key={col.code} row={row} col={col} />
               ))}
             </div>
           </div>

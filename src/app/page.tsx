@@ -136,8 +136,8 @@ export default function Home() {
           <h2 className="text-2xl font-bold">This is milestone one: Foundations</h2>
           <p className="mx-auto mt-3 max-w-2xl text-[var(--neutral-300)]">
             Colour, typography, spacing, elevation, shape, motion and accessibility are documented in
-            full. Component pages are placeholders today — live specs, variants and usage guidance
-            ship as each component is designed.
+            full. Component pages present the current Alpha specifications, variants, usage guidance,
+            and implementation references as they complete design and engineering review.
           </p>
         </div>
       </section>

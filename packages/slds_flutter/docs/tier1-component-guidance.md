@@ -20,4 +20,4 @@ All Tier 1 components must use `SldsTokenSet` values for color, spacing, radius,
 
 ## Figma Parity Notes
 
-- The Card Figma node generated Inter styles while the Alpha typography variables use Google Sans. Flutter implementation resolves through SLDS typography tokens and tracks this as an open Figma parity question.
+- The Card source node includes Inter styles while the Alpha typography variables specify Google Sans. The Flutter implementation resolves through SLDS typography tokens; final font packaging remains a handoff confirmation item.

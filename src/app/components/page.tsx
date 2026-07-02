@@ -13,9 +13,9 @@ export default function ComponentsPage() {
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--color-text-primary)]">Components</h1>
         <p className="mt-3 text-base leading-7 text-[var(--color-text-secondary)]">
           {componentCounts.total} components catalogued across Mobile, Web, Dashboard, and Websites —{" "}
-          {componentCounts.v1} planned for v1, {componentCounts.postV1} planned for v1.1–v1.2. This
-          milestone ships placeholders: specs, variants and code land per the build order as each
-          component is designed.
+          {componentCounts.v1} planned for v1, {componentCounts.postV1} planned for v1.1–v1.2. The
+          catalogue presents the current Alpha specifications, variants, code references, and
+          implementation status for each component.
         </p>
       </header>
 

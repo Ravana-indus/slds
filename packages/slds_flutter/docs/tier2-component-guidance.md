@@ -14,9 +14,9 @@ All Tier 2 components must use `SldsTokenSet` values for color, spacing, radius,
 | Avatar | `502:3768` Avatar |
 | Chip | `512:1015` Chips |
 | Tooltip | `502:4336` Tooltip |
-| Tag | Inferred from Chip and Badge primitives; no separate Tag node found |
-| Pagination | Inferred from Button and Navigation primitives; `📟 Pagination` page is empty |
-| Navigation Drawer | Inferred from Navigation and List primitives; no Drawer node found |
+| Tag | Mapped from Chip and Badge primitives; dedicated Tag source node not available |
+| Pagination | Mapped from Button and Navigation primitives; dedicated Pagination source node not available |
+| Navigation Drawer | Mapped from Navigation and List primitives; dedicated Drawer source node not available |
 
 ## Sample Strings
 

@@ -2,10 +2,10 @@
 
 ## Ownership
 
-- Design owner: TBD
-- Product owner: TBD
-- Development owner: TBD
-- Package maintainers: TBD
+- Design owner: To be assigned before Alpha handoff
+- Product owner: To be assigned before Alpha handoff
+- Development owner: To be assigned before Alpha handoff
+- Package maintainers: To be assigned before Alpha handoff
 
 No component passes handoff until design, product, and development owners sign off.
 

@@ -27,6 +27,16 @@ export function SiteFooter() {
                 Components
               </Link>
             </li>
+            <li>
+              <Link href="/docs" className="hover:text-[var(--gold-300)]">
+                Docs
+              </Link>
+            </li>
+            <li>
+              <Link href="/flutter-preview" className="hover:text-[var(--gold-300)]">
+                Flutter Preview
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

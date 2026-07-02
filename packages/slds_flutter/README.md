@@ -1,6 +1,6 @@
 # SLDS Flutter
 
-`slds_flutter` is the Flutter package for the SLDS Alpha design system. The accepted Alpha source of truth is the Figma file `SLDS_Alpha v0.1`, accessed through the local Figma Dev Mode MCP server.
+`slds_flutter` is the Flutter package for the SLDS Alpha design system. The authoritative Alpha specification is the `SLDS_Alpha v0.1` Figma design system file, supported by the shared token source in `tokens/slds_alpha.tokens.json`.
 
 ## Tier 1 Components
 
@@ -68,7 +68,7 @@ MaterialApp(
 
 ## Verification Status
 
-Verified locally with Flutter 3.44.4:
+Current verification baseline: Flutter 3.44.4.
 
 - `flutter analyze`
 - `flutter test`

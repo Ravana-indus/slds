@@ -48,8 +48,8 @@ export default function FlutterPreviewPage() {
               SLDS Flutter Preview
             </h1>
             <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--color-text-secondary)]">
-              Live Flutter web build of the SLDS component gallery, generated
-              from <span className="font-medium">packages/slds_flutter/example</span>.
+              Embedded Flutter web preview of the SLDS component gallery, built
+              from the package example application.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

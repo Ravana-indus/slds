@@ -96,7 +96,7 @@ const raw: Omit<ComponentEntry, "slug">[] = [
 
   // Navigation
   { name: "Bottom Tab Bar", category: "Navigation", platforms: ["mobile"], status: "v1", notes: "5 tabs max; active icon Icon/Action (slds-color-gold-700); 48dp touch targets." },
-  { name: "Top Navigation Bar", category: "Navigation", platforms: ["mobile", "web"], status: "v1", notes: "Centred title + back arrow on mobile; logo + links + language switcher on web." },
+  { name: "Top Navigation Bar", category: "Navigation", platforms: ["mobile", "web"], status: "v1", notes: "Centred title + back arrow on mobile; logo + primary links on web." },
   { name: "Drawer / Side Menu", category: "Navigation", platforms: ["mobile"], status: "post-v1", notes: "Secondary or ministry-specific navigation." },
   { name: "Pull-to-Refresh", category: "Navigation", platforms: ["mobile"], status: "v1", notes: "Native gesture pattern." },
   { name: "Mobile Navigation (Hamburger)", category: "Navigation", platforms: ["web", "websites"], status: "v1", notes: "Collapses below 768px on web; full-screen overlay on Websites." },
@@ -111,7 +111,7 @@ const raw: Omit<ComponentEntry, "slug">[] = [
   { name: "Top Header Bar", category: "Navigation", platforms: ["dashboard"], status: "v1", exclusive: true, notes: "Logo, user avatar, notification bell, search." },
   { name: "Pagination", category: "Navigation", platforms: ["web", "dashboard", "websites"], status: "v1", notes: "For data tables and long lists." },
   { name: "In-page Navigation", category: "Navigation", platforms: ["dashboard", "websites"], status: "v1", notes: "Sticky left sidebar ToC on long pages (Websites, v1). Long-form case pages on Dashboard (post-v1)." },
-  { name: "Masthead", category: "Navigation", platforms: ["websites"], status: "v1", exclusive: true, notes: "Gov.lk identity bar; SL coat of arms; language switcher." },
+  { name: "Masthead", category: "Navigation", platforms: ["websites"], status: "v1", exclusive: true, notes: "Gov.lk identity bar; SL coat of arms; primary service links." },
   { name: "Sticky Header", category: "Navigation", platforms: ["websites"], status: "v1", exclusive: true, notes: "Ministry logo + main nav; scrolls to compact." },
   { name: "Main Navigation", category: "Navigation", platforms: ["websites"], status: "v1", exclusive: true, notes: "Horizontal, max 7 top items, dropdown / mega-menu." },
   { name: "Rich Footer", category: "Navigation", platforms: ["websites"], status: "v1", exclusive: true, notes: "Ministry info, service links, social, copyright, accessibility." },

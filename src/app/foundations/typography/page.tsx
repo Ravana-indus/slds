@@ -117,7 +117,7 @@ export default function TypographyPage() {
       >
         <p className="mb-4 text-sm text-[var(--color-text-secondary)]">
           Values are read from the <code className="font-mono text-xs">Typography/Mobile</code> Figma variable
-          collection. Use the language switcher in the header to highlight the active column.
+          collection. All three language columns are shown for comparison.
         </p>
         <ScriptComparison />
       </Section>

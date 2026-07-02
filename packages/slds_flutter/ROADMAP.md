@@ -3,7 +3,7 @@
 ## Alpha 0.1
 
 - Deliver Tier 1 components from the Figma `SLDS_Alpha v0.1` file.
-- Deliver Tier 2 components from the available Figma `SLDS_Alpha v0.1` nodes and document inferred components where nodes are missing.
+- Deliver Tier 2 components from the available Figma `SLDS_Alpha v0.1` nodes and document component mappings where dedicated source nodes are not available.
 - Wire token parity checks, accessibility checks, widget-state tests, and visual regression checks to CI.
 - Capture manual TalkBack and VoiceOver evidence for Button, Input, and Checkbox in English, Sinhala, and Tamil.
 

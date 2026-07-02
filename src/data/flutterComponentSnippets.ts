@@ -242,15 +242,15 @@ Builder(
   },
 )`;
 
-const radio = `var contactMethod = 'sms';
+const radio = `var selectedRadioValue = 'option-en';
 
 Builder(
   builder: (context) {
     final tokens = context.slds;
     const options = [
-      {'value': 'sms-en', 'label': 'SMS updates'},
-      {'value': 'sms-si', 'label': 'SMS යාවත්කාලීන'},
-      {'value': 'sms-ta', 'label': 'SMS புதுப்பிப்புகள்'},
+      {'value': 'option-en', 'label': 'Receive service updates'},
+      {'value': 'option-si', 'label': 'සේවා යාවත්කාලීන ලබා ගන්න'},
+      {'value': 'option-ta', 'label': 'சேவை புதுப்பிப்புகளைப் பெறவும்'},
     ];
 
     return Column(
@@ -259,8 +259,8 @@ Builder(
         for (final option in options) ...[
           SldsRadio<String>(
             value: option['value']!,
-            groupValue: contactMethod,
-            onChanged: (value) => setState(() => contactMethod = value!),
+            groupValue: selectedRadioValue,
+            onChanged: (value) => setState(() => selectedRadioValue = value!),
             label: option['label'],
             semanticLabel: option['label'],
           ),
