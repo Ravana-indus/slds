@@ -126,11 +126,11 @@ export function OtpInput({
         const isFocused = activeIndex === index || forceFocusedIndex === index;
         const cellState = state === "disabled" ? "disabled" : state === "error" ? "error" : isFocused ? "focused" : "default";
         
-        const border = {
-          default: "border border-[#8e949e]",
-          focused: "border-[1.5px] border-[#ffc700]",
-          error: "border-[1.5px] border-[#d32f2f]",
-          disabled: "border border-[#eceef1]",
+        const cellBorder = {
+          default: { width: "1px", color: "var(--color-border-default)" },
+          focused: { width: "1.5px", color: "var(--color-action-primary)" },
+          error: { width: "1.5px", color: "var(--color-border-error)" },
+          disabled: { width: "1px", color: "var(--color-border-disabled)" },
         }[cellState];
         
         const textColor = cellState === "disabled" ? "#b8bdc4" : "#111";
@@ -138,7 +138,13 @@ export function OtpInput({
         return (
           <div
             key={index}
-            className={\`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white \${border} \${sizeStyles}\`}
+            className={\`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] \${sizeStyles}\`}
+            style={{
+              backgroundColor: "#fff",
+              borderColor: cellBorder.color,
+              borderStyle: "solid",
+              borderWidth: cellBorder.width,
+            }}
           >
             <input
               ref={(el) => { inputRefs.current[index] = el; }}
@@ -288,11 +294,11 @@ export function OtpInput({
                 ? "focused"
                 : "default";
 
-        const border = {
-          default: "border border-[#8e949e]",
-          focused: "border-[1.5px] border-[#ffc700]",
-          error: "border-[1.5px] border-[#d32f2f]",
-          disabled: "border border-[#eceef1]",
+        const cellBorder = {
+          default: { width: "1px", color: "var(--color-border-default)" },
+          focused: { width: "1.5px", color: "var(--color-action-primary)" },
+          error: { width: "1.5px", color: "var(--color-border-error)" },
+          disabled: { width: "1px", color: "var(--color-border-disabled)" },
         }[cellState];
 
         const textColor = cellState === "disabled" ? "#b8bdc4" : "#111";
@@ -300,7 +306,13 @@ export function OtpInput({
         return (
           <div
             key={index}
-            className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white ${border} ${sizeStyles}`}
+            className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] ${sizeStyles}`}
+            style={{
+              backgroundColor: "#fff",
+              borderColor: cellBorder.color,
+              borderStyle: "solid",
+              borderWidth: cellBorder.width,
+            }}
           >
             <input
               ref={(el) => {
@@ -396,7 +408,7 @@ export function OtpInputSpec() {
             <span className="text-sm font-semibold text-gray-500">
               Active / Focused State (Gold Border)
             </span>
-            <OtpInput size="Medium" length={6} value="12" forceFocusedIndex={2} />
+            <OtpInput size="Small" length={6} value="12" forceFocusedIndex={2} />
           </div>
 
           <div className="flex flex-col gap-2">
