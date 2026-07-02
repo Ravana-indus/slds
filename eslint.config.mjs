@@ -11,6 +11,9 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "public/flutter-preview-app/**",
+    "packages/**/.dart_tool/**",
+    "packages/**/build/**",
     "next-env.d.ts",
   ]),
 ]);

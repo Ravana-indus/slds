@@ -7,6 +7,7 @@ import { useLanguage, type Language } from "@/components/LanguageContext";
 const NAV_LINKS = [
   { href: "/foundations", label: "Foundations" },
   { href: "/components", label: "Components" },
+  { href: "/flutter-preview", label: "Flutter Preview" },
 ];
 
 const LANGUAGE_OPTIONS: { code: Language; label: string }[] = [

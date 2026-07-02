@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "flutter:preview": "cd packages/slds_flutter/example && flutter build web --base-href /flutter-preview-app/ --web-resources-cdn && rm -rf ../../../public/flutter-preview-app && mkdir -p ../../../public/flutter-preview-app && cp -R build/web/. ../../../public/flutter-preview-app && rm -rf ../../../public/flutter-preview-app/canvaskit ../../../public/flutter-preview-app/.last_build_id",
     "start": "next start",
     "lint": "eslint"
   },

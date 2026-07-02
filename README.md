@@ -16,6 +16,18 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Flutter Preview
+
+The documentation site embeds a static Flutter web build at `/flutter-preview`.
+Regenerate it after changing `packages/slds_flutter/example`:
+
+```bash
+npm run flutter:preview
+```
+
+The preview keeps the app bundle in `public/flutter-preview-app` and loads
+Flutter engine resources from Flutter's CDN.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
