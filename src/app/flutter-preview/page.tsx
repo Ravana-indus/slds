@@ -7,6 +7,34 @@ export const metadata: Metadata = {
     "Embedded Flutter web preview for the SLDS component package and example catalog.",
 };
 
+const tier1Components = [
+  "Button",
+  "Input",
+  "Text Area",
+  "Checkbox",
+  "Radio",
+  "Toggle",
+  "Dropdown",
+  "Badge",
+  "Card",
+  "Dialog",
+  "Snackbar",
+];
+
+const tier2Components = [
+  "Tab",
+  "Accordion",
+  "List",
+  "Pagination",
+  "Progress",
+  "Stepper",
+  "Avatar",
+  "Chip",
+  "Tag",
+  "Tooltip",
+  "Navigation Drawer",
+];
+
 export default function FlutterPreviewPage() {
   return (
     <div className="bg-[var(--color-surface-page)]">
@@ -43,7 +71,12 @@ export default function FlutterPreviewPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <section className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <ComponentCoverage title="Tier 1" items={tier1Components} />
+        <ComponentCoverage title="Tier 2" items={tier2Components} />
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border-decorative)] bg-[var(--color-surface-card)] shadow-[var(--shadow-md)]">
           <iframe
             title="SLDS Flutter component preview"
@@ -52,6 +85,31 @@ export default function FlutterPreviewPage() {
           />
         </div>
       </section>
+    </div>
+  );
+}
+
+function ComponentCoverage({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="rounded-[var(--radius-xl)] border border-[var(--color-border-decorative)] bg-[var(--color-surface-card)] p-5">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--color-text-tertiary)]">
+          {title}
+        </h2>
+        <span className="rounded-full bg-[var(--gold-100)] px-2.5 py-1 text-xs font-semibold text-[var(--gold-800)]">
+          {items.length} components
+        </span>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {items.map((item) => (
+          <span
+            key={item}
+            className="rounded-full border border-[var(--color-border-default)] px-3 py-1 text-sm text-[var(--color-text-secondary)]"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

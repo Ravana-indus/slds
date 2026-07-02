@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { components, getComponentBySlug, PLATFORM_LABELS } from "@/data/components";
+import { getFlutterSnippetsForSlug } from "@/data/flutterComponentSnippets";
 import { Badge } from "@/components/Badge";
+import { CodeBlock } from "@/components/CodeBlock";
 import { ButtonSpec } from "@/components/specs/ButtonSpec";
 import { ButtonDockSpec } from "@/components/specs/ButtonDockSpec";
 import { IconButtonSpec } from "@/components/specs/IconButtonSpec";
@@ -134,6 +136,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
     .slice(0, 6);
 
   const SpecComponent = SPEC_REGISTRY[component.slug] as SpecComponent | undefined;
+  const flutterSnippets = getFlutterSnippetsForSlug(component.slug);
+  const flutterSnippetTiers = Array.from(
+    new Set(flutterSnippets.map((snippet) => snippet.tier)),
+  ).join(" / ");
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
@@ -188,6 +194,35 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             Anatomy, variants, states, props/usage guidance and code will be published here as{" "}
             {component.name} is designed and built, following the SLDS component build order.
           </p>
+        </section>
+      )}
+
+      {flutterSnippets.length > 0 && (
+        <section className="mb-10">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-base font-semibold text-[var(--color-text-primary)]">
+                Flutter implementation
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-[var(--color-text-secondary)]">
+                Use with <code className="rounded bg-[var(--color-surface-section-alt)] px-1 py-0.5 text-xs">package:slds_flutter/slds_flutter.dart</code>{" "}
+                inside an <code className="rounded bg-[var(--color-surface-section-alt)] px-1 py-0.5 text-xs">SldsTheme</code> token provider.
+              </p>
+            </div>
+            <Badge tone="outline">
+              {flutterSnippetTiers}
+            </Badge>
+          </div>
+          <div className="space-y-4">
+            {flutterSnippets.map((snippet) => (
+              <div key={`${snippet.tier}-${snippet.label}`} className="space-y-2">
+                <h3 className="text-sm font-semibold text-[var(--color-text-secondary)]">
+                  {snippet.label}
+                </h3>
+                <CodeBlock code={snippet.code} language="dart" />
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
