@@ -1,0 +1,38 @@
+name: SLDS Flutter
+
+on:
+  pull_request:
+    paths:
+      - "packages/slds_flutter/**"
+      - ".github/workflows/slds_flutter.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/slds_flutter/**"
+      - ".github/workflows/slds_flutter.yml"
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        flutter-version:
+          - "3.44.4"
+          - "3.41.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ matrix.flutter-version }}
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        working-directory: packages/slds_flutter
+        run: flutter pub get
+      - name: Analyze
+        working-directory: packages/slds_flutter
+        run: flutter analyze
+      - name: Test
+        working-directory: packages/slds_flutter
+        run: flutter test

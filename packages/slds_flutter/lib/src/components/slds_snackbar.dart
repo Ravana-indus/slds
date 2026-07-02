@@ -1,0 +1,136 @@
+import 'package:flutter/widgets.dart';
+
+import '../theme/slds_theme.dart';
+import 'slds_button.dart';
+import 'slds_focus.dart';
+import 'slds_state.dart';
+
+/// Figma-backed SLDS snackbar.
+class SldsSnackbar extends StatelessWidget {
+  /// Creates an SLDS snackbar.
+  const SldsSnackbar({
+    super.key,
+    required this.title,
+    this.description,
+    this.actionLabel,
+    this.onAction,
+    this.state,
+  });
+
+  /// Snackbar title.
+  final String title;
+
+  /// Optional description.
+  final String? description;
+
+  /// Optional action label.
+  final String? actionLabel;
+
+  /// Optional action callback.
+  final VoidCallback? onAction;
+
+  /// Optional forced visual state.
+  final SldsComponentState? state;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.slds;
+    final disabled = state == SldsComponentState.disabled ||
+        state == SldsComponentState.loading;
+    final border = _borderColor(context, state);
+    final titleColor = disabled
+        ? tokens.colors.disabledForeground
+        : state == SldsComponentState.error
+            ? tokens.colors.error
+            : state == SldsComponentState.success
+                ? tokens.colors.success
+                : tokens.colors.textPrimary;
+    final shadows = <BoxShadow>[
+      if (state == SldsComponentState.focus) ...sldsFocusRing(tokens),
+      BoxShadow(
+        color: tokens.colors.textPrimary.withAlpha(
+          tokens.dimensions.elevationAlpha,
+        ),
+        blurRadius: tokens.dimensions.snackbarShadowBlur,
+        offset: Offset(
+          tokens.dimensions.space0,
+          tokens.dimensions.elevationOffsetY,
+        ),
+      ),
+    ];
+    return Semantics(
+      liveRegion: true,
+      label: description == null ? title : '$title. $description',
+      child: Container(
+        width: tokens.dimensions.snackbarWidth,
+        padding: EdgeInsets.symmetric(
+          horizontal: tokens.dimensions.space16,
+          vertical: tokens.dimensions.space12,
+        ),
+        decoration: BoxDecoration(
+          color: disabled
+              ? tokens.colors.disabledBackground
+              : tokens.colors.surfaceCard,
+          borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
+          border: border == null ? null : Border.all(color: border),
+          boxShadow: shadows,
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    locale: Localizations.maybeLocaleOf(context),
+                    style: tokens.typography.body2.copyWith(color: titleColor),
+                  ),
+                  if (description != null) ...[
+                    SizedBox(height: tokens.dimensions.space4),
+                    Text(
+                      description!,
+                      locale: Localizations.maybeLocaleOf(context),
+                      style: tokens.typography.snackbarCaption.copyWith(
+                        color: tokens.colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (actionLabel != null) ...[
+              SizedBox(width: tokens.dimensions.space16),
+              SldsButton(
+                size: SldsButtonSize.small,
+                onPressed: onAction,
+                child: Text(actionLabel!),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Color? _borderColor(BuildContext context, SldsComponentState? state) {
+    final colors = context.slds.colors;
+    switch (state) {
+      case SldsComponentState.error:
+        return colors.error;
+      case SldsComponentState.success:
+        return colors.success;
+      case SldsComponentState.focus:
+      case SldsComponentState.active:
+        return colors.inputBorderFocused;
+      case SldsComponentState.hover:
+      case SldsComponentState.empty:
+      case SldsComponentState.disabled:
+      case SldsComponentState.loading:
+        return colors.borderDecorative;
+      case _:
+        return null;
+    }
+  }
+}

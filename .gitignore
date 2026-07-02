@@ -12,10 +12,15 @@
 
 # testing
 /coverage
+**/test/failures/
 
 # next.js
 /.next/
 /out/
+
+# flutter
+**/.dart_tool/
+**/build/
 
 # production
 /build
