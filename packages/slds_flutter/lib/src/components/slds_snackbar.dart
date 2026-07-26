@@ -15,6 +15,7 @@ class SldsSnackbar extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.state,
+    this.width,
   });
 
   /// Snackbar title.
@@ -31,6 +32,10 @@ class SldsSnackbar extends StatelessWidget {
 
   /// Optional forced visual state.
   final SldsComponentState? state;
+
+  /// Optional width. The parent constraint always remains the final bound.
+  /// When omitted in an unbounded context, falls back to [SldsDimensionTokens.snackbarWidth].
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +67,7 @@ class SldsSnackbar extends StatelessWidget {
       liveRegion: true,
       label: description == null ? title : '$title. $description',
       child: Container(
-        width: tokens.dimensions.snackbarWidth,
+        width: width ?? tokens.dimensions.snackbarWidth,
         padding: EdgeInsets.symmetric(
           horizontal: tokens.dimensions.space16,
           vertical: tokens.dimensions.space12,

@@ -187,7 +187,7 @@ class _BottomTabState extends State<_BottomTab> {
                           const BoxConstraints(minWidth: 16, maxWidth: 34),
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xffdc2626),
+                        color: tokens.colors.error,
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Text(

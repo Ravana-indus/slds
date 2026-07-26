@@ -14,6 +14,7 @@ class SldsDialog extends StatelessWidget {
     this.primaryAction,
     this.secondaryAction,
     this.state,
+    this.width,
   });
 
   /// Dialog title.
@@ -31,6 +32,10 @@ class SldsDialog extends StatelessWidget {
   /// Legacy Alpha compatibility state. Do not use this in new code.
   @Deprecated('Dialogs derive state from their child actions.')
   final SldsComponentState? state;
+
+  /// Optional width. The parent constraint always remains the final bound.
+  /// When omitted in an unbounded context, falls back to [SldsDimensionTokens.dialogWidth].
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +70,7 @@ class SldsDialog extends StatelessWidget {
       explicitChildNodes: true,
       label: title,
       child: Container(
-        width: tokens.dimensions.dialogWidth,
+        width: width ?? tokens.dimensions.dialogWidth,
         padding: EdgeInsets.symmetric(
           horizontal: tokens.dimensions.space16,
           vertical: tokens.dimensions.space12,
