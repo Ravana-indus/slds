@@ -1,0 +1,11 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "nodeId": "502:4336",
+  "name": "Tooltip",
+  "dimensions": { "width": 360, "height": 298 },
+  "captureDate": "2026-07-26",
+  "referenceImage": "tooltip-component-set.png",
+  "sha256": "9cd4436ddcbd56e072735ada37b789145bec2a040449869de008407979453b6a",
+  "componentProperties": { "Side": ["Action Tooltip", "Title + Description", "Title"] }
+}

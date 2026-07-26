@@ -23,7 +23,8 @@ class SldsRadio<T> extends StatefulWidget {
     required this.onChanged,
     this.label,
     this.size = SldsRadioSize.defaultSize,
-    this.state,
+    this.focused = false,
+    @Deprecated('Use focused or a null onChanged callback instead.') this.state,
     this.semanticLabel,
   });
 
@@ -42,7 +43,13 @@ class SldsRadio<T> extends StatefulWidget {
   /// Visual size.
   final SldsRadioSize size;
 
-  /// Optional forced visual state.
+  /// Forces the Figma focus treatment for catalog and visual-test renders.
+  ///
+  /// Runtime keyboard focus is also reflected automatically.
+  final bool focused;
+
+  /// Legacy Alpha compatibility state. Do not use this in new code.
+  @Deprecated('Use focused or a null onChanged callback instead.')
   final SldsComponentState? state;
 
   /// Screen reader label.
@@ -60,9 +67,10 @@ class _SldsRadioState<T> extends State<SldsRadio<T>> {
     final tokens = context.slds;
     final dimensions = tokens.dimensions;
     final colors = tokens.colors;
-    final state = widget.state ??
-        (_focused ? SldsComponentState.focus : SldsComponentState.defaultState);
-    final enabled = widget.onChanged != null && !sldsStateIsDisabled(state);
+    final legacyDisabled = widget.state == SldsComponentState.disabled;
+    final focused =
+        widget.focused || _focused || widget.state == SldsComponentState.focus;
+    final enabled = widget.onChanged != null && !legacyDisabled;
     final selected = widget.value == widget.groupValue;
     final size = widget.size == SldsRadioSize.large
         ? dimensions.radioLarge
@@ -70,16 +78,12 @@ class _SldsRadioState<T> extends State<SldsRadio<T>> {
     final dotSize = size - dimensions.space8;
     final fill = !enabled
         ? colors.disabledBackground
-        : selected || state == SldsComponentState.focus
+        : selected || focused
             ? colors.surfacePage
             : colors.surfaceHover;
     final Color border;
     if (!enabled) {
       border = colors.disabledForeground;
-    } else if (state == SldsComponentState.error) {
-      border = colors.error;
-    } else if (state == SldsComponentState.success) {
-      border = colors.success;
     } else if (selected) {
       border = colors.inputBorderFocused;
     } else {
@@ -119,9 +123,7 @@ class _SldsRadioState<T> extends State<SldsRadio<T>> {
                   color: border,
                   width: dimensions.controlBorderWidth,
                 ),
-                boxShadow: state == SldsComponentState.focus
-                    ? sldsFocusRing(tokens)
-                    : null,
+                boxShadow: focused ? sldsFocusRing(tokens) : null,
               ),
               child: selected
                   ? Center(

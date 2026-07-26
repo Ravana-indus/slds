@@ -1,0 +1,55 @@
+.root {
+  box-sizing: border-box;
+  display: grid;
+  width: min(361px, 100%);
+  min-width: 0;
+  gap: 4px;
+  color: var(--color-text-primary, #111);
+  font: 400 15px/20px var(--font-family-medium, Arial, sans-serif);
+}
+
+.label { color: var(--color-text-primary, #111); }
+.required { color: var(--color-feedback-error, #d32f2f); }
+
+.control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  min-width: 0;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-default, #8e949e);
+  border-radius: 12px;
+  background: var(--color-surface-card, #fff);
+  transition: border-color var(--duration-fast, 100ms), box-shadow var(--duration-fast, 100ms);
+}
+
+.input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-primary, #111);
+  font: inherit;
+  line-height: 20px;
+  padding: 0 4px;
+}
+
+.input::placeholder { color: var(--color-text-tertiary, #b8bdc4); opacity: 1; }
+.iconSlot, .infoButton { display: inline-flex; flex: 0 0 36px; align-items: center; justify-content: center; width: 36px; height: 36px; }
+.iconSlot { color: var(--color-icon-secondary, #8e949e); }
+.iconSlot > svg, .infoButton > svg { width: 20px; height: 20px; }
+.infoButton { margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--color-icon-primary, #111); cursor: pointer; }
+.infoButton:focus-visible { outline: 2px solid var(--gold-500, #ffc700); outline-offset: 1px; }
+.infoButton:disabled { cursor: default; }
+
+.support { margin: 2px 0 0; color: var(--color-text-secondary, #676c73); font: 400 12px/16px var(--font-family-medium, Arial, sans-serif); }
+.focused .control, .root:has(.input:focus) .control { border-width: 2px; border-color: var(--gold-500, #ffc700); box-shadow: 0 0 0 4px rgba(255, 199, 0, .25); }
+.error .control { border-width: 2px; border-color: var(--color-feedback-error, #d32f2f); box-shadow: none; }
+.error .support { color: var(--color-feedback-error, #d32f2f); }
+.disabled .label, .disabled .support { color: var(--color-text-tertiary, #b8bdc4); }
+.disabled .control { border-color: var(--color-border-disabled, #eceef1); background: var(--color-surface-hover, #f5f6f8); }
+.disabled .input, .disabled .iconSlot, .disabled .infoButton { color: var(--color-text-tertiary, #b8bdc4); }
+
+@media (prefers-reduced-motion: reduce) { .control { transition-duration: 0ms; } }

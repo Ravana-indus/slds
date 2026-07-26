@@ -1,0 +1,26 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "component": "Toggle",
+  "nodeId": "543:6036",
+  "type": "COMPONENT_SET",
+  "dimensions": { "width": 82.4, "height": 295 },
+  "capturedAt": "2026-07-26",
+  "properties": {
+    "checked": [false, true],
+    "focused": [false, true],
+    "disabled": [false, true]
+  },
+  "figmaPropertyMapping": {
+    "Property 1=Default": { "checked": false, "focused": false, "disabled": false },
+    "Property 1=Default - Focus": { "checked": false, "focused": true, "disabled": false },
+    "Property 1=Checked": { "checked": true, "focused": false, "disabled": false },
+    "Property 1=Checked - Focus": { "checked": true, "focused": true, "disabled": false },
+    "Property 1=Disable - Default": { "checked": false, "focused": false, "disabled": true },
+    "Property 1=Disable - Checked": { "checked": true, "focused": false, "disabled": true }
+  },
+  "referenceImage": {
+    "path": "toggle-component-set.png",
+    "sha256": "c8d202ab4269fe17206a65d833562e76deaf7c543d3cb5fd7c35763275933747"
+  }
+}

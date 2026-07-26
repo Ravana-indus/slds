@@ -1,0 +1,19 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "component": "Dialog",
+  "nodeId": "533:3910",
+  "type": "COMPONENT",
+  "dimensions": { "width": 300, "height": 178 },
+  "capturedAt": "2026-07-26",
+  "properties": {
+    "title": "TEXT",
+    "message": "TEXT",
+    "secondaryAction": "SLOT",
+    "primaryAction": "SLOT"
+  },
+  "referenceImage": {
+    "path": "dialog.png",
+    "sha256": "1fcc9bf3bdfbb0408432ed94404642cb2d6d99f90f40d57d57e7abf61090c5b6"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "component": "Top Navigation Bar",
+  "nodeId": "346:3816",
+  "type": "COMPONENT_SET",
+  "dimensions": { "width": 425, "height": 176 },
+  "capturedAt": "2026-07-26",
+  "properties": {
+    "pageTitle": "TEXT",
+    "leadingButton": "BOOLEAN",
+    "trailingButton": "BOOLEAN",
+    "state": ["Default", "Progress"]
+  },
+  "referenceImage": {
+    "path": "header-component-set.png",
+    "sha256": "70a97133c2f510773f49698df53ed18c7a6e49e6c42416b0e5b2523410f966cd"
+  }
+}

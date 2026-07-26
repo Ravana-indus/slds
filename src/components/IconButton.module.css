@@ -1,0 +1,63 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.button:focus-visible,
+.focus {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+.destructive:focus-visible,
+.destructive.focus {
+  outline-color: var(--red-500);
+}
+
+.extraLarge { width: 56px; height: 56px; border-radius: 12px; }
+.large { width: 48px; height: 48px; border-radius: 12px; }
+.medium { width: 36px; height: 36px; border-radius: 8px; }
+.small { width: 28px; height: 28px; border-radius: 8px; }
+.extraLarge > :not(.spinner) { width: 24px; height: 24px; }
+.large > :not(.spinner), .medium > :not(.spinner) { width: 20px; height: 20px; }
+.small > :not(.spinner) { width: 16px; height: 16px; }
+
+.primary { background: var(--color-action-primary); color: var(--color-action-primary-foreground); }
+.primary:hover, .primary.hover { background: var(--color-action-primary-hover); }
+.primary:active, .primary.pressed { background: var(--color-action-primary-pressed); }
+
+.secondary { background: var(--color-action-secondary); color: var(--color-action-secondary-foreground); border-color: var(--color-action-secondary-border); }
+.secondary:hover, .secondary.hover { background: var(--color-action-secondary-hover); }
+.secondary:active, .secondary.pressed { background: var(--color-action-secondary-pressed, var(--color-action-secondary-hover)); }
+
+.ghost { background: transparent; color: var(--color-text-primary); }
+.ghost:hover, .ghost.hover { background: var(--color-surface-hover); }
+.ghost:active, .ghost.pressed { background: var(--color-surface-hover); }
+
+.destructive { background: var(--red-600); color: #fff; }
+.destructive:hover, .destructive.hover { background: var(--red-700); }
+.destructive:active, .destructive.pressed { background: var(--red-700); }
+
+.disabled {
+  background: var(--color-action-disabled-bg);
+  border-color: transparent;
+  color: var(--color-action-disabled-fg);
+  cursor: not-allowed;
+}
+
+.loading { cursor: wait; }
+.spinner { width: 1em; height: 1em; animation: spin 750ms linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition-duration: 0ms; }
+  .spinner { animation: none; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,92 @@
+name: Deploy Widgetbook to Vercel
+
+on:
+  pull_request:
+    paths:
+      - "packages/slds_flutter/**"
+      - ".github/workflows/deploy-widgetbook.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/slds_flutter/**"
+      - ".github/workflows/deploy-widgetbook.yml"
+
+concurrency:
+  group: widgetbook-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/slds_flutter/widgetbook
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.4"
+          channel: stable
+          cache: true
+
+      - name: Restore pub cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            packages/slds_flutter/.dart_tool
+            packages/slds_flutter/widgetbook/.dart_tool
+          key: pub-${{ runner.os }}-${{ hashFiles('packages/slds_flutter/pubspec.yaml', 'packages/slds_flutter/widgetbook/pubspec.yaml') }}
+          restore-keys: pub-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run code generation
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Run Flutter tests
+        run: flutter test
+
+      - name: Analyze Flutter code
+        run: flutter analyze
+
+      - name: Build Widgetbook for web
+        run: |
+          flutter build web --release \
+            --dart-define=FLUTTER_WEB_CANVASKIT_URL=/canvaskit/
+
+      - name: Prepare Vercel Build Output API directory
+        run: |
+          mkdir -p .vercel/output/static
+          cp -R build/web/. .vercel/output/static/
+          cat > .vercel/output/config.json << 'EOF'
+          {
+            "version": 3,
+            "routes": [
+              { "src": "/canvaskit/(.*)", "dest": "/canvaskit/$1" },
+              { "src": "/assets/(.*)", "dest": "/assets/$1" },
+              { "src": "/icons/(.*)", "dest": "/icons/$1" },
+              { "src": "/favicon\\.png", "dest": "/favicon.png" },
+              { "src": "/(.*)", "dest": "/index.html" }
+            ]
+          }
+          EOF
+
+      - name: Deploy to Vercel (preview)
+        if: github.event_name == 'pull_request'
+        run: |
+          npx vercel deploy --prebuilt \
+            --token="${{ secrets.VERCEL_TOKEN }}" \
+            --scope="${{ secrets.VERCEL_ORG_ID }}" \
+            --project-id="${{ secrets.WIDGETBOOK_VERCEL_PROJECT_ID }}"
+
+      - name: Deploy to Vercel (production)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          npx vercel deploy --prebuilt --prod \
+            --token="${{ secrets.VERCEL_TOKEN }}" \
+            --scope="${{ secrets.VERCEL_ORG_ID }}" \
+            --project-id="${{ secrets.WIDGETBOOK_VERCEL_PROJECT_ID }}"

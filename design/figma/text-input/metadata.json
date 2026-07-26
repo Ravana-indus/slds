@@ -1,0 +1,26 @@
+{
+  "component": "Text Input",
+  "source": {
+    "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+    "nodeId": "391:2787",
+    "url": "https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=391-2787"
+  },
+  "capture": {
+    "date": "2026-07-26",
+    "image": "text-input-component-set.png",
+    "dimensions": { "width": 1568, "height": 138 },
+    "sha256": "3fb48ab7f11d728f6c1298760b59e3bb87ce84ad698694cb6ee1c9afc6f94cc0"
+  },
+  "figmaProperties": [
+    "Leading Icon=INSTANCE_SWAP",
+    "Trailing Icon=INSTANCE_SWAP",
+    "Show Info Button=BOOLEAN",
+    "Show Leading Icon=BOOLEAN",
+    "Show Trailing Icon=BOOLEAN",
+    "Show Helper Text=BOOLEAN",
+    "Show Required=BOOLEAN",
+    "Type=Text (Defualt)",
+    "State=Default|Focused|Error|Disabled"
+  ],
+  "approval": "pending-flutter-review"
+}

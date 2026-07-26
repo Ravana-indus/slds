@@ -23,7 +23,8 @@ class SldsCheckbox extends StatefulWidget {
     this.label,
     this.indeterminate = false,
     this.size = SldsCheckboxSize.large,
-    this.state,
+    this.focused = false,
+    @Deprecated('Use focused or a null onChanged callback instead.') this.state,
     this.semanticLabel,
   });
 
@@ -42,7 +43,13 @@ class SldsCheckbox extends StatefulWidget {
   /// Visual size.
   final SldsCheckboxSize size;
 
-  /// Optional forced visual state.
+  /// Forces the Figma focus treatment for catalog and visual-test renders.
+  ///
+  /// Runtime keyboard focus is also reflected automatically.
+  final bool focused;
+
+  /// Legacy Alpha compatibility state. Do not use this in new code.
+  @Deprecated('Use focused or a null onChanged callback instead.')
   final SldsComponentState? state;
 
   /// Screen reader label.
@@ -60,9 +67,10 @@ class _SldsCheckboxState extends State<SldsCheckbox> {
     final tokens = context.slds;
     final dimensions = tokens.dimensions;
     final colors = tokens.colors;
-    final state = widget.state ??
-        (_focused ? SldsComponentState.focus : SldsComponentState.defaultState);
-    final enabled = widget.onChanged != null && !sldsStateIsDisabled(state);
+    final legacyDisabled = widget.state == SldsComponentState.disabled;
+    final focused =
+        widget.focused || _focused || widget.state == SldsComponentState.focus;
+    final enabled = widget.onChanged != null && !legacyDisabled;
     final size = widget.size == SldsCheckboxSize.large
         ? dimensions.checkboxLarge
         : dimensions.checkboxDefault;
@@ -78,22 +86,16 @@ class _SldsCheckboxState extends State<SldsCheckbox> {
     final Color? border;
     if (!enabled) {
       border = colors.disabledForeground;
-    } else if (state == SldsComponentState.error) {
-      border = colors.error;
-    } else if (state == SldsComponentState.success) {
-      border = colors.success;
     } else if (selected) {
-      border = state == SldsComponentState.focus
-          ? colors.buttonPrimaryBackground
-          : null;
+      border = focused ? colors.buttonPrimaryBackground : null;
     } else {
       border = colors.borderDefault;
     }
     final borderWidth = widget.size == SldsCheckboxSize.large
         ? dimensions.emphasizedBorderWidth
         : dimensions.controlBorderWidth;
-    final markColor =
-        enabled ? colors.buttonPrimaryLabel : colors.disabledForeground;
+    // Figma uses a light check/minus glyph on the gold selected surface.
+    final markColor = enabled ? colors.surfaceCard : colors.disabledForeground;
 
     final control = FocusableActionDetector(
       enabled: enabled,
@@ -127,9 +129,7 @@ class _SldsCheckboxState extends State<SldsCheckbox> {
                     ? null
                     : Border.all(color: border, width: borderWidth),
                 borderRadius: BorderRadius.circular(radius),
-                boxShadow: state == SldsComponentState.focus
-                    ? sldsFocusRing(tokens)
-                    : null,
+                boxShadow: focused ? sldsFocusRing(tokens) : null,
               ),
               child: selected
                   ? Icon(

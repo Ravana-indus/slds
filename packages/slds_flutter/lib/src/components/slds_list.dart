@@ -5,6 +5,9 @@ import 'slds_badge.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
+/// The visual states supplied by the Figma List Item component set.
+enum SldsListItemVisualState { defaultState, hover, selected, active }
+
 /// Figma-backed SLDS list item.
 class SldsListItem extends StatefulWidget {
   /// Creates an SLDS list item.
@@ -16,7 +19,8 @@ class SldsListItem extends StatefulWidget {
     this.badge,
     this.trailing,
     this.onTap,
-    this.state,
+    this.visualState,
+    @Deprecated('Use visualState; generic state is migration-only.') this.state,
     this.semanticLabel,
   });
 
@@ -38,6 +42,9 @@ class SldsListItem extends StatefulWidget {
   /// Tap callback.
   final VoidCallback? onTap;
 
+  /// Optional Figma state used by documentation and visual review.
+  final SldsListItemVisualState? visualState;
+
   /// Optional forced visual state.
   final SldsComponentState? state;
 
@@ -56,13 +63,12 @@ class _SldsListItemState extends State<SldsListItem> {
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    final state = widget.state ?? _interactiveState;
+    final state =
+        widget.state ?? _figmaState(widget.visualState) ?? _interactiveState;
     final disabled = widget.onTap == null || sldsStateIsDisabled(state);
     final style = _ListItemStyle.resolve(
         context, disabled ? SldsComponentState.disabled : state);
-    final description = state == SldsComponentState.empty
-        ? 'No details available'
-        : widget.description;
+    final description = widget.description;
 
     return Semantics(
       button: widget.onTap != null,
@@ -92,7 +98,6 @@ class _SldsListItemState extends State<SldsListItem> {
           onTap: !disabled ? widget.onTap : null,
           child: AnimatedContainer(
             duration: tokens.motion.fast,
-            width: tokens.dimensions.listItemWidth,
             padding: EdgeInsets.only(
               left: tokens.dimensions.space16,
               right: tokens.dimensions.space8,
@@ -205,6 +210,15 @@ class _SldsListItemState extends State<SldsListItem> {
     }
     return SldsComponentState.defaultState;
   }
+
+  SldsComponentState? _figmaState(SldsListItemVisualState? state) =>
+      switch (state) {
+        SldsListItemVisualState.defaultState => SldsComponentState.defaultState,
+        SldsListItemVisualState.hover => SldsComponentState.hover,
+        SldsListItemVisualState.selected => SldsComponentState.focus,
+        SldsListItemVisualState.active => SldsComponentState.active,
+        null => null,
+      };
 }
 
 class _ListItemStyle {

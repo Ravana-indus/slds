@@ -1,0 +1,22 @@
+{
+  "component": "Icon Button",
+  "source": {
+    "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+    "nodeId": "217:9203",
+    "url": "https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=217-9203"
+  },
+  "capture": {
+    "date": "2026-07-26",
+    "image": "icon-button-component-set.png",
+    "dimensions": { "width": 358, "height": 1788 },
+    "sha256": "3213afa0cbf2df5e3b803d170f326855cabdab31430384026063a486cef7dcf8"
+  },
+  "figmaProperties": ["type", "size", "state"],
+  "approvedMatrix": {
+    "variants": ["Primary", "Secondary", "Ghost", "Destructive"],
+    "sizes": ["Small", "Medium", "Large", "Extra Large"],
+    "states": ["Default", "Hover", "Focus", "Pressed", "Disabled", "Loading"],
+    "combinations": 96
+  },
+  "approval": "approved-2026-07-26"
+}

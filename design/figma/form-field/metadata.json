@@ -1,0 +1,16 @@
+{
+  "component": "Form Fieldset",
+  "source": {
+    "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+    "nodeId": "1097:5141",
+    "url": "https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=1097-5141"
+  },
+  "capture": {
+    "date": "2026-07-26",
+    "image": "form-fieldset.png",
+    "dimensions": { "width": 640, "height": 280 },
+    "sha256": "efd101d79f64a21e0ca0896268e5e750b036865fc16336e144eb089ebe4fb774"
+  },
+  "figmaProperties": ["Property 1=Default"],
+  "approval": "approved-2026-07-26"
+}

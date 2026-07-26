@@ -1,0 +1,53 @@
+.fieldset {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 32px;
+  border: 1px solid var(--color-border-default, #8e949e);
+  border-radius: 12px;
+  background: var(--color-surface-card, #fff);
+  color: var(--color-text-primary, #111);
+}
+
+.legend {
+  padding: 0 4px;
+  color: var(--color-text-primary, #111);
+  font: 400 15px/20px var(--font-family-medium, Arial, sans-serif);
+}
+
+.required { color: var(--color-error, #d32f2f); }
+
+.controls {
+  display: grid;
+  gap: 24px;
+}
+
+.description,
+.error {
+  margin: 6px 0 0;
+  font: 400 12px/16px var(--font-family-medium, Arial, sans-serif);
+}
+
+.description { color: var(--color-text-secondary, #676c73); }
+.error { color: var(--color-error, #d32f2f); }
+
+/* Storybook reference composition for Figma node 1097:5141. */
+.referenceCanvas {
+  box-sizing: border-box;
+  display: flex;
+  width: 640px;
+  min-height: 280px;
+  padding: 20px;
+  background: #f7f7f7;
+}
+
+.referenceCanvas .fieldset {
+  max-width: 600px;
+}
+
+@media (max-width: 480px) {
+  .fieldset { padding: 24px 16px; }
+  .controls { gap: 16px; }
+  .referenceCanvas { width: 100%; min-height: 0; padding: 16px; }
+}

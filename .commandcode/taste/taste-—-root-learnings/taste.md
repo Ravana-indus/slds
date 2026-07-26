@@ -1,0 +1,23 @@
+# Taste — root learnings
+- Figma is the single source of truth for all component design. Every component implementation must match the Figma file exactly; any visual deviation is grounds for rejection. Confidence: 0.95
+- Flutter implementation takes priority over Next.js/React. Build and approve the complete Flutter component set before porting to web. Confidence: 0.90
+- All UI components must support three languages: English, Sinhala, and Tamil. Every component must render real content in all three, not just placeholder text. Confidence: 0.90
+- Zero hardcoded styling values. All colors, spacing, typography, and dimensions must flow from a shared token system — no hardcoded hex codes, pixel widths, or font sizes in component code. Components must expose overrides (width, height, colors, padding, border radius, typography) so they work across different screens and brands. Confidence: 0.90
+- Accessibility is non-negotiable: keyboard navigation, visible focus indicators, screen-reader labelling (TalkBack/VoiceOver), and contrast ratios (4.5:1 text, 3:1 UI boundaries) must be verified before approval. Confidence: 0.90
+- Incremental approval workflow — implement one component at a time, get explicit approval, then proceed. Never batch-deliver without review gates. Confidence: 0.85
+- Documentation must be professional and user-facing; never include internal tooling references (e.g., "Codex", "MCP server", internal paths) in published docs or design system pages. Confidence: 0.80
+- Use pnpm as the package manager for JavaScript/TypeScript tooling (Storybook, Next.js). Confidence: 0.70
+- Use Storybook for React/Next.js component documentation and Widgetbook for Flutter component browsing. Confidence: 0.80
+- Figma Dev Mode MCP is the mechanism for accessing Figma design data programmatically. Confidence: 0.80
+- Components must be fully configurable — no fixed pixel widths that break on mobile viewports. All components must accept width/height overrides and work on standard 360dp-wide phone screens. Confidence: 0.90
+- Follow semantic versioning with changelogs, deprecation policies, and migration guides for the design system package. Confidence: 0.75
+- Tiered delivery approach: Tier 1 components first (Button, Input, TextArea, Checkbox, Radio, Toggle, Dropdown, Badge, Card, Dialog, Snackbar), then Tier 2 (Tab, Accordion, List, Pagination, Progress, Stepper, Avatar, Chip, Tag, Tooltip, NavigationDrawer). Confidence: 0.80
+- Do not translate email addresses or similar structured identifiers when rendering components in different languages. Confidence: 0.70
+- Audit the repository before making changes: inspect structure, identify the package manager, check existing CI and deployment configs, and run the existing build and test commands first. Never modify files before understanding the current state. Confidence: 0.85
+- Follow existing repository conventions. Do not migrate package managers, introduce new monorepo frameworks (Turborepo, Nx), or restructure the working directory unless the repository already uses them or there is a genuine requirement. Confidence: 0.85
+- Deploy separate environments as independent Vercel projects with their own URLs rather than hosting them under sub-paths of a single project. Confidence: 0.85
+- Use environment variables (e.g., NEXT_PUBLIC_*) for external deployment URLs rather than hardcoding URLs in components or pages. Confidence: 0.80
+- Pin tool versions in CI (Flutter SDK, Node.js, etc.) — never use an unpinned `stable` channel. Confidence: 0.80
+- Verify before declaring completion: run the actual build and test commands, open deployed URLs, and report the exact command outputs. Do not claim tests passed or deployments succeeded without evidence. Confidence: 0.90
+- When delivering implementation results, follow a structured format: architecture summary, files created/changed, local dev commands, production build commands, deployment configuration, deployment URLs, required manual steps, verification results with command outputs, and remaining blockers. Confidence: 0.80
+- Prefer Vercel-generated domains first; add custom domains only after the generated URLs are confirmed working. Confidence: 0.75

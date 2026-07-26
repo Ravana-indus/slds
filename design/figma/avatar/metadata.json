@@ -1,0 +1,14 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "nodeId": "502:3768",
+  "name": "Avatar",
+  "dimensions": { "width": 239, "height": 306 },
+  "captureDate": "2026-07-26",
+  "referenceImage": "avatar-component-set.png",
+  "sha256": "965f1d2e71f95c09dc936954075cfe42891299bd1e59aee4f253a72abab08048",
+  "componentProperties": {
+    "Size": ["20px", "24px", "32px", "40px", "48px", "56px"],
+    "Type": ["Image", "Text", "Icon"]
+  }
+}

@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
 import '../theme/slds_theme.dart';
-import 'slds_button.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
@@ -29,7 +28,8 @@ class SldsDialog extends StatelessWidget {
   /// Secondary action.
   final Widget? secondaryAction;
 
-  /// Optional forced visual state.
+  /// Legacy Alpha compatibility state. Do not use this in new code.
+  @Deprecated('Dialogs derive state from their child actions.')
   final SldsComponentState? state;
 
   @override
@@ -97,21 +97,18 @@ class SldsDialog extends StatelessWidget {
                 color: tokens.colors.textSecondary,
               ),
             ),
-            SizedBox(height: tokens.dimensions.space20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                if (secondaryAction != null) secondaryAction!,
-                if (secondaryAction != null && primaryAction != null)
-                  SizedBox(width: tokens.dimensions.space8),
-                primaryAction ??
-                    SldsButton(
-                      size: SldsButtonSize.medium,
-                      onPressed: () {},
-                      child: const Text('Continue'),
-                    ),
-              ],
-            ),
+            if (primaryAction != null || secondaryAction != null) ...[
+              SizedBox(height: tokens.dimensions.space20),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: tokens.dimensions.space8,
+                runSpacing: tokens.dimensions.space8,
+                children: [
+                  if (secondaryAction != null) secondaryAction!,
+                  if (primaryAction != null) primaryAction!,
+                ],
+              ),
+            ],
           ],
         ),
       ),

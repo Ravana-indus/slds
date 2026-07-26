@@ -1,0 +1,7 @@
+{
+  "component": "Checkbox",
+  "source": { "fileKey": "FicNTPKmH6HF7KZaZYRDKG", "nodeId": "542:442", "url": "https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=542-442" },
+  "capture": { "date": "2026-07-26", "image": "checkbox-component-set.png", "dimensions": { "width": 90, "height": 396 }, "sha256": "340f669434d75b6a861bd624ff64508f02c11730d395b6c595d3f05beecff8d5" },
+  "figmaProperties": ["Size=Default|Large", "Indeterminate=Boolean", "Checked=Boolean", "Focused=Boolean", "Disabled=Boolean"],
+  "approval": "pending-flutter-review"
+}

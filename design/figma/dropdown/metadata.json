@@ -1,0 +1,20 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "nodeId": "543:6439",
+  "name": "Dropdown",
+  "dimensions": { "width": 393, "height": 802 },
+  "captureDate": "2026-07-26",
+  "referenceImage": "dropdown-component-set.png",
+  "sha256": "5889579d776a937a2e46e9bfc9c0c05fc52a1866e83d6aa830c54f8dd74b3db7",
+  "componentProperties": {
+    "showHelpText": "boolean",
+    "showRequired": "boolean",
+    "state": ["Default", "Filling", "Variant3"]
+  },
+  "flutterVisualStateMapping": {
+    "Default": "defaultState",
+    "Filling": "filling",
+    "Variant3": "selectedOpen"
+  }
+}

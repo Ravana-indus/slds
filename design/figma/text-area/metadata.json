@@ -1,0 +1,7 @@
+{
+  "component": "Text Area",
+  "source": { "fileKey": "FicNTPKmH6HF7KZaZYRDKG", "nodeId": "515:991", "url": "https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=515-991" },
+  "capture": { "date": "2026-07-26", "image": "text-area-component-set.png", "dimensions": { "width": 1568, "height": 214 }, "sha256": "2379815c560939e931a8ba9462d2692b9fc39e6d480ec9fece76f9e8b34ab9a5" },
+  "figmaProperties": ["Required=BOOLEAN", "Show Help Text=BOOLEAN", "Show Letter Count=BOOLEAN", "Show Required=BOOLEAN", "State=Default|Focused|Error|Disabled"],
+  "approval": "pending-flutter-review"
+}

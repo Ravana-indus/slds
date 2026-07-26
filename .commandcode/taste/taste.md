@@ -1,4 +1,2 @@
-# Taste (Continuously Learned by [CommandCode][cmd])
-
-[cmd]: https://commandcode.ai/
-
+# Taste — root learnings
+See [taste-—-root-learnings/taste.md](taste-—-root-learnings/taste.md)

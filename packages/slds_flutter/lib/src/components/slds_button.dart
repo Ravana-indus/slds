@@ -5,73 +5,89 @@ import '../tokens/slds_tokens.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
-/// SLDS button variants from the Figma Action page.
-enum SldsButtonVariant {
-  /// Gold primary action.
-  primary,
+/// SLDS button variants from Figma component set `213:1969`.
+enum SldsButtonVariant { primary, secondary, ghost, destructive }
 
-  /// Bordered secondary action.
-  secondary,
+/// SLDS button sizes from Figma component set `213:1969`.
+enum SldsButtonSize { small, medium, large, extraLarge }
 
-  /// Transparent ghost action.
-  ghost,
+/// Visual states explicitly supported by the Figma Button component set.
+///
+/// This is intentionally separate from the generic component-state model: a
+/// Button does not expose success, error, or empty visual variants.
+enum SldsButtonState { defaultState, hover, focus, pressed, disabled, loading }
 
-  /// Destructive action.
-  destructive,
-}
-
-/// SLDS button sizes from the Figma Action page.
-enum SldsButtonSize {
-  /// 28px high.
-  small,
-
-  /// 36px high.
-  medium,
-
-  /// 48px high.
-  large,
-
-  /// 56px high.
-  extraLarge,
-}
-
-/// Figma-backed SLDS button.
+/// An accessible, Figma-backed SLDS Button.
+///
+/// Prefer [SldsButton.label] when the content is text. [child] remains
+/// available while Alpha callers migrate to the direct [label] contract.
 class SldsButton extends StatefulWidget {
-  /// Creates an SLDS button.
+  /// Creates a Button with either [label] or [child].
   const SldsButton({
     super.key,
-    required this.child,
+    this.label,
+    this.child,
     this.onPressed,
     this.variant = SldsButtonVariant.primary,
     this.size = SldsButtonSize.medium,
-    this.state,
+    this.visualState,
+    @Deprecated('Use visualState: SldsButtonState instead.') this.state,
     this.leading,
     this.trailing,
     this.semanticLabel,
-  });
+  }) : assert(label != null || child != null, 'Provide a label or child.');
 
-  /// Button label widget.
-  final Widget child;
+  /// Creates a Button using the Figma `buttonLabel` property directly.
+  const SldsButton.label({
+    Key? key,
+    required String label,
+    VoidCallback? onPressed,
+    SldsButtonVariant variant = SldsButtonVariant.primary,
+    SldsButtonSize size = SldsButtonSize.medium,
+    SldsButtonState? visualState,
+    Widget? leading,
+    Widget? trailing,
+    String? semanticLabel,
+  }) : this(
+          key: key,
+          label: label,
+          onPressed: onPressed,
+          variant: variant,
+          size: size,
+          visualState: visualState,
+          leading: leading,
+          trailing: trailing,
+          semanticLabel: semanticLabel,
+        );
 
-  /// Press callback.
+  /// Figma `buttonLabel` content.
+  final String? label;
+
+  /// Legacy rich content escape hatch. New usage should use [label].
+  final Widget? child;
+
+  /// Called for pointer, Enter, and Space activation.
   final VoidCallback? onPressed;
 
-  /// Visual variant.
+  /// Figma `type` property.
   final SldsButtonVariant variant;
 
-  /// Visual size.
+  /// Figma `size` property.
   final SldsButtonSize size;
 
-  /// Optional forced visual state for docs and tests.
+  /// Figma `state` property for documentation and visual tests.
+  final SldsButtonState? visualState;
+
+  /// Legacy generic state accepted only for Alpha migration compatibility.
   final SldsComponentState? state;
 
-  /// Leading icon.
+  /// Figma `leadingIcon` property.
   final Widget? leading;
 
-  /// Trailing icon.
+  /// Figma `trailingIcon` property.
   final Widget? trailing;
 
-  /// Screen reader label.
+  /// Overrides the accessible name. Defaults to [label] or child semantics.
   final String? semanticLabel;
 
   @override
@@ -86,14 +102,20 @@ class _SldsButtonState extends State<SldsButton> {
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    final state = widget.state ?? _interactiveState;
-    final enabled = widget.onPressed != null && !sldsStateIsDisabled(state);
+    final visualState = widget.visualState ?? _legacyState ?? _interactiveState;
+    final enabled = widget.onPressed != null &&
+        visualState != SldsButtonState.disabled &&
+        visualState != SldsButtonState.loading;
+    final renderedState = visualState == SldsButtonState.loading
+        ? SldsButtonState.loading
+        : enabled
+            ? visualState
+            : SldsButtonState.disabled;
     final style = _SldsButtonVisualStyle.resolve(
       tokens: tokens,
       variant: widget.variant,
-      state: enabled ? state : SldsComponentState.disabled,
+      state: renderedState,
     );
-
     final height = _height(tokens, widget.size);
     final tapTargetHeight = height < tokens.dimensions.tapTargetMin
         ? tokens.dimensions.tapTargetMin
@@ -107,15 +129,15 @@ class _SldsButtonState extends State<SldsButton> {
     final gap = widget.size == SldsButtonSize.extraLarge
         ? tokens.dimensions.space4
         : tokens.dimensions.space0;
-
     final textStyle = widget.size == SldsButtonSize.extraLarge
         ? tokens.typography.title1
         : tokens.typography.body1;
 
+    final content = widget.child ?? Text(widget.label!);
     return Semantics(
       button: true,
       enabled: enabled,
-      label: widget.semanticLabel,
+      label: widget.semanticLabel ?? widget.label,
       child: FocusableActionDetector(
         enabled: enabled,
         mouseCursor:
@@ -125,9 +147,7 @@ class _SldsButtonState extends State<SldsButton> {
         actions: {
           ActivateIntent: CallbackAction<ActivateIntent>(
             onInvoke: (_) {
-              if (enabled) {
-                widget.onPressed?.call();
-              }
+              if (enabled) widget.onPressed?.call();
               return null;
             },
           ),
@@ -153,7 +173,7 @@ class _SldsButtonState extends State<SldsButton> {
                     width: style.borderWidth,
                   ),
                   borderRadius: BorderRadius.circular(radius),
-                  boxShadow: state == SldsComponentState.focus
+                  boxShadow: renderedState == SldsButtonState.focus
                       ? sldsFocusRing(tokens)
                       : null,
                 ),
@@ -165,7 +185,7 @@ class _SldsButtonState extends State<SldsButton> {
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (state == SldsComponentState.loading)
+                        if (renderedState == SldsButtonState.loading)
                           SizedBox.square(
                             dimension: _iconSize(tokens, widget.size),
                             child: CircularProgressIndicator(
@@ -179,19 +199,19 @@ class _SldsButtonState extends State<SldsButton> {
                         else if (widget.leading != null)
                           widget.leading!,
                         if (widget.leading != null ||
-                            state == SldsComponentState.loading)
+                            renderedState == SldsButtonState.loading)
                           SizedBox(width: gap),
                         Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: tokens.dimensions.space6,
                           ),
-                          child: widget.child,
+                          child: content,
                         ),
                         if (widget.trailing != null &&
-                            state != SldsComponentState.loading)
+                            renderedState != SldsButtonState.loading)
                           SizedBox(width: gap),
                         if (widget.trailing != null &&
-                            state != SldsComponentState.loading)
+                            renderedState != SldsButtonState.loading)
                           widget.trailing!,
                       ],
                     ),
@@ -205,43 +225,50 @@ class _SldsButtonState extends State<SldsButton> {
     );
   }
 
-  SldsComponentState get _interactiveState {
-    if (_pressed) {
-      return SldsComponentState.active;
-    }
-    if (_focused) {
-      return SldsComponentState.focus;
-    }
-    if (_hovered) {
-      return SldsComponentState.hover;
-    }
-    return SldsComponentState.defaultState;
-  }
-
-  double _height(SldsTokenSet tokens, SldsButtonSize size) {
-    switch (size) {
-      case SldsButtonSize.small:
-        return tokens.dimensions.buttonHeightSmall;
-      case SldsButtonSize.medium:
-        return tokens.dimensions.buttonHeightMedium;
-      case SldsButtonSize.large:
-        return tokens.dimensions.buttonHeightLarge;
-      case SldsButtonSize.extraLarge:
-        return tokens.dimensions.buttonHeightExtraLarge;
+  SldsButtonState? get _legacyState {
+    switch (widget.state) {
+      case null:
+        return null;
+      case SldsComponentState.defaultState:
+        return SldsButtonState.defaultState;
+      case SldsComponentState.hover:
+        return SldsButtonState.hover;
+      case SldsComponentState.focus:
+        return SldsButtonState.focus;
+      case SldsComponentState.active:
+        return SldsButtonState.pressed;
+      case SldsComponentState.disabled:
+        return SldsButtonState.disabled;
+      case SldsComponentState.loading:
+        return SldsButtonState.loading;
+      case SldsComponentState.error:
+      case SldsComponentState.success:
+      case SldsComponentState.empty:
+        return SldsButtonState.defaultState;
     }
   }
 
-  double _iconSize(SldsTokenSet tokens, SldsButtonSize size) {
-    switch (size) {
-      case SldsButtonSize.small:
-        return tokens.dimensions.space16;
-      case SldsButtonSize.medium:
-      case SldsButtonSize.large:
-        return tokens.dimensions.space20;
-      case SldsButtonSize.extraLarge:
-        return tokens.dimensions.space24;
-    }
+  SldsButtonState get _interactiveState {
+    if (_pressed) return SldsButtonState.pressed;
+    if (_focused) return SldsButtonState.focus;
+    if (_hovered) return SldsButtonState.hover;
+    return SldsButtonState.defaultState;
   }
+
+  double _height(SldsTokenSet tokens, SldsButtonSize size) => switch (size) {
+        SldsButtonSize.small => tokens.dimensions.buttonHeightSmall,
+        SldsButtonSize.medium => tokens.dimensions.buttonHeightMedium,
+        SldsButtonSize.large => tokens.dimensions.buttonHeightLarge,
+        SldsButtonSize.extraLarge => tokens.dimensions.buttonHeightExtraLarge,
+      };
+
+  double _iconSize(SldsTokenSet tokens, SldsButtonSize size) => switch (size) {
+        SldsButtonSize.small => tokens.dimensions.space16,
+        SldsButtonSize.medium ||
+        SldsButtonSize.large =>
+          tokens.dimensions.space20,
+        SldsButtonSize.extraLarge => tokens.dimensions.space24,
+      };
 }
 
 class _SldsButtonVisualStyle {
@@ -251,7 +278,6 @@ class _SldsButtonVisualStyle {
     required this.border,
     required this.borderWidth,
   });
-
   final Color background;
   final Color foreground;
   final Color border;
@@ -260,13 +286,11 @@ class _SldsButtonVisualStyle {
   static _SldsButtonVisualStyle resolve({
     required SldsTokenSet tokens,
     required SldsButtonVariant variant,
-    required SldsComponentState state,
+    required SldsButtonState state,
   }) {
     final colors = tokens.colors;
     final borderWidth = tokens.dimensions.controlBorderWidth;
-
-    if (state == SldsComponentState.disabled ||
-        state == SldsComponentState.loading) {
+    if (state == SldsButtonState.disabled) {
       return _SldsButtonVisualStyle(
         background: colors.disabledBackground,
         foreground: colors.disabledForeground,
@@ -274,42 +298,14 @@ class _SldsButtonVisualStyle {
         borderWidth: borderWidth,
       );
     }
-
-    if (state == SldsComponentState.error) {
-      return _SldsButtonVisualStyle(
-        background: colors.buttonDestructiveBackground,
-        foreground: colors.buttonDestructiveLabel,
-        border: colors.buttonDestructiveBackground,
-        borderWidth: borderWidth,
-      );
-    }
-
-    if (state == SldsComponentState.success) {
-      return _SldsButtonVisualStyle(
-        background: colors.success,
-        foreground: colors.textPrimary,
-        border: colors.success,
-        borderWidth: borderWidth,
-      );
-    }
-
-    if (state == SldsComponentState.empty) {
-      return _SldsButtonVisualStyle(
-        background: colors.surfacePage.withAlpha(
-          tokens.dimensions.transparentAlpha,
-        ),
-        foreground: colors.textSecondary,
-        border: colors.borderDefault,
-        borderWidth: borderWidth,
-      );
-    }
-
+    final isPressed = state == SldsButtonState.pressed;
+    final isHover = state == SldsButtonState.hover;
     switch (variant) {
       case SldsButtonVariant.primary:
         return _SldsButtonVisualStyle(
-          background: state == SldsComponentState.active
+          background: isPressed
               ? colors.buttonPrimaryPressed
-              : state == SldsComponentState.hover
+              : isHover
                   ? colors.buttonPrimaryHover
                   : colors.buttonPrimaryBackground,
           foreground: colors.buttonPrimaryLabel,
@@ -318,9 +314,9 @@ class _SldsButtonVisualStyle {
         );
       case SldsButtonVariant.secondary:
         return _SldsButtonVisualStyle(
-          background: state == SldsComponentState.active
+          background: isPressed
               ? colors.buttonSecondaryPressed
-              : state == SldsComponentState.hover
+              : isHover
                   ? colors.buttonSecondaryHover
                   : colors.buttonSecondaryBackground,
           foreground: colors.buttonSecondaryLabel,
@@ -329,9 +325,9 @@ class _SldsButtonVisualStyle {
         );
       case SldsButtonVariant.ghost:
         return _SldsButtonVisualStyle(
-          background: state == SldsComponentState.active
+          background: isPressed
               ? colors.buttonGhostPressed
-              : state == SldsComponentState.hover
+              : isHover
                   ? colors.buttonGhostHover
                   : colors.surfacePage.withAlpha(
                       tokens.dimensions.transparentAlpha,
@@ -344,9 +340,9 @@ class _SldsButtonVisualStyle {
         );
       case SldsButtonVariant.destructive:
         return _SldsButtonVisualStyle(
-          background: state == SldsComponentState.active
+          background: isPressed
               ? colors.buttonDestructivePressed
-              : state == SldsComponentState.hover
+              : isHover
                   ? colors.buttonDestructiveHover
                   : colors.buttonDestructiveBackground,
           foreground: colors.buttonDestructiveLabel,

@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/slds_theme.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
 /// Figma-backed SLDS text input.
-class SldsInput extends StatelessWidget {
+///
+/// The visual-state set deliberately mirrors Figma node `391:2787`; it does
+/// not expose generic success, loading, or empty states as documented input
+/// variants.
+enum SldsInputState { defaultState, focused, error, disabled }
+
+class SldsInput extends StatefulWidget {
   /// Creates an SLDS input.
   const SldsInput({
     super.key,
@@ -15,12 +22,27 @@ class SldsInput extends StatelessWidget {
     this.helperText,
     this.errorText,
     this.required = false,
-    this.state = SldsComponentState.defaultState,
+    this.visualState,
+    @Deprecated('Use visualState: SldsInputState instead.') this.state,
     this.leading,
     this.trailing,
+    this.showInfoButton = false,
+    this.onInfoPressed,
+    this.infoButtonSemanticLabel,
     this.onChanged,
     this.keyboardType,
     this.semanticLabel,
+    this.width,
+    this.horizontalPadding,
+    this.affordanceSlotDimension,
+    this.focusNode,
+    this.onSubmitted,
+    this.readOnly = false,
+    this.inputFormatters,
+    this.validator,
+    this.autovalidateMode,
+    this.textInputAction,
+    this.obscureText = false,
   });
 
   /// Field label.
@@ -41,14 +63,27 @@ class SldsInput extends StatelessWidget {
   /// Whether the field is required.
   final bool required;
 
-  /// Forced visual state.
-  final SldsComponentState state;
+  /// Figma `State` property for visual documentation and golden tests.
+  final SldsInputState? visualState;
+
+  /// Legacy generic state retained during the Alpha migration.
+  @Deprecated('Use visualState: SldsInputState instead.')
+  final SldsComponentState? state;
 
   /// Leading icon.
   final Widget? leading;
 
   /// Trailing icon.
   final Widget? trailing;
+
+  /// Figma `Show Info Button` property.
+  final bool showInfoButton;
+
+  /// Called when the optional information affordance is activated.
+  final VoidCallback? onInfoPressed;
+
+  /// Accessible name for the optional information affordance.
+  final String? infoButtonSemanticLabel;
 
   /// Change callback.
   final ValueChanged<String>? onChanged;
@@ -59,143 +94,296 @@ class SldsInput extends StatelessWidget {
   /// Screen reader label.
   final String? semanticLabel;
 
+  /// Optional Figma layout width. Defaults to the standard input token width.
+  final double? width;
+
+  /// Horizontal content padding. The default uses the base Text Input token.
+  /// Composite inputs can provide their Figma-specific inset without fixing
+  /// the component width.
+  final double? horizontalPadding;
+
+  /// Square slot reserved for leading and trailing affordances. Defaults to
+  /// the standard icon-button size; text-affix composites may use a tighter
+  /// Figma-approved slot.
+  final double? affordanceSlotDimension;
+
+  /// Controls keyboard focus for standard form workflows.
+  final FocusNode? focusNode;
+
+  /// Called when the platform submits this field.
+  final ValueChanged<String>? onSubmitted;
+
+  /// Makes the field selectable without allowing edits.
+  final bool readOnly;
+
+  /// Restricts or transforms user input before it is committed.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Form validation callback used by an ancestor [Form].
+  final FormFieldValidator<String>? validator;
+
+  /// Controls when [validator] messages are evaluated.
+  final AutovalidateMode? autovalidateMode;
+
+  /// Configures the keyboard action button.
+  final TextInputAction? textInputAction;
+
+  /// Whether the editable value is visually obscured.
+  final bool obscureText;
+
+  @override
+  State<SldsInput> createState() => _SldsInputState();
+}
+
+class _SldsInputState extends State<SldsInput> {
+  late FocusNode _focusNode;
+  late bool _ownsFocusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _attachFocusNode(widget.focusNode);
+  }
+
+  @override
+  void didUpdateWidget(covariant SldsInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode != widget.focusNode) {
+      _focusNode.removeListener(_onFocusChange);
+      if (_ownsFocusNode) _focusNode.dispose();
+      _attachFocusNode(widget.focusNode);
+    }
+  }
+
+  void _attachFocusNode(FocusNode? provided) {
+    _ownsFocusNode = provided == null;
+    _focusNode = provided ?? FocusNode(debugLabel: 'SldsInput:${widget.label}');
+    _focusNode.addListener(_onFocusChange);
+  }
+
+  void _onFocusChange() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChange);
+    if (_ownsFocusNode) _focusNode.dispose();
+    super.dispose();
+  }
+
+  SldsInputState? get _legacyState => switch (widget.state) {
+        null => null,
+        SldsComponentState.focus ||
+        SldsComponentState.active =>
+          SldsInputState.focused,
+        SldsComponentState.error => SldsInputState.error,
+        SldsComponentState.disabled ||
+        SldsComponentState.loading =>
+          SldsInputState.disabled,
+        SldsComponentState.defaultState ||
+        SldsComponentState.hover ||
+        SldsComponentState.empty ||
+        SldsComponentState.success =>
+          SldsInputState.defaultState,
+      };
+
+  SldsInputState get _resolvedState =>
+      widget.visualState ??
+      _legacyState ??
+      (_focusNode.hasFocus
+          ? SldsInputState.focused
+          : SldsInputState.defaultState);
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
     final colors = tokens.colors;
     final dimensions = tokens.dimensions;
-    final disabled = sldsStateIsDisabled(state);
-    final error = state == SldsComponentState.error;
-    final success = state == SldsComponentState.success;
-    final focused = state == SldsComponentState.focus;
-    final active = state == SldsComponentState.active;
-    final hover = state == SldsComponentState.hover;
+    final state = _resolvedState;
+    final disabled = state == SldsInputState.disabled;
+    final error = state == SldsInputState.error;
+    final focused = state == SldsInputState.focused;
 
     final borderColor = disabled
         ? colors.inputBorderDisabled
         : error
             ? colors.inputBorderError
-            : success
-                ? colors.success
-                : focused || active
-                    ? colors.inputBorderFocused
-                    : colors.inputBorderDefault;
+            : focused
+                ? colors.inputBorderFocused
+                : colors.inputBorderDefault;
     final borderWidth = disabled
         ? dimensions.inputDisabledBorderWidth
-        : error || focused || active
+        : error || focused
             ? dimensions.emphasizedBorderWidth
             : dimensions.controlBorderWidth;
-    final horizontalPadding = state == SldsComponentState.defaultState ||
-            state == SldsComponentState.hover ||
-            state == SldsComponentState.empty
-        ? dimensions.space8
-        : dimensions.space12;
+    final horizontalPadding = widget.horizontalPadding ?? dimensions.space16;
     final labelColor = disabled ? colors.disabledForeground : colors.inputLabel;
-    final supportText = error ? errorText : helperText;
+    final supportText = error ? widget.errorText : widget.helperText;
     final supportColor = disabled
         ? colors.disabledForeground
         : error
             ? colors.error
-            : success
-                ? colors.success
-                : colors.inputHelper;
+            : colors.inputHelper;
 
-    return Semantics(
-      textField: true,
-      enabled: !disabled,
-      label: semanticLabel ?? label,
-      child: SizedBox(
-        width: dimensions.inputWidth,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _SldsFieldLabel(
-              label: label,
-              required: required,
-              color: labelColor,
-              requiredColor: disabled
-                  ? colors.disabledForeground
-                  : colors.inputBorderError,
-            ),
-            SizedBox(height: dimensions.space4),
-            AnimatedContainer(
-              duration: tokens.motion.fast,
-              height: dimensions.inputHeight,
-              padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-              decoration: BoxDecoration(
-                color: hover ? colors.surfaceHover : colors.surfaceCard,
-                border: Border.all(color: borderColor, width: borderWidth),
-                borderRadius: BorderRadius.circular(dimensions.radius2xl),
-                boxShadow: focused ? sldsFocusRing(tokens) : null,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final requestedWidth = widget.width ??
+            (constraints.hasBoundedWidth
+                ? constraints.maxWidth
+                : dimensions.inputWidth);
+        final resolvedWidth = constraints.hasBoundedWidth
+            ? requestedWidth.clamp(0.0, constraints.maxWidth).toDouble()
+            : requestedWidth;
+        return SizedBox(
+          width: resolvedWidth,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _SldsFieldLabel(
+                label: widget.label,
+                required: widget.required,
+                color: labelColor,
+                requiredColor: disabled
+                    ? colors.disabledForeground
+                    : colors.inputBorderError,
               ),
-              child: Row(
-                children: [
-                  if (leading != null) ...[
-                    SizedBox.square(
-                      dimension: dimensions.iconButtonMedium,
-                      child: Center(
-                        child: IconTheme.merge(
-                          data: IconThemeData(
-                            color: colors.textSecondary,
-                            size: dimensions.iconSizeMedium,
-                          ),
-                          child: leading!,
-                        ),
-                      ),
-                    ),
-                  ],
-                  Expanded(
-                    child: TextField(
-                      controller: controller,
-                      enabled: !disabled,
-                      keyboardType: keyboardType,
-                      onChanged: onChanged,
-                      style: tokens.typography.body1.copyWith(
+              SizedBox(height: dimensions.space4),
+              AnimatedContainer(
+                duration: tokens.motion.fast,
+                height: dimensions.inputHeight,
+                padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                decoration: BoxDecoration(
+                  color:
+                      disabled ? colors.disabledBackground : colors.surfaceCard,
+                  border: Border.all(color: borderColor, width: borderWidth),
+                  borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                  boxShadow: focused ? sldsFocusRing(tokens) : null,
+                ),
+                child: Row(
+                  children: [
+                    if (widget.leading != null) ...[
+                      _SldsInputIconSlot(
+                        child: widget.leading!,
                         color: disabled
                             ? colors.disabledForeground
-                            : colors.textPrimary,
+                            : colors.textSecondary,
+                        dimension: widget.affordanceSlotDimension,
                       ),
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        constraints: BoxConstraints(
-                          minHeight: dimensions.tapTargetMin,
-                        ),
-                        contentPadding: EdgeInsets.symmetric(
-                          vertical: dimensions.space8,
-                        ),
-                        hintText: placeholder,
-                        hintStyle: tokens.typography.body1.copyWith(
-                          color: colors.inputPlaceholder,
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (trailing != null) ...[
-                    SizedBox.square(
-                      dimension: dimensions.iconButtonMedium,
-                      child: Center(
-                        child: IconTheme.merge(
-                          data: IconThemeData(
-                            color: colors.textSecondary,
-                            size: dimensions.iconSizeMedium,
+                      SizedBox(width: dimensions.space4),
+                    ],
+                    Expanded(
+                      child: Semantics(
+                        textField: true,
+                        label: widget.semanticLabel ?? widget.label,
+                        child: TextFormField(
+                          controller: widget.controller,
+                          focusNode: _focusNode,
+                          enabled: !disabled,
+                          keyboardType: widget.keyboardType,
+                          onChanged: widget.onChanged,
+                          onFieldSubmitted: widget.onSubmitted,
+                          readOnly: widget.readOnly,
+                          inputFormatters: widget.inputFormatters,
+                          validator: widget.validator,
+                          autovalidateMode: widget.autovalidateMode,
+                          textInputAction: widget.textInputAction,
+                          obscureText: widget.obscureText,
+                          style: tokens.typography.body1.copyWith(
+                            color: disabled
+                                ? colors.disabledForeground
+                                : colors.textPrimary,
                           ),
-                          child: trailing!,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            constraints: BoxConstraints(
+                              minHeight: dimensions.tapTargetMin,
+                            ),
+                            contentPadding: EdgeInsets.symmetric(
+                              vertical: dimensions.space8,
+                            ),
+                            hintText: widget.placeholder,
+                            hintStyle: tokens.typography.body1.copyWith(
+                              color: colors.inputPlaceholder,
+                            ),
+                            counterText: '',
+                          ),
                         ),
                       ),
                     ),
+                    if (widget.trailing != null) ...[
+                      SizedBox(width: dimensions.space4),
+                      _SldsInputIconSlot(
+                        child: widget.trailing!,
+                        color: disabled
+                            ? colors.disabledForeground
+                            : colors.textSecondary,
+                        dimension: widget.affordanceSlotDimension,
+                      ),
+                    ],
+                    if (widget.showInfoButton) ...[
+                      SizedBox(width: dimensions.space4),
+                      Semantics(
+                        button: widget.onInfoPressed != null && !disabled,
+                        enabled: widget.onInfoPressed != null && !disabled,
+                        label: widget.infoButtonSemanticLabel,
+                        child: GestureDetector(
+                          onTap: disabled ? null : widget.onInfoPressed,
+                          child: SizedBox.square(
+                            dimension: dimensions.iconButtonMedium,
+                            child: Center(
+                              child: Icon(
+                                Icons.info,
+                                color: disabled
+                                    ? colors.disabledForeground
+                                    : colors.textPrimary,
+                                size: dimensions.iconSizeMedium,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            if (supportText != null) ...[
-              SizedBox(height: dimensions.space6),
-              Text(
-                supportText,
-                locale: Localizations.maybeLocaleOf(context),
-                style: tokens.typography.caption1.copyWith(color: supportColor),
-              ),
+              if (supportText != null) ...[
+                SizedBox(height: dimensions.space6),
+                Text(
+                  supportText,
+                  locale: Localizations.maybeLocaleOf(context),
+                  style:
+                      tokens.typography.caption1.copyWith(color: supportColor),
+                ),
+              ],
             ],
-          ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SldsInputIconSlot extends StatelessWidget {
+  const _SldsInputIconSlot({
+    required this.child,
+    required this.color,
+    this.dimension,
+  });
+
+  final Widget child;
+  final Color color;
+  final double? dimension;
+
+  @override
+  Widget build(BuildContext context) {
+    final dimensions = context.slds.dimensions;
+    return SizedBox.square(
+      dimension: dimension ?? dimensions.iconButtonMedium,
+      child: Center(
+        child: IconTheme.merge(
+          data: IconThemeData(color: color, size: dimensions.iconSizeMedium),
+          child: child,
         ),
       ),
     );

@@ -41,6 +41,7 @@ class SldsTabBar extends StatelessWidget {
     required this.selectedIndex,
     this.onChanged,
     this.state,
+    this.width,
   });
 
   /// Tab items.
@@ -55,38 +56,68 @@ class SldsTabBar extends StatelessWidget {
   /// Optional forced visual state.
   final SldsComponentState? state;
 
+  /// Optional desktop layout width. The parent remains the final bound.
+  ///
+  /// When omitted, the Figma strip width is used only in an unbounded parent;
+  /// phone-sized parents receive their offered width and tabs wrap safely.
+  final double? width;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    return Semantics(
-      container: true,
-      child: Container(
-        width: tokens.dimensions.tabStripWidth,
-        padding: EdgeInsets.all(tokens.dimensions.space4),
-        decoration: BoxDecoration(
-          color: tokens.colors.surfaceHover,
-          borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
-          boxShadow:
-              state == SldsComponentState.focus ? sldsFocusRing(tokens) : null,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var index = 0; index < items.length; index++) ...[
-              if (index > 0) SizedBox(width: tokens.dimensions.space8),
-              Flexible(
-                child: _SldsTabButton(
-                  item: items[index],
-                  selected: selectedIndex == index,
-                  state: state,
-                  onTap: onChanged == null ? null : () => onChanged!(index),
+    return LayoutBuilder(builder: (context, constraints) {
+      final desired = width ?? tokens.dimensions.tabStripWidth;
+      final resolved = constraints.hasBoundedWidth
+          ? desired.clamp(0.0, constraints.maxWidth).toDouble()
+          : desired;
+      return Semantics(
+        container: true,
+        child: Container(
+          width: resolved,
+          padding: EdgeInsets.all(tokens.dimensions.space4),
+          decoration: BoxDecoration(
+            color: tokens.colors.surfaceHover,
+            borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
+            boxShadow: state == SldsComponentState.focus
+                ? sldsFocusRing(tokens)
+                : null,
+          ),
+          child: resolved >= desired
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var index = 0; index < items.length; index++) ...[
+                      if (index > 0) SizedBox(width: tokens.dimensions.space8),
+                      Flexible(
+                        child: _SldsTabButton(
+                          item: items[index],
+                          selected: selectedIndex == index,
+                          state: state,
+                          onTap: onChanged == null
+                              ? null
+                              : () => onChanged!(index),
+                        ),
+                      ),
+                    ],
+                  ],
+                )
+              : Wrap(
+                  spacing: tokens.dimensions.space8,
+                  runSpacing: tokens.dimensions.space4,
+                  children: [
+                    for (var index = 0; index < items.length; index++)
+                      _SldsTabButton(
+                        item: items[index],
+                        selected: selectedIndex == index,
+                        state: state,
+                        onTap:
+                            onChanged == null ? null : () => onChanged!(index),
+                      ),
+                  ],
                 ),
-              ),
-            ],
-          ],
         ),
-      ),
-    );
+      );
+    });
   }
 }
 

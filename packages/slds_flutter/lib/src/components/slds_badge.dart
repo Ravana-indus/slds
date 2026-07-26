@@ -53,6 +53,7 @@ class SldsBadge extends StatelessWidget {
     super.key,
     required this.label,
     this.type = SldsBadgeType.neutral,
+    @Deprecated('Badge has no Figma visual state. Choose type instead.')
     this.state,
   });
 
@@ -62,7 +63,8 @@ class SldsBadge extends StatelessWidget {
   /// Badge type.
   final SldsBadgeType type;
 
-  /// Optional forced visual state.
+  /// Legacy Alpha compatibility state. Do not use this in new code.
+  @Deprecated('Badge has no Figma visual state. Choose type instead.')
   final SldsComponentState? state;
 
   @override
@@ -79,11 +81,7 @@ class SldsBadge extends StatelessWidget {
     final border = _borderColor(context, state);
     return Semantics(
       label: label,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: tokens.dimensions.space12,
-          vertical: tokens.dimensions.space4,
-        ),
+      child: DecoratedBox(
         decoration: BoxDecoration(
           color: background,
           borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
@@ -91,11 +89,17 @@ class SldsBadge extends StatelessWidget {
           boxShadow:
               state == SldsComponentState.focus ? sldsFocusRing(tokens) : null,
         ),
-        child: Text(
-          label,
-          locale: Localizations.maybeLocaleOf(context),
-          style: tokens.typography.body1.copyWith(color: foreground),
-          textAlign: TextAlign.center,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: tokens.dimensions.space12,
+            vertical: tokens.dimensions.space4,
+          ),
+          child: Text(
+            label,
+            locale: Localizations.maybeLocaleOf(context),
+            style: tokens.typography.body1.copyWith(color: foreground),
+            textAlign: TextAlign.center,
+          ),
         ),
       ),
     );

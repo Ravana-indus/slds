@@ -26,28 +26,32 @@ class _Tier1GoldenHarness extends StatelessWidget {
         child: Scaffold(
           body: RepaintBoundary(
             key: const Key('tier1-golden-surface'),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SldsButton(onPressed: () {}, child: const Text('Renew')),
-                  const SizedBox(height: 16),
-                  const SldsInput(label: 'Email address'),
-                  const SizedBox(height: 16),
-                  SldsCheckbox(
-                    value: true,
-                    onChanged: (_) {},
-                    label: 'I confirm the information is correct',
-                  ),
-                  const SizedBox(height: 16),
-                  const SldsBadge(
-                    label: 'Approved',
-                    type: SldsBadgeType.approved,
-                  ),
-                  const SizedBox(height: 16),
-                  const SldsCard(child: Text('Card Title')),
-                ],
+            child: SizedBox(
+              width: 800,
+              height: 600,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SldsButton(onPressed: () {}, child: const Text('Renew')),
+                    const SizedBox(height: 16),
+                    const SldsInput(label: 'Email address'),
+                    const SizedBox(height: 16),
+                    SldsCheckbox(
+                      value: true,
+                      onChanged: (_) {},
+                      label: 'I confirm the information is correct',
+                    ),
+                    const SizedBox(height: 16),
+                    const SldsBadge(
+                      label: 'Approved',
+                      type: SldsBadgeType.approved,
+                    ),
+                    const SizedBox(height: 16),
+                    const SldsCard(child: Text('Card Title')),
+                  ],
+                ),
               ),
             ),
           ),

@@ -4,7 +4,13 @@ import '../theme/slds_theme.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
-/// Figma-backed SLDS accordion.
+/// The two visual states provided by the SLDS Accordion Figma component set.
+enum SldsAccordionVisualState { collapsed, expanded }
+
+/// A Figma-backed SLDS accordion.
+///
+/// The Figma reference is 400dp wide, but this widget is responsive: the
+/// parent constraint always wins and [width] is only an optional layout hint.
 class SldsAccordion extends StatefulWidget {
   /// Creates an SLDS accordion.
   const SldsAccordion({
@@ -13,22 +19,38 @@ class SldsAccordion extends StatefulWidget {
     required this.child,
     this.expanded = false,
     this.onChanged,
-    this.state,
+    this.semanticLabel,
+    this.visualState,
+    this.focused = false,
+    this.width,
+    @Deprecated('Use visualState and onChanged instead.') this.state,
   });
 
-  /// Header title.
+  /// Header text. Supply localized content from the application.
   final String title;
 
-  /// Expanded content.
+  /// Content revealed in the expanded state.
   final Widget child;
 
-  /// Whether the accordion is expanded.
+  /// Whether this controlled accordion is expanded.
   final bool expanded;
 
-  /// Toggle callback.
+  /// Called with the requested expanded value. Null disables interaction.
   final ValueChanged<bool>? onChanged;
 
-  /// Optional forced visual state.
+  /// Accessible label. Defaults to [title].
+  final String? semanticLabel;
+
+  /// Figma visual reference state for catalog and golden tests.
+  final SldsAccordionVisualState? visualState;
+
+  /// Forces focus treatment for documentation and visual tests.
+  final bool focused;
+
+  /// Optional layout width; it is clamped by the parent constraints.
+  final double? width;
+
+  /// Legacy generic state retained only during the Alpha migration.
   final SldsComponentState? state;
 
   @override
@@ -39,212 +61,130 @@ class _SldsAccordionState extends State<SldsAccordion> {
   var _hovered = false;
   var _focused = false;
 
+  bool get _disabled =>
+      widget.onChanged == null || widget.state == SldsComponentState.disabled;
+
+  bool get _expanded =>
+      widget.visualState == SldsAccordionVisualState.expanded ||
+      (widget.visualState == null && widget.expanded);
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    final state = widget.state ?? _interactiveState;
-    final disabled = widget.onChanged == null || sldsStateIsDisabled(state);
-    final style = _AccordionStyle.resolve(
-      context,
-      disabled ? SldsComponentState.disabled : state,
-    );
-    final expanded = widget.expanded || state == SldsComponentState.success;
-
-    return Semantics(
-      button: true,
-      enabled: !disabled,
-      expanded: expanded,
-      label: widget.title,
-      child: FocusableActionDetector(
-        enabled: !disabled,
-        mouseCursor:
-            !disabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
-        onShowHoverHighlight: (value) => setState(() => _hovered = value),
-        onShowFocusHighlight: (value) => setState(() => _focused = value),
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(
-            onInvoke: (_) {
-              if (!disabled) {
-                widget.onChanged?.call(!expanded);
-              }
-              return null;
-            },
-          ),
-        },
-        child: GestureDetector(
-          onTap: !disabled ? () => widget.onChanged?.call(!expanded) : null,
-          child: AnimatedContainer(
-            duration: tokens.motion.normal,
-            width: tokens.dimensions.accordionWidth,
-            padding: EdgeInsets.only(
-              left: tokens.dimensions.space12,
-              right: tokens.dimensions.space12,
-              top: expanded
-                  ? tokens.dimensions.space8
-                  : tokens.dimensions.space4,
-              bottom: expanded
-                  ? tokens.dimensions.space12
-                  : tokens.dimensions.space4,
-            ),
-            decoration: BoxDecoration(
-              color: style.background,
-              borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
-              border: Border.all(color: style.border),
-              boxShadow: state == SldsComponentState.focus
-                  ? sldsFocusRing(tokens)
-                  : null,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        locale: Localizations.maybeLocaleOf(context),
-                        style: tokens.typography.body1.copyWith(
-                          color: style.foreground,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    SizedBox.square(
-                      dimension: tokens.dimensions.iconButtonMedium,
-                      child: Icon(
-                        expanded ? Icons.expand_less : Icons.expand_more,
-                        size: tokens.dimensions.iconSizeMedium,
-                        color: style.foreground,
-                      ),
-                    ),
-                  ],
+    final dimensions = tokens.dimensions;
+    final colors = tokens.colors;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final available = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : dimensions.accordionWidth;
+        final resolvedWidth = (widget.width ?? dimensions.accordionWidth)
+            .clamp(0.0, available)
+            .toDouble();
+        final focused = widget.focused || _focused;
+        return SizedBox(
+          width: resolvedWidth,
+          child: Semantics(
+            button: true,
+            enabled: !_disabled,
+            expanded: _expanded,
+            label: widget.semanticLabel ?? widget.title,
+            child: FocusableActionDetector(
+              enabled: !_disabled,
+              mouseCursor: _disabled
+                  ? SystemMouseCursors.basic
+                  : SystemMouseCursors.click,
+              onShowHoverHighlight: (value) => setState(() => _hovered = value),
+              onShowFocusHighlight: (value) => setState(() => _focused = value),
+              actions: {
+                ActivateIntent: CallbackAction<ActivateIntent>(
+                  onInvoke: (_) {
+                    if (!_disabled) widget.onChanged?.call(!_expanded);
+                    return null;
+                  },
                 ),
-                if (expanded) ...[
-                  SizedBox(height: tokens.dimensions.space8),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(tokens.dimensions.space8),
-                    decoration: BoxDecoration(
-                      color: style.contentBackground,
-                      borderRadius: BorderRadius.circular(
-                        tokens.dimensions.radiusXl,
-                      ),
-                    ),
-                    child: DefaultTextStyle.merge(
-                      style: tokens.typography.body2.copyWith(
-                        color: style.secondary,
-                      ),
-                      child: widget.child,
-                    ),
+              },
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap:
+                    _disabled ? null : () => widget.onChanged?.call(!_expanded),
+                child: AnimatedContainer(
+                  duration: tokens.motion.normal,
+                  padding: EdgeInsets.only(
+                    left: dimensions.space12,
+                    right: dimensions.space12,
+                    top: _expanded ? dimensions.space8 : dimensions.space4,
+                    bottom: _expanded ? dimensions.space12 : dimensions.space4,
                   ),
-                ],
-              ],
+                  decoration: BoxDecoration(
+                    color: _disabled
+                        ? colors.disabledBackground
+                        : _hovered
+                            ? colors.surfaceHover
+                            : colors.surfacePage,
+                    borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                    boxShadow: focused ? sldsFocusRing(tokens) : null,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        height: dimensions.iconButtonMedium,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                widget.title,
+                                locale: Localizations.maybeLocaleOf(context),
+                                overflow: TextOverflow.ellipsis,
+                                style: tokens.typography.body1.copyWith(
+                                  color: _disabled
+                                      ? colors.disabledForeground
+                                      : colors.textPrimary,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              _expanded
+                                  ? Icons.keyboard_arrow_up
+                                  : Icons.keyboard_arrow_down,
+                              size: dimensions.iconSizeMedium,
+                              color: _disabled
+                                  ? colors.disabledForeground
+                                  : colors.textPrimary,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (_expanded) ...[
+                        SizedBox(height: dimensions.space8),
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: colors.surfaceCard,
+                            borderRadius:
+                                BorderRadius.circular(dimensions.radiusXl),
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.all(dimensions.space8),
+                            child: DefaultTextStyle.merge(
+                              style: tokens.typography.body2.copyWith(
+                                color: _disabled
+                                    ? colors.disabledForeground
+                                    : colors.textSecondary,
+                              ),
+                              child: widget.child,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
-  }
-
-  SldsComponentState get _interactiveState {
-    if (_focused) {
-      return SldsComponentState.focus;
-    }
-    if (_hovered) {
-      return SldsComponentState.hover;
-    }
-    return SldsComponentState.defaultState;
-  }
-}
-
-class _AccordionStyle {
-  const _AccordionStyle({
-    required this.background,
-    required this.contentBackground,
-    required this.foreground,
-    required this.secondary,
-    required this.border,
-  });
-
-  final Color background;
-  final Color contentBackground;
-  final Color foreground;
-  final Color secondary;
-  final Color border;
-
-  static _AccordionStyle resolve(
-      BuildContext context, SldsComponentState state) {
-    final tokens = context.slds;
-    final c = tokens.colors;
-    final transparent =
-        c.surfacePage.withAlpha(tokens.dimensions.transparentAlpha);
-    switch (state) {
-      case SldsComponentState.disabled:
-        return _AccordionStyle(
-          background: c.disabledBackground,
-          contentBackground: c.disabledBackground,
-          foreground: c.disabledForeground,
-          secondary: c.disabledForeground,
-          border: c.disabledBackground,
-        );
-      case SldsComponentState.error:
-        return _AccordionStyle(
-          background: c.badgeErrorBackground,
-          contentBackground: c.surfaceHover,
-          foreground: c.error,
-          secondary: c.error,
-          border: c.error,
-        );
-      case SldsComponentState.success:
-        return _AccordionStyle(
-          background: c.badgeSuccessBackground,
-          contentBackground: c.surfaceHover,
-          foreground: c.success,
-          secondary: c.textSecondary,
-          border: c.success,
-        );
-      case SldsComponentState.focus:
-        return _AccordionStyle(
-          background: c.surfacePage,
-          contentBackground: c.surfaceHover,
-          foreground: c.textPrimary,
-          secondary: c.textSecondary,
-          border: c.focusRing,
-        );
-      case SldsComponentState.hover:
-      case SldsComponentState.empty:
-        return _AccordionStyle(
-          background: c.surfaceHover,
-          contentBackground: c.surfaceCard,
-          foreground: c.textPrimary,
-          secondary: c.textSecondary,
-          border: c.borderDecorative,
-        );
-      case SldsComponentState.active:
-        return _AccordionStyle(
-          background: c.buttonPrimaryBackground,
-          contentBackground: c.surfaceHover,
-          foreground: c.buttonPrimaryLabel,
-          secondary: c.textSecondary,
-          border: c.buttonPrimaryBackground,
-        );
-      case SldsComponentState.loading:
-        return _AccordionStyle(
-          background: c.badgePendingBackground,
-          contentBackground: c.surfaceHover,
-          foreground: c.badgePendingText,
-          secondary: c.badgePendingText,
-          border: c.badgePendingText,
-        );
-      case SldsComponentState.defaultState:
-        return _AccordionStyle(
-          background: c.surfacePage,
-          contentBackground: c.surfaceHover,
-          foreground: c.textPrimary,
-          secondary: c.textSecondary,
-          border: transparent,
-        );
-    }
   }
 }

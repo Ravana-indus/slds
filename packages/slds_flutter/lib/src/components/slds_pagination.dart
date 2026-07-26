@@ -13,6 +13,10 @@ class SldsPagination extends StatelessWidget {
     required this.totalPages,
     this.onPageChanged,
     this.state,
+    this.semanticLabel,
+    this.previousPageSemanticLabel,
+    this.nextPageSemanticLabel,
+    this.pageSemanticLabelBuilder,
   });
 
   /// Current one-based page.
@@ -27,6 +31,18 @@ class SldsPagination extends StatelessWidget {
   /// Optional forced visual state.
   final SldsComponentState? state;
 
+  /// Localized accessible name for the pagination landmark.
+  final String? semanticLabel;
+
+  /// Localized accessible name for the previous-page action.
+  final String? previousPageSemanticLabel;
+
+  /// Localized accessible name for the next-page action.
+  final String? nextPageSemanticLabel;
+
+  /// Builds a localized accessible name for a numbered page action.
+  final String Function(int page)? pageSemanticLabelBuilder;
+
   @override
   Widget build(BuildContext context) {
     final safeTotal = totalPages <= 0 ? 1 : totalPages;
@@ -39,13 +55,14 @@ class SldsPagination extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: 'Pagination',
+      label: semanticLabel,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           _PageButton(
             icon: Icons.chevron_left,
-            label: 'Previous page',
+            label: '',
+            semanticLabel: previousPageSemanticLabel,
             selected: false,
             disabled: disabled || safeCurrent == 1,
             state: state,
@@ -55,6 +72,7 @@ class SldsPagination extends StatelessWidget {
             SizedBox(width: context.slds.dimensions.space4),
             _PageButton(
               label: '$page',
+              semanticLabel: pageSemanticLabelBuilder?.call(page),
               selected: page == safeCurrent,
               disabled: disabled,
               state: state,
@@ -64,7 +82,8 @@ class SldsPagination extends StatelessWidget {
           SizedBox(width: context.slds.dimensions.space4),
           _PageButton(
             icon: Icons.chevron_right,
-            label: 'Next page',
+            label: '',
+            semanticLabel: nextPageSemanticLabel,
             selected: false,
             disabled: disabled || safeCurrent == safeTotal,
             state: state,
@@ -93,6 +112,7 @@ class _PageButton extends StatelessWidget {
     required this.state,
     required this.onTap,
     this.icon,
+    this.semanticLabel,
   });
 
   final String label;
@@ -101,6 +121,7 @@ class _PageButton extends StatelessWidget {
   final bool disabled;
   final SldsComponentState? state;
   final VoidCallback onTap;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +135,7 @@ class _PageButton extends StatelessWidget {
       button: true,
       selected: selected,
       enabled: !disabled,
-      label: label,
+      label: semanticLabel ?? label,
       child: GestureDetector(
         onTap: disabled ? null : onTap,
         child: Container(

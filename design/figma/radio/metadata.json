@@ -1,0 +1,19 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "component": "Radio",
+  "nodeId": "541:307",
+  "type": "COMPONENT_SET",
+  "dimensions": { "width": 79, "height": 216 },
+  "capturedAt": "2026-07-26",
+  "properties": {
+    "Size": ["Default", "Large"],
+    "Selected": [false, true],
+    "Focused": [false, true],
+    "Disabled": [false, true]
+  },
+  "referenceImage": {
+    "path": "radio-component-set.png",
+    "sha256": "cad7686b48cc758832c7c06db18aed71493eb6a7560890d49a825eeba038ebe9"
+  }
+}

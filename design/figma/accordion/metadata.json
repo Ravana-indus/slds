@@ -1,0 +1,12 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "nodeId": "533:3035",
+  "name": "Accordion",
+  "dimensions": { "width": 432, "height": 268 },
+  "captureDate": "2026-07-26",
+  "referenceImage": "accordion-component-set.png",
+  "sha256": "9e87660e9519b4b38d89291ecf8f7bd894d06a380e37ec691d664bacdd9f12b5",
+  "componentProperties": { "Property 1": ["Collapse", "Expand"] },
+  "flutterVisualStateMapping": { "Collapse": "collapsed", "Expand": "expanded" }
+}

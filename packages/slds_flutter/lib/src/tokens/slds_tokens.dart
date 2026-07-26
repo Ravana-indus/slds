@@ -17,6 +17,9 @@ class SldsColorTokens {
     required this.borderDecorative,
     required this.focusRing,
     required this.focusHalo,
+    required this.headerBackground,
+    required this.headerBorder,
+    required this.headerProgressTrack,
     required this.buttonPrimaryBackground,
     required this.buttonPrimaryLabel,
     required this.buttonPrimaryHover,
@@ -102,6 +105,15 @@ class SldsColorTokens {
 
   /// Focus halo.
   final Color focusHalo;
+
+  /// Top navigation surface.
+  final Color headerBackground;
+
+  /// Top navigation divider.
+  final Color headerBorder;
+
+  /// Incomplete top navigation progress segment.
+  final Color headerProgressTrack;
 
   /// Primary button background.
   final Color buttonPrimaryBackground;
@@ -256,6 +268,158 @@ class SldsColorTokens {
   /// Tooltip text.
   final Color tooltipText;
 
+  /// Creates a new color set by replacing only the supplied semantic tokens.
+  SldsColorTokens copyWith({
+    Color? textPrimary,
+    Color? textSecondary,
+    Color? textTertiary,
+    Color? surfacePage,
+    Color? surfaceCard,
+    Color? surfaceHover,
+    Color? surfacePrimary,
+    Color? borderDefault,
+    Color? borderDecorative,
+    Color? focusRing,
+    Color? focusHalo,
+    Color? headerBackground,
+    Color? headerBorder,
+    Color? headerProgressTrack,
+    Color? buttonPrimaryBackground,
+    Color? buttonPrimaryLabel,
+    Color? buttonPrimaryHover,
+    Color? buttonPrimaryPressed,
+    Color? buttonSecondaryBackground,
+    Color? buttonSecondaryLabel,
+    Color? buttonSecondaryBorder,
+    Color? buttonSecondaryHover,
+    Color? buttonSecondaryPressed,
+    Color? buttonGhostLabel,
+    Color? buttonGhostHover,
+    Color? buttonGhostPressed,
+    Color? buttonDestructiveBackground,
+    Color? buttonDestructiveLabel,
+    Color? buttonDestructiveHover,
+    Color? buttonDestructivePressed,
+    Color? disabledBackground,
+    Color? disabledForeground,
+    Color? inputLabel,
+    Color? inputPlaceholder,
+    Color? inputHelper,
+    Color? inputBorderDefault,
+    Color? inputBorderFocused,
+    Color? inputBorderError,
+    Color? inputBorderDisabled,
+    Color? error,
+    Color? success,
+    Color? warning,
+    Color? info,
+    Color? badgeSuccessText,
+    Color? badgeSuccessBackground,
+    Color? badgePendingText,
+    Color? badgePendingBackground,
+    Color? badgeErrorText,
+    Color? badgeErrorBackground,
+    Color? badgeInfoText,
+    Color? badgeInfoBackground,
+    Color? badgeNeutralText,
+    Color? badgeNeutralBackground,
+    Color? badgeSubmittedText,
+    Color? badgeSubmittedBackground,
+    Color? badgeInReviewText,
+    Color? badgeInReviewBackground,
+    Color? badgeApprovedText,
+    Color? badgeApprovedBackground,
+    Color? badgeEscalatedText,
+    Color? badgeEscalatedBackground,
+    Color? badgeOnHoldText,
+    Color? badgeOnHoldBackground,
+    Color? tooltipBackground,
+    Color? tooltipText,
+  }) =>
+      SldsColorTokens(
+        textPrimary: textPrimary ?? this.textPrimary,
+        textSecondary: textSecondary ?? this.textSecondary,
+        textTertiary: textTertiary ?? this.textTertiary,
+        surfacePage: surfacePage ?? this.surfacePage,
+        surfaceCard: surfaceCard ?? this.surfaceCard,
+        surfaceHover: surfaceHover ?? this.surfaceHover,
+        surfacePrimary: surfacePrimary ?? this.surfacePrimary,
+        borderDefault: borderDefault ?? this.borderDefault,
+        borderDecorative: borderDecorative ?? this.borderDecorative,
+        focusRing: focusRing ?? this.focusRing,
+        focusHalo: focusHalo ?? this.focusHalo,
+        headerBackground: headerBackground ?? this.headerBackground,
+        headerBorder: headerBorder ?? this.headerBorder,
+        headerProgressTrack: headerProgressTrack ?? this.headerProgressTrack,
+        buttonPrimaryBackground:
+            buttonPrimaryBackground ?? this.buttonPrimaryBackground,
+        buttonPrimaryLabel: buttonPrimaryLabel ?? this.buttonPrimaryLabel,
+        buttonPrimaryHover: buttonPrimaryHover ?? this.buttonPrimaryHover,
+        buttonPrimaryPressed: buttonPrimaryPressed ?? this.buttonPrimaryPressed,
+        buttonSecondaryBackground:
+            buttonSecondaryBackground ?? this.buttonSecondaryBackground,
+        buttonSecondaryLabel: buttonSecondaryLabel ?? this.buttonSecondaryLabel,
+        buttonSecondaryBorder:
+            buttonSecondaryBorder ?? this.buttonSecondaryBorder,
+        buttonSecondaryHover: buttonSecondaryHover ?? this.buttonSecondaryHover,
+        buttonSecondaryPressed:
+            buttonSecondaryPressed ?? this.buttonSecondaryPressed,
+        buttonGhostLabel: buttonGhostLabel ?? this.buttonGhostLabel,
+        buttonGhostHover: buttonGhostHover ?? this.buttonGhostHover,
+        buttonGhostPressed: buttonGhostPressed ?? this.buttonGhostPressed,
+        buttonDestructiveBackground:
+            buttonDestructiveBackground ?? this.buttonDestructiveBackground,
+        buttonDestructiveLabel:
+            buttonDestructiveLabel ?? this.buttonDestructiveLabel,
+        buttonDestructiveHover:
+            buttonDestructiveHover ?? this.buttonDestructiveHover,
+        buttonDestructivePressed:
+            buttonDestructivePressed ?? this.buttonDestructivePressed,
+        disabledBackground: disabledBackground ?? this.disabledBackground,
+        disabledForeground: disabledForeground ?? this.disabledForeground,
+        inputLabel: inputLabel ?? this.inputLabel,
+        inputPlaceholder: inputPlaceholder ?? this.inputPlaceholder,
+        inputHelper: inputHelper ?? this.inputHelper,
+        inputBorderDefault: inputBorderDefault ?? this.inputBorderDefault,
+        inputBorderFocused: inputBorderFocused ?? this.inputBorderFocused,
+        inputBorderError: inputBorderError ?? this.inputBorderError,
+        inputBorderDisabled: inputBorderDisabled ?? this.inputBorderDisabled,
+        error: error ?? this.error,
+        success: success ?? this.success,
+        warning: warning ?? this.warning,
+        info: info ?? this.info,
+        badgeSuccessText: badgeSuccessText ?? this.badgeSuccessText,
+        badgeSuccessBackground:
+            badgeSuccessBackground ?? this.badgeSuccessBackground,
+        badgePendingText: badgePendingText ?? this.badgePendingText,
+        badgePendingBackground:
+            badgePendingBackground ?? this.badgePendingBackground,
+        badgeErrorText: badgeErrorText ?? this.badgeErrorText,
+        badgeErrorBackground: badgeErrorBackground ?? this.badgeErrorBackground,
+        badgeInfoText: badgeInfoText ?? this.badgeInfoText,
+        badgeInfoBackground: badgeInfoBackground ?? this.badgeInfoBackground,
+        badgeNeutralText: badgeNeutralText ?? this.badgeNeutralText,
+        badgeNeutralBackground:
+            badgeNeutralBackground ?? this.badgeNeutralBackground,
+        badgeSubmittedText: badgeSubmittedText ?? this.badgeSubmittedText,
+        badgeSubmittedBackground:
+            badgeSubmittedBackground ?? this.badgeSubmittedBackground,
+        badgeInReviewText: badgeInReviewText ?? this.badgeInReviewText,
+        badgeInReviewBackground:
+            badgeInReviewBackground ?? this.badgeInReviewBackground,
+        badgeApprovedText: badgeApprovedText ?? this.badgeApprovedText,
+        badgeApprovedBackground:
+            badgeApprovedBackground ?? this.badgeApprovedBackground,
+        badgeEscalatedText: badgeEscalatedText ?? this.badgeEscalatedText,
+        badgeEscalatedBackground:
+            badgeEscalatedBackground ?? this.badgeEscalatedBackground,
+        badgeOnHoldText: badgeOnHoldText ?? this.badgeOnHoldText,
+        badgeOnHoldBackground:
+            badgeOnHoldBackground ?? this.badgeOnHoldBackground,
+        tooltipBackground: tooltipBackground ?? this.tooltipBackground,
+        tooltipText: tooltipText ?? this.tooltipText,
+      );
+
   /// Light color mode.
   factory SldsColorTokens.light() => const SldsColorTokens(
         textPrimary: Color(0xff111111),
@@ -269,6 +433,9 @@ class SldsColorTokens {
         borderDecorative: Color(0xffdadde2),
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
+        headerBackground: Color(0xfff7f7f7),
+        headerBorder: Color(0xffdddddd),
+        headerProgressTrack: Color(0xffffffff),
         buttonPrimaryBackground: Color(0xffffc700),
         buttonPrimaryLabel: Color(0xff111111),
         buttonPrimaryHover: Color(0xffe0ae00),
@@ -335,6 +502,9 @@ class SldsColorTokens {
         borderDecorative: Color(0xff374151),
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
+        headerBackground: Color(0xff212529),
+        headerBorder: Color(0xff3f4548),
+        headerProgressTrack: Color(0xff111111),
         buttonPrimaryBackground: Color(0xffffc700),
         buttonPrimaryLabel: Color(0xff111111),
         buttonPrimaryHover: Color(0xffffd740),
@@ -401,6 +571,9 @@ class SldsColorTokens {
         borderDecorative: Color(0xff000000),
         focusRing: Color(0xff000000),
         focusHalo: Color(0xff000000),
+        headerBackground: Color(0xffffffff),
+        headerBorder: Color(0xff000000),
+        headerProgressTrack: Color(0xffffffff),
         buttonPrimaryBackground: Color(0xffffc700),
         buttonPrimaryLabel: Color(0xff000000),
         buttonPrimaryHover: Color(0xffe0ae00),
@@ -458,193 +631,209 @@ class SldsColorTokens {
 /// SLDS dimension tokens.
 class SldsDimensionTokens {
   /// Creates dimension tokens.
-  const SldsDimensionTokens();
+  /// Creates dimension tokens with optional overrides keyed by token name.
+  const SldsDimensionTokens({Map<String, double> overrides = const {}})
+      : _overrides = overrides;
+
+  final Map<String, double> _overrides;
+
+  /// Replaces only the supplied dimension values.
+  SldsDimensionTokens copyWith({Map<String, double> overrides = const {}}) =>
+      SldsDimensionTokens(overrides: {..._overrides, ...overrides});
+
+  double _value(String name, double fallback) => _overrides[name] ?? fallback;
 
   /// No spacing.
-  double get space0 => 0;
+  double get space0 => _value('space0', 0);
 
   /// 1px spacing.
-  double get space1 => 1;
+  double get space1 => _value('space1', 1);
 
   /// 2px spacing.
-  double get space2 => 2;
+  double get space2 => _value('space2', 2);
 
   /// 4px spacing.
-  double get space4 => 4;
+  double get space4 => _value('space4', 4);
 
   /// 6px spacing.
-  double get space6 => 6;
+  double get space6 => _value('space6', 6);
 
   /// 8px spacing.
-  double get space8 => 8;
+  double get space8 => _value('space8', 8);
+
+  /// 10px spacing.
+  double get space10 => _value('space10', 10);
 
   /// 12px spacing.
-  double get space12 => 12;
+  double get space12 => _value('space12', 12);
 
   /// 16px spacing.
-  double get space16 => 16;
+  double get space16 => _value('space16', 16);
 
   /// 20px spacing.
-  double get space20 => 20;
+  double get space20 => _value('space20', 20);
 
   /// 24px spacing.
-  double get space24 => 24;
+  double get space24 => _value('space24', 24);
 
   /// 32px spacing.
-  double get space32 => 32;
+  double get space32 => _value('space32', 32);
 
   /// Medium radius.
-  double get radiusMd => 4;
+  double get radiusMd => _value('radiusMd', 4);
 
   /// XL radius.
-  double get radiusXl => 8;
+  double get radiusXl => _value('radiusXl', 8);
 
   /// 2XL radius.
-  double get radius2xl => 12;
+  double get radius2xl => _value('radius2xl', 12);
 
   /// 3XL radius.
-  double get radius3xl => 16;
+  double get radius3xl => _value('radius3xl', 16);
+
+  /// 4XL radius.
+  double get radius4xl => _value('radius4xl', 24);
 
   /// Full radius.
-  double get radiusFull => 9999;
+  double get radiusFull => _value('radiusFull', 9999);
 
   /// Small button height.
-  double get buttonHeightSmall => 28;
+  double get buttonHeightSmall => _value('buttonHeightSmall', 28);
 
   /// Medium button height.
-  double get buttonHeightMedium => 36;
+  double get buttonHeightMedium => _value('buttonHeightMedium', 36);
 
   /// Large button height.
-  double get buttonHeightLarge => 48;
+  double get buttonHeightLarge => _value('buttonHeightLarge', 48);
 
   /// Extra large button height.
-  double get buttonHeightExtraLarge => 56;
+  double get buttonHeightExtraLarge => _value('buttonHeightExtraLarge', 56);
 
   /// Figma input width.
-  double get inputWidth => 361;
+  double get inputWidth => _value('inputWidth', 361);
 
   /// Figma input height.
-  double get inputHeight => 52;
+  double get inputHeight => _value('inputHeight', 52);
 
   /// Figma text area content height.
-  double get textAreaHeight => 128;
+  double get textAreaHeight => _value('textAreaHeight', 128);
 
   /// Default checkbox size.
-  double get checkboxDefault => 16;
+  double get checkboxDefault => _value('checkboxDefault', 16);
 
   /// Large checkbox size.
-  double get checkboxLarge => 24;
+  double get checkboxLarge => _value('checkboxLarge', 24);
 
   /// Default radio size.
-  double get radioDefault => 16;
+  double get radioDefault => _value('radioDefault', 16);
 
   /// Large radio size.
-  double get radioLarge => 20;
+  double get radioLarge => _value('radioLarge', 20);
 
   /// Toggle width.
-  double get toggleWidth => 50.4;
+  double get toggleWidth => _value('toggleWidth', 50.4);
 
   /// Toggle height.
-  double get toggleHeight => 28;
+  double get toggleHeight => _value('toggleHeight', 28);
 
   /// Toggle thumb size.
-  double get toggleThumb => 22.4;
+  double get toggleThumb => _value('toggleThumb', 22.4);
 
   /// Card width.
-  double get cardWidth => 343;
+  double get cardWidth => _value('cardWidth', 343);
 
   /// Card height.
-  double get cardHeight => 200;
+  double get cardHeight => _value('cardHeight', 200);
 
   /// Card image height.
-  double get cardImageHeight => 160;
+  double get cardImageHeight => _value('cardImageHeight', 160);
 
   /// Dialog width.
-  double get dialogWidth => 300;
+  double get dialogWidth => _value('dialogWidth', 300);
 
   /// Snackbar width.
-  double get snackbarWidth => 361;
+  double get snackbarWidth => _value('snackbarWidth', 361);
 
   /// Figma tab strip width.
-  double get tabStripWidth => 451;
+  double get tabStripWidth => _value('tabStripWidth', 451);
 
   /// Minimum tab badge width.
-  double get tabBadgeMinWidth => 16;
+  double get tabBadgeMinWidth => _value('tabBadgeMinWidth', 16);
 
   /// Default tab badge width.
-  double get tabBadgeWidth => 24;
+  double get tabBadgeWidth => _value('tabBadgeWidth', 24);
 
   /// Figma list item width.
-  double get listItemWidth => 400;
+  double get listItemWidth => _value('listItemWidth', 400);
 
   /// List leading slot size.
-  double get listSlotSize => 40;
+  double get listSlotSize => _value('listSlotSize', 40);
 
   /// Figma accordion width.
-  double get accordionWidth => 400;
+  double get accordionWidth => _value('accordionWidth', 400);
 
   /// Figma progress bar width.
-  double get progressWidth => 339;
+  double get progressWidth => _value('progressWidth', 339);
 
   /// Figma progress label width.
-  double get progressLabelWidth => 40;
+  double get progressLabelWidth => _value('progressLabelWidth', 40);
 
   /// Progress and step segment height.
-  double get progressSegmentHeight => 6;
+  double get progressSegmentHeight => _value('progressSegmentHeight', 6);
 
   /// Figma stepper width.
-  double get stepperWidth => 393;
+  double get stepperWidth => _value('stepperWidth', 393);
 
   /// 20px avatar size.
-  double get avatarSize20 => 20;
+  double get avatarSize20 => _value('avatarSize20', 20);
 
   /// 24px avatar size.
-  double get avatarSize24 => 24;
+  double get avatarSize24 => _value('avatarSize24', 24);
 
   /// 32px avatar size.
-  double get avatarSize32 => 32;
+  double get avatarSize32 => _value('avatarSize32', 32);
 
   /// 40px avatar size.
-  double get avatarSize40 => 40;
+  double get avatarSize40 => _value('avatarSize40', 40);
 
   /// 48px avatar size.
-  double get avatarSize48 => 48;
+  double get avatarSize48 => _value('avatarSize48', 48);
 
   /// 56px avatar size.
-  double get avatarSize56 => 56;
+  double get avatarSize56 => _value('avatarSize56', 56);
 
   /// Small avatar icon size.
-  double get avatarIconSmall => 14;
+  double get avatarIconSmall => _value('avatarIconSmall', 14);
 
   /// Medium avatar icon size.
-  double get avatarIconMedium => 16;
+  double get avatarIconMedium => _value('avatarIconMedium', 16);
 
   /// Large avatar icon size.
-  double get avatarIconLarge => 24;
+  double get avatarIconLarge => _value('avatarIconLarge', 24);
 
   /// Extra large avatar icon size.
-  double get avatarIconExtraLarge => 28;
+  double get avatarIconExtraLarge => _value('avatarIconExtraLarge', 28);
 
   /// Tooltip panel width.
-  double get tooltipWidth => 320;
+  double get tooltipWidth => _value('tooltipWidth', 320);
 
   /// Compact title-only tooltip width.
-  double get tooltipTitleWidth => 72;
+  double get tooltipTitleWidth => _value('tooltipTitleWidth', 72);
 
   /// Tooltip arrow width.
-  double get tooltipArrowWidth => 28;
+  double get tooltipArrowWidth => _value('tooltipArrowWidth', 28);
 
   /// Tooltip arrow height.
-  double get tooltipArrowHeight => 6;
+  double get tooltipArrowHeight => _value('tooltipArrowHeight', 6);
 
   /// Pagination item frame.
-  double get paginationItemSize => 36;
+  double get paginationItemSize => _value('paginationItemSize', 36);
 
   /// Navigation drawer width.
-  double get navigationDrawerWidth => 320;
+  double get navigationDrawerWidth => _value('navigationDrawerWidth', 320);
 
   /// Minimum accessible touch target size.
-  double get tapTargetMin => 48;
+  double get tapTargetMin => _value('tapTargetMin', 48);
 
   /// Transparent alpha channel.
   int get transparentAlpha => 0;
@@ -656,59 +845,146 @@ class SldsDimensionTokens {
   int get raisedAlpha => 13;
 
   /// Standard control border width.
-  double get controlBorderWidth => 1;
+  double get controlBorderWidth => _value('controlBorderWidth', 1);
 
   /// Emphasized control border width.
-  double get emphasizedBorderWidth => 1.5;
+  double get emphasizedBorderWidth => _value('emphasizedBorderWidth', 1.5);
 
   /// Disabled input border width from Figma text input variants.
-  double get inputDisabledBorderWidth => 1.6;
+  double get inputDisabledBorderWidth =>
+      _value('inputDisabledBorderWidth', 1.6);
 
   /// Circular progress stroke width.
-  double get progressStrokeWidth => 2;
+  double get progressStrokeWidth => _value('progressStrokeWidth', 2);
 
   /// Focus ring spread radius.
-  double get focusRingSpread => 3;
+  double get focusRingSpread => _value('focusRingSpread', 3);
 
   /// Overlay elevation blur radius.
-  double get elevationBlur => 15;
+  double get elevationBlur => _value('elevationBlur', 15);
 
   /// Overlay elevation y-offset.
-  double get elevationOffsetY => 10;
+  double get elevationOffsetY => _value('elevationOffsetY', 10);
 
   /// Overlay elevation spread radius.
-  double get elevationSpread => -3;
+  double get elevationSpread => _value('elevationSpread', -3);
 
   /// Card elevation blur radius.
-  double get cardShadowBlur => 8;
+  double get cardShadowBlur => _value('cardShadowBlur', 8);
 
   /// Card elevation y-offset.
-  double get cardShadowOffsetY => 2;
+  double get cardShadowOffsetY => _value('cardShadowOffsetY', 2);
 
   /// Dropdown open menu width.
-  double get dropdownMenuWidth => 362;
+  double get dropdownMenuWidth => _value('dropdownMenuWidth', 362);
 
   /// Medium icon button frame.
-  double get iconButtonMedium => 36;
+  double get iconButtonMedium => _value('iconButtonMedium', 36);
 
   /// Medium icon size.
-  double get iconSizeMedium => 20;
+  double get iconSizeMedium => _value('iconSizeMedium', 20);
 
   /// Snackbar shadow blur radius.
-  double get snackbarShadowBlur => 7.5;
+  double get snackbarShadowBlur => _value('snackbarShadowBlur', 7.5);
 }
 
 /// SLDS typography tokens.
 class SldsTypographyTokens {
   /// Creates typography tokens.
-  const SldsTypographyTokens();
+  const SldsTypographyTokens({
+    this.fontFamily = 'Google Sans',
+    TextStyle? body1,
+    TextStyle? body2,
+    TextStyle? caption1,
+    TextStyle? caption2,
+    TextStyle? mobileCaption2,
+    TextStyle? mobileDisplay1,
+    TextStyle? display2,
+    TextStyle? heading4,
+    TextStyle? snackbarCaption,
+    TextStyle? title1,
+    TextStyle? heading1,
+    TextStyle? heading2,
+    TextStyle? desktopHeading2,
+    TextStyle? heading3,
+    TextStyle? desktopTitle1,
+  })  : _body1 = body1,
+        _body2 = body2,
+        _caption1 = caption1,
+        _caption2 = caption2,
+        _mobileCaption2 = mobileCaption2,
+        _mobileDisplay1 = mobileDisplay1,
+        _display2 = display2,
+        _heading4 = heading4,
+        _snackbarCaption = snackbarCaption,
+        _title1 = title1,
+        _heading1 = heading1,
+        _heading2 = heading2,
+        _desktopHeading2 = desktopHeading2,
+        _heading3 = heading3,
+        _desktopTitle1 = desktopTitle1;
+
+  /// Creates a copy with only the supplied typography values replaced.
+  SldsTypographyTokens copyWith({
+    String? fontFamily,
+    TextStyle? body1,
+    TextStyle? body2,
+    TextStyle? caption1,
+    TextStyle? caption2,
+    TextStyle? mobileCaption2,
+    TextStyle? mobileDisplay1,
+    TextStyle? display2,
+    TextStyle? heading4,
+    TextStyle? snackbarCaption,
+    TextStyle? title1,
+    TextStyle? heading1,
+    TextStyle? heading2,
+    TextStyle? desktopHeading2,
+    TextStyle? heading3,
+    TextStyle? desktopTitle1,
+  }) =>
+      SldsTypographyTokens(
+        fontFamily: fontFamily ?? this.fontFamily,
+        body1: body1 ?? _body1,
+        body2: body2 ?? _body2,
+        caption1: caption1 ?? _caption1,
+        caption2: caption2 ?? _caption2,
+        mobileCaption2: mobileCaption2 ?? _mobileCaption2,
+        mobileDisplay1: mobileDisplay1 ?? _mobileDisplay1,
+        display2: display2 ?? _display2,
+        heading4: heading4 ?? _heading4,
+        snackbarCaption: snackbarCaption ?? _snackbarCaption,
+        title1: title1 ?? _title1,
+        heading1: heading1 ?? _heading1,
+        heading2: heading2 ?? _heading2,
+        desktopHeading2: desktopHeading2 ?? _desktopHeading2,
+        heading3: heading3 ?? _heading3,
+        desktopTitle1: desktopTitle1 ?? _desktopTitle1,
+      );
 
   /// Font stack primary family name.
-  String get fontFamily => 'Google Sans';
+  final String fontFamily;
+  final TextStyle? _body1;
+  final TextStyle? _body2;
+  final TextStyle? _caption1;
+  final TextStyle? _caption2;
+  final TextStyle? _mobileCaption2;
+  final TextStyle? _mobileDisplay1;
+  final TextStyle? _display2;
+  final TextStyle? _heading4;
+  final TextStyle? _snackbarCaption;
+  final TextStyle? _title1;
+  final TextStyle? _heading1;
+  final TextStyle? _heading2;
+  final TextStyle? _desktopHeading2;
+  final TextStyle? _heading3;
+  final TextStyle? _desktopTitle1;
 
   /// Mobile body 1 style.
-  TextStyle get body1 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get body1 =>
+      _body1 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 15,
         height: 20 / 15,
         fontWeight: FontWeight.w400,
@@ -716,8 +992,10 @@ class SldsTypographyTokens {
       );
 
   /// Desktop body 2 style.
-  TextStyle get body2 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get body2 =>
+      _body2 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 14,
         height: 22 / 14,
         fontWeight: FontWeight.w400,
@@ -725,17 +1003,76 @@ class SldsTypographyTokens {
       );
 
   /// Caption style.
-  TextStyle get caption1 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get caption1 =>
+      _caption1 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 12,
         height: 16 / 12,
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
       );
 
+  /// Desktop caption 2 style.
+  TextStyle get caption2 =>
+      _caption2 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 11,
+        height: 16 / 11,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.3,
+      );
+
+  /// Mobile caption 2 style.
+  TextStyle get mobileCaption2 =>
+      _mobileCaption2 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 11,
+        height: 20 / 11,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+      );
+
+  /// Mobile display 1 style used by numeric error-state codes.
+  TextStyle get mobileDisplay1 =>
+      _mobileDisplay1 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 36,
+        height: 44 / 36,
+        fontWeight: FontWeight.w500,
+        letterSpacing: -2,
+      );
+
+  /// Desktop display 2 style.
+  TextStyle get display2 =>
+      _display2 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 44,
+        height: 56 / 44,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+      );
+
+  /// Desktop heading 4 style.
+  TextStyle get heading4 =>
+      _heading4 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 20,
+        height: 32 / 20,
+        fontWeight: FontWeight.w500,
+        letterSpacing: -0.1,
+      );
+
   /// Snackbar caption style.
-  TextStyle get snackbarCaption => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get snackbarCaption =>
+      _snackbarCaption ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 12,
         height: 18 / 12,
         fontWeight: FontWeight.w400,
@@ -743,26 +1080,54 @@ class SldsTypographyTokens {
       );
 
   /// Mobile title style.
-  TextStyle get title1 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get title1 =>
+      _title1 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 17,
         height: 24 / 17,
         fontWeight: FontWeight.w500,
         letterSpacing: 0,
       );
 
+  /// Mobile heading 1 style.
+  TextStyle get heading1 =>
+      _heading1 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 26,
+        height: 28 / 26,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0,
+      );
+
   /// Mobile heading 2 style.
-  TextStyle get heading2 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get heading2 =>
+      _heading2 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 22,
         height: 32 / 22,
         fontWeight: FontWeight.w500,
         letterSpacing: 0,
       );
 
+  /// Desktop heading 2 style.
+  TextStyle get desktopHeading2 =>
+      _desktopHeading2 ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 28,
+        height: 40 / 28,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.2,
+      );
+
   /// Mobile heading 3 style.
-  TextStyle get heading3 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get heading3 =>
+      _heading3 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 26,
         height: 36 / 26,
         fontWeight: FontWeight.w700,
@@ -770,8 +1135,10 @@ class SldsTypographyTokens {
       );
 
   /// Desktop title style.
-  TextStyle get desktopTitle1 => const TextStyle(
-        fontFamily: 'Google Sans',
+  TextStyle get desktopTitle1 =>
+      _desktopTitle1 ??
+      TextStyle(
+        fontFamily: fontFamily,
         fontSize: 18,
         height: 28 / 18,
         fontWeight: FontWeight.w500,
@@ -782,18 +1149,38 @@ class SldsTypographyTokens {
 /// SLDS motion tokens.
 class SldsMotionTokens {
   /// Creates motion tokens.
-  const SldsMotionTokens({required this.reducedMotion});
+  const SldsMotionTokens({
+    required this.reducedMotion,
+    this.fastDuration = const Duration(milliseconds: 120),
+    this.normalDuration = const Duration(milliseconds: 180),
+  });
 
   /// Whether reduced motion is active.
   final bool reducedMotion;
 
+  /// Fast transition before reduced-motion handling.
+  final Duration fastDuration;
+
+  /// Normal transition before reduced-motion handling.
+  final Duration normalDuration;
+
+  /// Creates a copy with only the supplied motion values replaced.
+  SldsMotionTokens copyWith({
+    bool? reducedMotion,
+    Duration? fastDuration,
+    Duration? normalDuration,
+  }) =>
+      SldsMotionTokens(
+        reducedMotion: reducedMotion ?? this.reducedMotion,
+        fastDuration: fastDuration ?? this.fastDuration,
+        normalDuration: normalDuration ?? this.normalDuration,
+      );
+
   /// Fast transition duration.
-  Duration get fast =>
-      reducedMotion ? Duration.zero : const Duration(milliseconds: 120);
+  Duration get fast => reducedMotion ? Duration.zero : fastDuration;
 
   /// Normal transition duration.
-  Duration get normal =>
-      reducedMotion ? Duration.zero : const Duration(milliseconds: 180);
+  Duration get normal => reducedMotion ? Duration.zero : normalDuration;
 }
 
 /// Combined SLDS token set for a mode.
@@ -817,6 +1204,20 @@ class SldsTokenSet {
 
   /// Motion tokens.
   final SldsMotionTokens motion;
+
+  /// Creates a token set with only the supplied categories replaced.
+  SldsTokenSet copyWith({
+    SldsColorTokens? colors,
+    SldsDimensionTokens? dimensions,
+    SldsTypographyTokens? typography,
+    SldsMotionTokens? motion,
+  }) =>
+      SldsTokenSet(
+        colors: colors ?? this.colors,
+        dimensions: dimensions ?? this.dimensions,
+        typography: typography ?? this.typography,
+        motion: motion ?? this.motion,
+      );
 
   /// Light mode token set.
   factory SldsTokenSet.light({bool reducedMotion = false}) => SldsTokenSet(

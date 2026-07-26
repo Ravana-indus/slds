@@ -40,6 +40,7 @@ class SldsNavigationDrawer extends StatelessWidget {
     required this.items,
     this.footer,
     this.state,
+    this.width,
   });
 
   /// Drawer title.
@@ -54,6 +55,9 @@ class SldsNavigationDrawer extends StatelessWidget {
   /// Optional forced visual state.
   final SldsComponentState? state;
 
+  /// Optional desktop reference width. Narrow parents constrain the drawer.
+  final double? width;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
@@ -62,48 +66,71 @@ class SldsNavigationDrawer extends StatelessWidget {
     return Semantics(
       container: true,
       label: title,
-      child: Container(
-        width: tokens.dimensions.navigationDrawerWidth,
-        padding: EdgeInsets.all(tokens.dimensions.space16),
-        decoration: BoxDecoration(
-          color: tokens.colors.surfaceCard,
-          border: Border(
-            right: BorderSide(color: tokens.colors.borderDecorative),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              locale: Localizations.maybeLocaleOf(context),
-              style: tokens.typography.title1.copyWith(
-                color: disabled
-                    ? tokens.colors.disabledForeground
-                    : tokens.colors.textPrimary,
-              ),
+      child: LayoutBuilder(builder: (context, constraints) {
+        final desired = width ?? tokens.dimensions.navigationDrawerWidth;
+        final resolved = constraints.hasBoundedWidth
+            ? desired.clamp(0.0, constraints.maxWidth).toDouble()
+            : desired;
+        return Container(
+          width: resolved,
+          padding: EdgeInsets.all(tokens.dimensions.space16),
+          decoration: BoxDecoration(
+            color: tokens.colors.surfaceCard,
+            border: Border(
+              right: BorderSide(color: tokens.colors.borderDecorative),
             ),
-            SizedBox(height: tokens.dimensions.space16),
-            for (final item in items) ...[
-              SldsListItem(
-                title: item.label,
-                description: item.description,
-                leading: item.icon == null ? null : Icon(item.icon),
-                trailing: item.selected ? const Icon(Icons.check) : null,
-                onTap: disabled ? null : item.onTap,
-                state: item.selected
-                    ? SldsComponentState.active
-                    : state ?? SldsComponentState.defaultState,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                locale: Localizations.maybeLocaleOf(context),
+                style: tokens.typography.title1.copyWith(
+                  color: disabled
+                      ? tokens.colors.disabledForeground
+                      : tokens.colors.textPrimary,
+                ),
               ),
-              SizedBox(height: tokens.dimensions.space4),
+              SizedBox(height: tokens.dimensions.space16),
+              if (constraints.hasBoundedHeight)
+                Expanded(
+                  child: ListView.separated(
+                    shrinkWrap: true,
+                    itemCount: items.length,
+                    separatorBuilder: (context, index) =>
+                        SizedBox(height: tokens.dimensions.space4),
+                    itemBuilder: (context, index) => _item(index, disabled),
+                  ),
+                )
+              else
+                for (var index = 0; index < items.length; index++) ...[
+                  _item(index, disabled),
+                  if (index < items.length - 1)
+                    SizedBox(height: tokens.dimensions.space4),
+                ],
+              if (footer != null) ...[
+                if (constraints.hasBoundedHeight) const Spacer(),
+                footer!,
+              ],
             ],
-            if (footer != null) ...[
-              const Spacer(),
-              footer!,
-            ],
-          ],
-        ),
-      ),
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _item(int index, bool disabled) {
+    final item = items[index];
+    return SldsListItem(
+      title: item.label,
+      description: item.description,
+      leading: item.icon == null ? null : Icon(item.icon),
+      trailing: item.selected ? const Icon(Icons.check) : null,
+      onTap: disabled ? null : item.onTap,
+      state: item.selected
+          ? SldsComponentState.active
+          : state ?? SldsComponentState.defaultState,
     );
   }
 }

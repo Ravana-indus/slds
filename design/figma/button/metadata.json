@@ -1,0 +1,22 @@
+{
+  "component": "Button",
+  "source": {
+    "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+    "nodeId": "213:1969",
+    "url": "https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=213-1969"
+  },
+  "capture": {
+    "date": "2026-07-26",
+    "image": "button-component-set.png",
+    "dimensions": { "width": 800, "height": 1788 },
+    "sha256": "6aae8f8f352d8147e80b1a9a281203b65d24a1c13bafdb557f43bcad85eb3d68"
+  },
+  "figmaProperties": ["buttonLabel", "leadingIcon", "trailingIcon", "type", "size", "state"],
+  "approvedMatrix": {
+    "variants": ["Primary", "Secondary", "Ghost", "Destructive"],
+    "sizes": ["Small", "Medium", "Large", "Extra Large"],
+    "states": ["Default", "Hover", "Focus", "Pressed", "Disabled", "Loading"],
+    "combinations": 96
+  },
+  "approval": "pending-widgetbook-review"
+}

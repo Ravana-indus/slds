@@ -1,254 +1,116 @@
 import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
-import 'slds_focus.dart';
+import '../tokens/slds_tokens.dart';
 import 'slds_state.dart';
 
-/// Avatar sizes from the Figma Display & Data page.
-enum SldsAvatarSize {
-  /// 20px.
-  size20,
+/// The six Avatar sizes supplied by SLDS Figma.
+enum SldsAvatarSize { size20, size24, size32, size40, size48, size56 }
 
-  /// 24px.
-  size24,
+/// The content types supplied by the SLDS Avatar Figma component set.
+enum SldsAvatarVariant { image, text, icon }
 
-  /// 32px.
-  size32,
-
-  /// 40px.
-  size40,
-
-  /// 48px.
-  size48,
-
-  /// 56px.
-  size56,
-}
-
-/// Avatar content variants.
-enum SldsAvatarVariant {
-  /// Image avatar.
-  image,
-
-  /// Initials avatar.
-  text,
-
-  /// Icon avatar.
-  icon,
-}
-
-/// Figma-backed SLDS avatar.
+/// A Figma-backed SLDS Avatar.
+///
+/// Image avatars use [image]. Text and icon avatars use the Figma yellow
+/// avatar surface. Provide [semanticLabel] for meaningful user images.
 class SldsAvatar extends StatelessWidget {
   /// Creates an SLDS avatar.
   const SldsAvatar({
     super.key,
     this.image,
-    this.initials = 'LK',
+    this.initials,
     this.icon = Icons.person_outline,
-    this.size = SldsAvatarSize.size40,
-    this.variant = SldsAvatarVariant.text,
-    this.state,
+    this.size = SldsAvatarSize.size20,
+    this.variant = SldsAvatarVariant.image,
     this.semanticLabel,
+    @Deprecated('Avatar has no generic Figma state. Use variant instead.')
+    this.state,
   });
 
-  /// Optional image provider.
+  /// Optional image used by the image variant.
   final ImageProvider? image;
 
-  /// Initials for text avatars.
-  final String initials;
+  /// Initials used by the text variant.
+  final String? initials;
 
-  /// Icon for icon avatars.
+  /// Icon used by the icon variant.
   final IconData icon;
 
-  /// Avatar size.
+  /// Figma size property.
   final SldsAvatarSize size;
 
-  /// Avatar content variant.
+  /// Figma content type property.
   final SldsAvatarVariant variant;
 
-  /// Optional forced visual state.
-  final SldsComponentState? state;
-
-  /// Screen reader label.
+  /// Accessible name for a meaningful avatar image.
   final String? semanticLabel;
+
+  /// Legacy generic state retained only during the Alpha migration.
+  final SldsComponentState? state;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    final dimension = _dimension(context);
-    final colors = _AvatarColors.resolve(context, state);
-    final effectiveVariant =
-        state == SldsComponentState.empty ? SldsAvatarVariant.icon : variant;
-
-    Widget child;
-    if (state == SldsComponentState.loading) {
-      child = SizedBox.square(
-        dimension: _iconDimension(context),
-        child: CircularProgressIndicator(
-          strokeWidth: tokens.dimensions.progressStrokeWidth,
-          valueColor: AlwaysStoppedAnimation<Color>(colors.foreground),
+    final dimension = _dimension(tokens.dimensions);
+    final imageVariant = variant == SldsAvatarVariant.image && image != null;
+    final foreground = tokens.colors.buttonPrimaryLabel;
+    final content = switch (variant) {
+      SldsAvatarVariant.image when image != null => Image(
+          image: image!,
+          fit: BoxFit.cover,
+          width: dimension,
+          height: dimension),
+      SldsAvatarVariant.icon =>
+        Icon(icon, size: _iconDimension(tokens.dimensions), color: foreground),
+      _ => Text(
+          initials ?? '',
+          locale: Localizations.maybeLocaleOf(context),
+          maxLines: 1,
+          overflow: TextOverflow.clip,
+          textAlign: TextAlign.center,
+          style: _textStyle(tokens.typography).copyWith(color: foreground),
         ),
-      );
-    } else if (effectiveVariant == SldsAvatarVariant.image && image != null) {
-      child = Image(image: image!, fit: BoxFit.cover);
-    } else if (effectiveVariant == SldsAvatarVariant.icon) {
-      child =
-          Icon(icon, size: _iconDimension(context), color: colors.foreground);
-    } else {
-      child = Text(
-        initials,
-        locale: Localizations.maybeLocaleOf(context),
-        style: _textStyle(context).copyWith(color: colors.foreground),
-        textAlign: TextAlign.center,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      );
-    }
-
+    };
     return Semantics(
-      image: effectiveVariant == SldsAvatarVariant.image,
+      image: imageVariant,
       label: semanticLabel,
-      child: Container(
-        width: dimension,
-        height: dimension,
-        decoration: BoxDecoration(
-          color: effectiveVariant == SldsAvatarVariant.image && image != null
-              ? tokens.colors.surfaceCard.withAlpha(
-                  tokens.dimensions.transparentAlpha,
-                )
-              : colors.background,
-          shape: BoxShape.circle,
-          border: Border.all(color: colors.border),
-          boxShadow:
-              state == SldsComponentState.focus ? sldsFocusRing(tokens) : null,
+      child: SizedBox.square(
+        dimension: dimension,
+        child: ClipOval(
+          child: ColoredBox(
+            color: imageVariant
+                ? tokens.colors.surfaceCard
+                : tokens.colors.buttonPrimaryBackground,
+            child: Center(child: content),
+          ),
         ),
-        clipBehavior: Clip.antiAlias,
-        child: Center(child: child),
       ),
     );
   }
 
-  double _dimension(BuildContext context) {
-    final d = context.slds.dimensions;
-    switch (size) {
-      case SldsAvatarSize.size20:
-        return d.avatarSize20;
-      case SldsAvatarSize.size24:
-        return d.avatarSize24;
-      case SldsAvatarSize.size32:
-        return d.avatarSize32;
-      case SldsAvatarSize.size40:
-        return d.avatarSize40;
-      case SldsAvatarSize.size48:
-        return d.avatarSize48;
-      case SldsAvatarSize.size56:
-        return d.avatarSize56;
-    }
-  }
+  double _dimension(SldsDimensionTokens d) => switch (size) {
+        SldsAvatarSize.size20 => d.avatarSize20,
+        SldsAvatarSize.size24 => d.avatarSize24,
+        SldsAvatarSize.size32 => d.avatarSize32,
+        SldsAvatarSize.size40 => d.avatarSize40,
+        SldsAvatarSize.size48 => d.avatarSize48,
+        SldsAvatarSize.size56 => d.avatarSize56,
+      };
 
-  double _iconDimension(BuildContext context) {
-    final d = context.slds.dimensions;
-    switch (size) {
-      case SldsAvatarSize.size20:
-        return d.avatarIconSmall;
-      case SldsAvatarSize.size24:
-        return d.avatarIconMedium;
-      case SldsAvatarSize.size32:
-        return d.iconSizeMedium;
-      case SldsAvatarSize.size40:
-      case SldsAvatarSize.size48:
-        return d.avatarIconLarge;
-      case SldsAvatarSize.size56:
-        return d.avatarIconExtraLarge;
-    }
-  }
+  double _iconDimension(SldsDimensionTokens d) => switch (size) {
+        SldsAvatarSize.size20 => d.avatarIconSmall,
+        SldsAvatarSize.size24 => d.avatarIconMedium,
+        SldsAvatarSize.size32 => d.iconSizeMedium,
+        SldsAvatarSize.size40 || SldsAvatarSize.size48 => d.avatarIconLarge,
+        SldsAvatarSize.size56 => d.avatarIconExtraLarge,
+      };
 
-  TextStyle _textStyle(BuildContext context) {
-    final t = context.slds.typography;
-    switch (size) {
-      case SldsAvatarSize.size20:
-      case SldsAvatarSize.size24:
-        return t.caption1;
-      case SldsAvatarSize.size32:
-        return t.body1;
-      case SldsAvatarSize.size40:
-        return t.title1;
-      case SldsAvatarSize.size48:
-        return t.heading2;
-      case SldsAvatarSize.size56:
-        return t.heading3;
-    }
-  }
-}
-
-class _AvatarColors {
-  const _AvatarColors({
-    required this.background,
-    required this.foreground,
-    required this.border,
-  });
-
-  final Color background;
-  final Color foreground;
-  final Color border;
-
-  static _AvatarColors resolve(
-      BuildContext context, SldsComponentState? state) {
-    final c = context.slds.colors;
-    final transparent = c.surfaceCard.withAlpha(
-      context.slds.dimensions.transparentAlpha,
-    );
-    switch (state) {
-      case SldsComponentState.disabled:
-        return _AvatarColors(
-          background: c.disabledBackground,
-          foreground: c.disabledForeground,
-          border: c.disabledBackground,
-        );
-      case SldsComponentState.error:
-        return _AvatarColors(
-          background: c.badgeErrorBackground,
-          foreground: c.error,
-          border: c.error,
-        );
-      case SldsComponentState.success:
-        return _AvatarColors(
-          background: c.badgeSuccessBackground,
-          foreground: c.success,
-          border: c.success,
-        );
-      case SldsComponentState.hover:
-      case SldsComponentState.empty:
-        return _AvatarColors(
-          background: c.surfaceHover,
-          foreground: c.textPrimary,
-          border: c.borderDecorative,
-        );
-      case SldsComponentState.focus:
-        return _AvatarColors(
-          background: c.buttonPrimaryBackground,
-          foreground: c.buttonPrimaryLabel,
-          border: c.focusRing,
-        );
-      case SldsComponentState.active:
-        return _AvatarColors(
-          background: c.buttonPrimaryHover,
-          foreground: c.buttonPrimaryLabel,
-          border: c.buttonPrimaryHover,
-        );
-      case SldsComponentState.loading:
-        return _AvatarColors(
-          background: c.surfaceHover,
-          foreground: c.textSecondary,
-          border: c.borderDecorative,
-        );
-      case SldsComponentState.defaultState:
-      case null:
-        return _AvatarColors(
-          background: c.buttonPrimaryBackground,
-          foreground: c.buttonPrimaryLabel,
-          border: transparent,
-        );
-    }
-  }
+  TextStyle _textStyle(SldsTypographyTokens t) => switch (size) {
+        SldsAvatarSize.size20 || SldsAvatarSize.size24 => t.caption1,
+        SldsAvatarSize.size32 => t.body1,
+        SldsAvatarSize.size40 => t.title1,
+        SldsAvatarSize.size48 => t.heading2,
+        SldsAvatarSize.size56 => t.heading3,
+      };
 }

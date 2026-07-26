@@ -48,6 +48,22 @@ export default function Home() {
             >
               Browse Components
             </Link>
+            <a
+              href={process.env.NEXT_PUBLIC_STORYBOOK_URL ?? 'https://slds-storybook.vercel.app'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-md border border-[var(--color-action-secondary-border)] bg-[var(--color-action-secondary)] px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-surface-hover)]"
+            >
+              Web Components — Open Storybook
+            </a>
+            <a
+              href={process.env.NEXT_PUBLIC_WIDGETBOOK_URL ?? 'https://slds-widgetbook.vercel.app'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-md border border-[var(--color-action-secondary-border)] bg-[var(--color-action-secondary)] px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-surface-hover)]"
+            >
+              Mobile Components — Open Widgetbook
+            </a>
           </div>
 
           <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-[var(--color-border-decorative)] pt-10 sm:grid-cols-4">

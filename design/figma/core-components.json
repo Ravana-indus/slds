@@ -1,0 +1,207 @@
+{
+  "$schema": "https://slds-alpha.local/schemas/figma-component-manifest-v1.json",
+  "file": {
+    "name": "SLDS_Alpha V0.1",
+    "key": "FicNTPKmH6HF7KZaZYRDKG"
+  },
+  "capturedAt": "2026-07-26",
+  "components": [
+    {
+      "name": "Button",
+      "nodeId": "213:1969",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 800, "height": 1788 },
+      "properties": {
+        "Leading Icon": "BOOLEAN",
+        "Trailing Icon": "BOOLEAN",
+        "Button Label": "TEXT",
+        "State": ["Loading", "Disabled", "Pressed", "Focus", "Hover", "Default"],
+        "Type": ["Destructive", "Ghost", "Secondary", "Primary"],
+        "Size": ["Small", "Medium", "Large", "Extra Large"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "implemented-pending-web-review"
+    },
+    {
+      "name": "Icon Button",
+      "nodeId": "217:9203",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 358, "height": 1788 },
+      "properties": {
+        "Icon Container": "INSTANCE_SWAP",
+        "State": ["Default", "Hover", "Focus", "Pressed", "Disabled", "Loading"],
+        "Type": ["Primary", "Secondary", "Ghost", "Destructive"],
+        "Size": ["Extra Large", "Large", "Medium", "Small"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "implemented-pending-web-review"
+    },
+    {
+      "name": "Text Input",
+      "nodeId": "391:2787",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 1568, "height": 138 },
+      "properties": {
+        "Leading Icon": "INSTANCE_SWAP",
+        "Trailing Icon": "INSTANCE_SWAP",
+        "Show Info Button": "BOOLEAN",
+        "Show Leading Icon": "BOOLEAN",
+        "Show Trailing Icon": "BOOLEAN",
+        "Show Helper Text": "BOOLEAN",
+        "Show Required": "BOOLEAN",
+        "Type": ["Text (Defualt)"],
+        "State": ["Default", "Focused", "Error", "Disabled"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "approved-2026-07-26"
+    },
+    {
+      "name": "Text Area",
+      "nodeId": "515:991",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 1568, "height": 214 },
+      "properties": {
+        "Required": "BOOLEAN",
+        "Show Help Text": "BOOLEAN",
+        "Show Letter Count": "BOOLEAN",
+        "Show Required": "BOOLEAN",
+        "State": ["Default", "Focused", "Error", "Disabled"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "approved-2026-07-26"
+    },
+    {
+      "name": "Dropdown",
+      "nodeId": "543:6439",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 393, "height": 802 },
+      "properties": {
+        "Show Help Text": "BOOLEAN",
+        "Show Required": "BOOLEAN",
+        "State": ["Default", "Filling", "Variant3"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review",
+      "note": "Figma State=Default, Filling and Variant3 map to defaultState, filling and selectedOpen. Interactive menus use an overlay and functional search while visual states retain the frozen Figma geometry."
+    },
+    {
+      "name": "Checkbox",
+      "nodeId": "542:442",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 90, "height": 396 },
+      "properties": {
+        "Size": ["Large", "Default"],
+        "Indeterminate": ["False", "True"],
+        "Checked": ["False", "True"],
+        "Focused": ["False", "True"],
+        "Disabled": ["True", "False"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Radio",
+      "nodeId": "541:307",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 79, "height": 216 },
+      "properties": {
+        "Size": ["Default", "Large"],
+        "Selected": ["False", "True"],
+        "Focused": ["False", "True"],
+        "Disabled": ["False", "True"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Toggle",
+      "nodeId": "543:6036",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 82.4, "height": 295 },
+      "properties": {
+        "Property 1": ["Checked", "Checked - Focus", "Default", "Default - Focus", "Disable - Checked", "Disable - Default"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review",
+      "note": "Replace the generic Figma property name with the accepted public API name during implementation."
+    },
+    {
+      "name": "Badge",
+      "nodeId": "459:1448",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 138, "height": 596 },
+      "properties": {
+        "Type": ["Success", "Pending", "Error", "Info", "Neutral", "Draft", "Submitted", "In Review", "Approved", "Rejected", "Escalated", "On Hold", "Archived"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Dialog",
+      "nodeId": "533:3910",
+      "type": "COMPONENT",
+      "dimensions": { "width": 300, "height": 178 },
+      "properties": {},
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Top Navigation Bar",
+      "nodeId": "346:3816",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 425, "height": 176 },
+      "properties": {
+        "Page Title": "TEXT",
+        "Trailing Button": "BOOLEAN",
+        "Leading Button": "BOOLEAN",
+        "Progress Bar": "BOOLEAN",
+        "State": ["Default", "Progress"]
+      },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Form Fieldset",
+      "nodeId": "1097:5141",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 640, "height": 280 },
+      "properties": { "Property 1": ["Default"] },
+      "flutterStatus": "approved-2026-07-26",
+      "webStatus": "implemented-pending-web-review"
+    },
+    {
+      "name": "Accordion",
+      "nodeId": "533:3035",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 432, "height": 268 },
+      "properties": {
+        "Property 1": ["Collapse", "Expand"]
+      },
+      "flutterStatus": "implemented-pending-consolidated-flutter-review",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Avatar",
+      "nodeId": "502:3768",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 239, "height": 306 },
+      "properties": {
+        "Size": ["20px", "24px", "32px", "40px", "48px", "56px"],
+        "Type": ["Image", "Text", "Icon"]
+      },
+      "flutterStatus": "implemented-pending-consolidated-flutter-review",
+      "webStatus": "blocked-by-flutter-review"
+    },
+    {
+      "name": "Tooltip",
+      "nodeId": "502:4336",
+      "type": "COMPONENT_SET",
+      "dimensions": { "width": 360, "height": 298 },
+      "properties": {
+        "Side": ["Action Tooltip", "Title + Description", "Title"]
+      },
+      "flutterStatus": "implemented-pending-consolidated-flutter-review",
+      "webStatus": "blocked-by-flutter-review"
+    }
+  ]
+}

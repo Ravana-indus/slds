@@ -1,0 +1,16 @@
+{
+  "fileKey": "FicNTPKmH6HF7KZaZYRDKG",
+  "fileName": "SLDS_Alpha V0.1",
+  "component": "Badge",
+  "nodeId": "459:1448",
+  "type": "COMPONENT_SET",
+  "dimensions": { "width": 138, "height": 596 },
+  "capturedAt": "2026-07-26",
+  "properties": {
+    "Type": ["Success", "Pending", "Error", "Info", "Neutral", "Draft", "Submitted", "In Review", "Approved", "Rejected", "Escalated", "On Hold", "Archived"]
+  },
+  "referenceImage": {
+    "path": "badge-component-set.png",
+    "sha256": "218693bdc432cc03679fb2310f8fc4ecb862cf61b2344430fc17214995d3fd98"
+  }
+}

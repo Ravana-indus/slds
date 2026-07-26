@@ -11,7 +11,8 @@ class SldsToggle extends StatefulWidget {
     super.key,
     required this.value,
     required this.onChanged,
-    this.state,
+    this.focused = false,
+    @Deprecated('Use focused or a null onChanged callback instead.') this.state,
     this.semanticLabel,
   });
 
@@ -21,7 +22,13 @@ class SldsToggle extends StatefulWidget {
   /// Change callback.
   final ValueChanged<bool>? onChanged;
 
-  /// Optional forced visual state.
+  /// Forces the Figma focus treatment for catalog and visual-test renders.
+  ///
+  /// Runtime keyboard focus is also reflected automatically.
+  final bool focused;
+
+  /// Legacy Alpha compatibility state. Do not use this in new code.
+  @Deprecated('Use focused or a null onChanged callback instead.')
   final SldsComponentState? state;
 
   /// Screen reader label.
@@ -39,16 +46,13 @@ class _SldsToggleState extends State<SldsToggle> {
     final tokens = context.slds;
     final dimensions = tokens.dimensions;
     final colors = tokens.colors;
-    final state = widget.state ??
-        (_focused ? SldsComponentState.focus : SldsComponentState.defaultState);
-    final enabled = widget.onChanged != null && !sldsStateIsDisabled(state);
+    final legacyDisabled = widget.state == SldsComponentState.disabled;
+    final focused =
+        widget.focused || _focused || widget.state == SldsComponentState.focus;
+    final enabled = widget.onChanged != null && !legacyDisabled;
     final Color trackColor;
     if (!enabled) {
       trackColor = colors.disabledBackground;
-    } else if (state == SldsComponentState.error) {
-      trackColor = colors.error;
-    } else if (state == SldsComponentState.success) {
-      trackColor = colors.success;
     } else if (widget.value) {
       trackColor = colors.buttonPrimaryBackground;
     } else {
@@ -97,9 +101,7 @@ class _SldsToggleState extends State<SldsToggle> {
                 decoration: BoxDecoration(
                   color: trackColor,
                   borderRadius: BorderRadius.circular(dimensions.radiusFull),
-                  boxShadow: state == SldsComponentState.focus
-                      ? sldsFocusRing(tokens)
-                      : null,
+                  boxShadow: focused ? sldsFocusRing(tokens) : null,
                 ),
                 alignment:
                     widget.value ? Alignment.centerRight : Alignment.centerLeft,
