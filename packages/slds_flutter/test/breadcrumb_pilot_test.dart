@@ -14,7 +14,7 @@ void main() {
             body: SldsBreadcrumbs(items: [
               SldsBreadcrumbItem(
                 label: 'Home',
-                leading: const Icon(Icons.home),
+                leading: const Icon(Icons.home_outlined),
                 onPressed: () => taps++,
               ),
               const SldsBreadcrumbItem(
@@ -56,5 +56,46 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     addTearDown(() => tester.binding.setSurfaceSize(null));
+  });
+
+  testWidgets('uses the Figma 14/22 label and 16px caller icon slots',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SldsTheme(
+          data: SldsTokenSet.light(),
+          child: Scaffold(
+            body: SldsBreadcrumbs(
+              items: [
+                SldsBreadcrumbItem(
+                  label: 'Home',
+                  leading: const Icon(Icons.home_outlined, size: 72),
+                  trailing: const Icon(Icons.chevron_right, size: 72),
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final style = tester.widget<Text>(find.text('Home')).style!;
+    expect(style.fontSize, 14);
+    expect(style.height, closeTo(22 / 14, .0001));
+    expect(
+      find.descendant(
+        of: find.byType(SldsBreadcrumbs),
+        matching: find.byType(FittedBox),
+      ),
+      findsNWidgets(2),
+    );
+    final slots = find.descendant(
+      of: find.byType(SldsBreadcrumbs),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is SizedBox && widget.width == 16 && widget.height == 16,
+      ),
+    );
+    expect(slots, findsNWidgets(2));
   });
 }

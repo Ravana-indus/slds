@@ -132,10 +132,12 @@ class _SldsCheckboxState extends State<SldsCheckbox> {
                 boxShadow: focused ? sldsFocusRing(tokens) : null,
               ),
               child: selected
-                  ? Icon(
-                      widget.indeterminate ? Icons.remove : Icons.check,
-                      size: size - dimensions.space8,
-                      color: markColor,
+                  ? Center(
+                      child: _SldsCheckboxMark(
+                        indeterminate: widget.indeterminate,
+                        size: widget.size,
+                        color: markColor,
+                      ),
                     )
                   : null,
             ),
@@ -175,4 +177,70 @@ class _SldsCheckboxState extends State<SldsCheckbox> {
       ),
     );
   }
+}
+
+/// Source-shaped Figma check/minus asset for the Checkbox mark slot.
+class _SldsCheckboxMark extends StatelessWidget {
+  const _SldsCheckboxMark({
+    required this.indeterminate,
+    required this.size,
+    required this.color,
+  });
+
+  final bool indeterminate;
+  final SldsCheckboxSize size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final dimension = size == SldsCheckboxSize.large ? 18.0 : 12.0;
+    return SizedBox.square(
+      dimension: dimension,
+      child: CustomPaint(
+        painter: _SldsCheckboxMarkPainter(
+          indeterminate: indeterminate,
+          color: color,
+        ),
+      ),
+    );
+  }
+}
+
+class _SldsCheckboxMarkPainter extends CustomPainter {
+  const _SldsCheckboxMarkPainter({
+    required this.indeterminate,
+    required this.color,
+  });
+
+  final bool indeterminate;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 18;
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.square
+      ..strokeJoin = StrokeJoin.miter;
+    if (indeterminate) {
+      paint.strokeWidth = 3 * scale;
+      canvas.drawLine(
+        Offset(3 * scale, size.height / 2),
+        Offset(size.width - 3 * scale, size.height / 2),
+        paint,
+      );
+      return;
+    }
+    paint.strokeWidth = 2.5 * scale;
+    final path = Path()
+      ..moveTo(15 * scale, 4.875 * scale)
+      ..lineTo(6.75 * scale, 13.125 * scale)
+      ..lineTo(3 * scale, 9.375 * scale);
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(_SldsCheckboxMarkPainter oldDelegate) =>
+      oldDelegate.indeterminate != indeterminate || oldDelegate.color != color;
 }

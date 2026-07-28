@@ -20,6 +20,7 @@ class SldsOtpField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.onChanged,
+    this.initialValue = '',
     this.size = SldsOtpFieldSize.small,
     this.visualState,
     this.enabled = true,
@@ -34,6 +35,10 @@ class SldsOtpField extends StatefulWidget {
 
   /// Receives the single digit value.
   final ValueChanged<String>? onChanged;
+
+  /// Initial digit for an internally managed controller and source-state demos.
+  /// Ignored when [controller] is supplied.
+  final String initialValue;
 
   /// Figma size property.
   final SldsOtpFieldSize size;
@@ -62,7 +67,7 @@ class _SldsOtpFieldState extends State<SldsOtpField> {
   @override
   void initState() {
     super.initState();
-    _ownedController = TextEditingController();
+    _ownedController = TextEditingController(text: widget.initialValue);
     _ownedFocusNode = FocusNode()..addListener(_onFocusChanged);
   }
 
@@ -124,7 +129,10 @@ class _SldsOtpFieldState extends State<SldsOtpField> {
             textAlign: TextAlign.center,
             maxLength: 1,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            style: tokens.typography.heading1.copyWith(color: foreground),
+            style: (widget.size == SldsOtpFieldSize.small
+                    ? tokens.typography.heading1
+                    : tokens.typography.heading3)
+                .copyWith(color: foreground),
             decoration: const InputDecoration(
                 counterText: '', border: InputBorder.none),
             onChanged: (value) {

@@ -24,10 +24,41 @@ void main() {
         visualState: state,
       )));
       expect(tester.getSize(find.byType(SldsInput)).width, 361);
+      final support = state == SldsAffixInputState.error
+          ? find.text('Error Text')
+          : find.text('Help Text');
+      expect(
+          tester.getRect(support).bottom -
+              tester.getRect(find.text('Input')).top,
+          98);
       expect(find.text('LKR'), findsOneWidget);
       expect(find.text('KG'), findsOneWidget);
       expect(tester.getSize(find.byType(AnimatedContainer)).height, 52);
     }
+  });
+
+  testWidgets('uses the Figma text styles and intrinsic affix insets',
+      (tester) async {
+    await tester.pumpWidget(_host(const SldsAffixInput(
+      label: 'Input',
+      prefix: 'LKR',
+      suffix: 'KG',
+      placeholder: '0000',
+      helperText: 'Help Text',
+      width: 361,
+    )));
+
+    final input = tester.getRect(find.byType(AnimatedContainer));
+    final prefix = tester.getRect(find.text('LKR'));
+    final suffix = tester.getRect(find.text('KG'));
+    final prefixText = tester.widget<Text>(find.text('LKR'));
+    final suffixText = tester.widget<Text>(find.text('KG'));
+    expect(prefix.left, closeTo(input.left + 13, 0.01));
+    expect(suffix.right, closeTo(input.right - 13, 0.01));
+    expect(prefixText.style!.fontSize, 16);
+    expect(prefixText.style!.height, 1.25);
+    expect(suffixText.style!.fontSize, 16);
+    expect(suffixText.style!.height, 1.25);
   });
 
   testWidgets('forwards form behavior to the editable value', (tester) async {

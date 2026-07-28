@@ -10,6 +10,48 @@ Widget _host(Widget child) => MaterialApp(
     );
 
 void main() {
+  testWidgets('locks source state geometry and text hierarchy', (tester) async {
+    for (final state in SldsUploadState.values) {
+      await tester.pumpWidget(_host(SldsUpload(
+        label: 'Upload',
+        uploadActionLabel: 'Upload',
+        supportingText: 'PDF, JPEG or PNG less than 5MB',
+        fileName: 'Birth_certificate.pdf',
+        statusText: state == SldsUploadState.uploading
+            ? '72%'
+            : state == SldsUploadState.success
+                ? 'Uploaded'
+                : state == SldsUploadState.failed
+                    ? 'File size is too big'
+                    : null,
+        state: state,
+        onSelectRequested: () {},
+      )));
+      final sourceFrame = find.descendant(
+        of: find.byType(SldsUpload),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Column &&
+              widget.crossAxisAlignment == CrossAxisAlignment.start,
+        ),
+      );
+      expect(
+        tester.getSize(sourceFrame.first),
+        Size(361, state == SldsUploadState.defaultState ? 88 : 82),
+      );
+      final labelStyle = tester.widget<Text>(find.text('Upload').first).style!;
+      expect(labelStyle.fontSize, 16);
+      expect(labelStyle.height, closeTo(20 / 16, .0001));
+      if (state == SldsUploadState.defaultState) {
+        final support = tester
+            .widget<Text>(find.text('PDF, JPEG or PNG less than 5MB'))
+            .style!;
+        expect(support.fontSize, 12);
+        expect(support.height, closeTo(16 / 12, .0001));
+      }
+    }
+  });
+
   testWidgets('renders all four Figma upload states responsively',
       (tester) async {
     for (final state in SldsUploadState.values) {

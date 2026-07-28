@@ -6,6 +6,9 @@ import 'slds_focus.dart';
 /// Figma states for [SldsSearchBar], matching node `797:8840`.
 enum SldsSearchBarState { defaultState, typing, suggestions, filled }
 
+/// Figma layouts for the Search Bar component set.
+enum SldsSearchBarDevice { web, mobile }
+
 /// A responsive search field with optional application-provided suggestions.
 ///
 /// The consumer owns search, filtering, history, and navigation; this widget
@@ -16,6 +19,7 @@ class SldsSearchBar extends StatefulWidget {
     super.key,
     required this.placeholder,
     this.controller,
+    this.initialValue = '',
     this.suggestions = const [],
     this.onChanged,
     this.onSubmitted,
@@ -23,6 +27,7 @@ class SldsSearchBar extends StatefulWidget {
     this.semanticLabel,
     this.clearSemanticLabel,
     this.visualState,
+    this.device = SldsSearchBarDevice.web,
     this.width,
     this.focusNode,
     this.enabled = true,
@@ -33,6 +38,10 @@ class SldsSearchBar extends StatefulWidget {
 
   /// Search-value controller.
   final TextEditingController? controller;
+
+  /// Initial query for an internally owned controller and source-state demos.
+  /// Ignored when [controller] is supplied.
+  final String initialValue;
 
   /// Application-owned suggestion labels.
   final List<String> suggestions;
@@ -54,6 +63,9 @@ class SldsSearchBar extends StatefulWidget {
 
   /// Figma documentation state. Normal focus and text still work without it.
   final SldsSearchBarState? visualState;
+
+  /// Figma Web or Mobile layout. Mobile uses its 345px field reference width.
+  final SldsSearchBarDevice device;
 
   /// Preferred width, clamped to the available parent width.
   final double? width;
@@ -98,7 +110,8 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
 
   void _attachController(TextEditingController? controller) {
     _ownsController = controller == null;
-    _controller = controller ?? TextEditingController();
+    _controller =
+        controller ?? TextEditingController(text: widget.initialValue);
     _controller.addListener(_onInputChanged);
   }
 
@@ -149,111 +162,157 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
         : dimensions.controlBorderWidth;
 
     return LayoutBuilder(builder: (context, constraints) {
-      const referenceWidth = 362.0;
-      final desired = widget.width ??
-          (constraints.hasBoundedWidth ? constraints.maxWidth : referenceWidth);
+      final referenceWidth =
+          widget.device == SldsSearchBarDevice.web ? 362.0 : 345.0;
+      final desired = widget.width ?? referenceWidth;
       final width = constraints.hasBoundedWidth
           ? desired.clamp(0.0, constraints.maxWidth).toDouble()
           : desired;
       return SizedBox(
         width: width,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          AnimatedContainer(
-            duration: tokens.motion.fast,
-            height: dimensions.inputHeight,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              color: colors.surfacePage,
-              border: Border.all(color: borderColor, width: borderWidth),
-              borderRadius: BorderRadius.circular(dimensions.radius2xl),
-              boxShadow: focused ? sldsFocusRing(tokens) : null,
-            ),
-            child: Row(children: [
-              Icon(Icons.search, size: 20, color: colors.textSecondary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Semantics(
-                  textField: true,
-                  label: widget.semanticLabel ?? widget.placeholder,
-                  child: TextField(
-                    controller: _controller,
-                    focusNode: _focusNode,
-                    enabled: widget.enabled,
-                    onChanged: widget.onChanged,
-                    onSubmitted: widget.onSubmitted,
-                    textInputAction: TextInputAction.search,
-                    style: tokens.typography.body1
-                        .copyWith(color: colors.textPrimary),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: EdgeInsets.zero,
-                      hintText: widget.placeholder,
-                      hintStyle: tokens.typography.body1
-                          .copyWith(color: colors.inputPlaceholder),
+        child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AnimatedContainer(
+                duration: tokens.motion.fast,
+                height: dimensions.inputHeight,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                decoration: BoxDecoration(
+                  color: colors.surfacePage,
+                  border: Border.all(color: borderColor, width: borderWidth),
+                  borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                  boxShadow: focused ? sldsFocusRing(tokens) : null,
+                ),
+                child: Row(children: [
+                  Icon(Icons.search, size: 20, color: colors.textSecondary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Semantics(
+                      textField: true,
+                      label: widget.semanticLabel ?? widget.placeholder,
+                      child: TextField(
+                        controller: _controller,
+                        focusNode: _focusNode,
+                        enabled: widget.enabled,
+                        onChanged: widget.onChanged,
+                        onSubmitted: widget.onSubmitted,
+                        textInputAction: TextInputAction.search,
+                        style: tokens.typography.body1
+                            .copyWith(color: colors.textPrimary),
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          isDense: true,
+                          contentPadding: EdgeInsets.zero,
+                          hintText: widget.placeholder,
+                          hintStyle: tokens.typography.body1
+                              .copyWith(color: colors.inputPlaceholder),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              if (hasText)
-                Semantics(
-                  container: true,
-                  excludeSemantics: true,
-                  button: true,
-                  label: widget.clearSemanticLabel,
-                  child: IconButton(
-                    onPressed: widget.enabled ? _controller.clear : null,
-                    icon: const Icon(Icons.close),
-                    iconSize: 20,
-                    constraints:
-                        const BoxConstraints.tightFor(width: 36, height: 36),
-                    padding: EdgeInsets.zero,
-                  ),
-                ),
-            ]),
-          ),
-          if (_showSuggestions) ...[
-            const SizedBox(height: 4),
-            Material(
-              color: colors.surfaceCard,
-              borderRadius: BorderRadius.circular(dimensions.radius2xl),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 206),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: widget.suggestions.length,
-                  itemBuilder: (context, index) {
-                    final suggestion = widget.suggestions[index];
-                    return Semantics(
+                  if (hasText)
+                    Semantics(
+                      container: true,
+                      excludeSemantics: true,
                       button: true,
-                      label: suggestion,
-                      child: InkWell(
-                        onTap: () =>
-                            widget.onSuggestionSelected?.call(suggestion),
-                        child: SizedBox(
-                          height: 38,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: Row(children: [
-                              Icon(Icons.history,
-                                  size: 16, color: colors.textSecondary),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(suggestion,
-                                    style: tokens.typography.body2),
-                              ),
-                            ]),
+                      label: widget.clearSemanticLabel,
+                      child: SizedBox.square(
+                        dimension: 28,
+                        child: IconTheme.merge(
+                          data: IconThemeData(color: colors.textSecondary),
+                          child: InkWell(
+                            onTap: widget.enabled ? _controller.clear : null,
+                            child:
+                                const Center(child: SldsSearchBarCloseIcon()),
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                ]),
               ),
-            ),
-          ],
-        ]),
+              if (_showSuggestions) ...[
+                const SizedBox(height: 8),
+                Material(
+                  color: colors.surfaceCard,
+                  borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 198),
+                    child: ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: widget.suggestions.length,
+                      itemBuilder: (context, index) {
+                        final suggestion = widget.suggestions[index];
+                        return Semantics(
+                          button: true,
+                          label: suggestion,
+                          child: InkWell(
+                            onTap: () =>
+                                widget.onSuggestionSelected?.call(suggestion),
+                            child: SizedBox(
+                              height: 38,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8),
+                                child: Row(children: [
+                                  Icon(Icons.history,
+                                      size: 16, color: colors.textSecondary),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(suggestion,
+                                        style: tokens.typography.body2),
+                                  ),
+                                ]),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ]),
       );
     });
   }
+}
+
+/// Source-shaped 16px X vector used by the Search Bar clear action.
+class SldsSearchBarCloseIcon extends StatelessWidget {
+  /// Creates the Figma close vector.
+  const SldsSearchBarCloseIcon({super.key});
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        size: const Size.square(16),
+        painter: _SldsSearchBarClosePainter(
+          IconTheme.of(context).color ?? Colors.black,
+        ),
+      );
+}
+
+class _SldsSearchBarClosePainter extends CustomPainter {
+  const _SldsSearchBarClosePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5 * size.shortestSide / 16
+      ..strokeCap = StrokeCap.square;
+    final inset = 3 * size.shortestSide / 16;
+    canvas
+      ..drawLine(Offset(inset, inset),
+          Offset(size.width - inset, size.height - inset), paint)
+      ..drawLine(Offset(size.width - inset, inset),
+          Offset(inset, size.height - inset), paint);
+  }
+
+  @override
+  bool shouldRepaint(_SldsSearchBarClosePainter oldDelegate) =>
+      oldDelegate.color != color;
 }

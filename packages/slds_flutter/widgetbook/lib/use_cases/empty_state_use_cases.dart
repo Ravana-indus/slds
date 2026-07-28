@@ -10,8 +10,12 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
       'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=346-5196',
 )
 Widget emptyStateUseCase(BuildContext context) => SldsEmptyState(
-  illustration: const Icon(Icons.folder_open_outlined, size: 120),
+  illustration: const Icon(Icons.create_new_folder_outlined, size: 120),
   title: 'No documents added yet',
   description: 'Your uploaded documents will appear here once added.',
-  action: SldsButton.label(label: 'Add Document', onPressed: () {}),
+  action: SldsButton.label(
+    label: 'Add Document',
+    size: SldsButtonSize.large,
+    onPressed: () {},
+  ),
 );

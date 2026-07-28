@@ -43,6 +43,7 @@ class SldsMobileNumberInput extends StatefulWidget {
     this.onCountryPressed,
     this.countrySemanticLabel,
     this.trailing,
+    this.trailingWidth,
     this.onChanged,
     this.onSubmitted,
     this.focusNode,
@@ -91,6 +92,12 @@ class SldsMobileNumberInput extends StatefulWidget {
 
   /// Optional state-specific status or action icon at the end of the field.
   final Widget? trailing;
+
+  /// Width reserved for [trailing].
+  ///
+  /// A normal source status action is 36px wide. Error can contain the clear
+  /// and error-status actions together, which uses a 72px trailing region.
+  final double? trailingWidth;
 
   /// Called when the national-number value changes.
   final ValueChanged<String>? onChanged;
@@ -289,8 +296,10 @@ class _SldsMobileNumberInputState extends State<SldsMobileNumberInput> {
                     ),
                     if (widget.trailing != null) ...[
                       SizedBox(width: dimensions.space4),
-                      SizedBox.square(
-                        dimension: dimensions.iconButtonMedium,
+                      SizedBox(
+                        width:
+                            widget.trailingWidth ?? dimensions.iconButtonMedium,
+                        height: dimensions.iconButtonMedium,
                         child: Center(
                           child: IconTheme.merge(
                             data: IconThemeData(
@@ -347,11 +356,12 @@ class _MobileNumberLabel extends StatelessWidget {
           child: Text(
             label,
             locale: Localizations.maybeLocaleOf(context),
-            style: typography.body1.copyWith(color: color),
+            style: typography.fieldLabel.copyWith(color: color),
           ),
         ),
         if (required)
-          Text('*', style: typography.body1.copyWith(color: requiredColor)),
+          Text('*',
+              style: typography.fieldLabel.copyWith(color: requiredColor)),
       ],
     );
   }

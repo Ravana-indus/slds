@@ -66,54 +66,65 @@ class SldsSnackbar extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       label: description == null ? title : '$title. $description',
-      child: Container(
-        width: width ?? tokens.dimensions.snackbarWidth,
-        padding: EdgeInsets.symmetric(
-          horizontal: tokens.dimensions.space16,
-          vertical: tokens.dimensions.space12,
-        ),
-        decoration: BoxDecoration(
-          color: disabled
-              ? tokens.colors.disabledBackground
-              : tokens.colors.surfaceCard,
-          borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
-          border: border == null ? null : Border.all(color: border),
-          boxShadow: shadows,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    locale: Localizations.maybeLocaleOf(context),
-                    style: tokens.typography.body2.copyWith(color: titleColor),
-                  ),
-                  if (description != null) ...[
-                    SizedBox(height: tokens.dimensions.space4),
-                    Text(
-                      description!,
-                      locale: Localizations.maybeLocaleOf(context),
-                      style: tokens.typography.snackbarCaption.copyWith(
-                        color: tokens.colors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: width ?? tokens.dimensions.snackbarWidth,
+          height: border == null ? 68 : 70,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: tokens.dimensions.space16,
+              vertical: tokens.dimensions.space12,
             ),
-            if (actionLabel != null) ...[
-              SizedBox(width: tokens.dimensions.space16),
-              SldsButton(
-                size: SldsButtonSize.small,
-                onPressed: onAction,
-                child: Text(actionLabel!),
-              ),
-            ],
-          ],
+            decoration: BoxDecoration(
+              color: disabled
+                  ? tokens.colors.disabledBackground
+                  : tokens.colors.surfaceCard,
+              borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
+              border: border == null ? null : Border.all(color: border),
+              boxShadow: shadows,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        locale: Localizations.maybeLocaleOf(context),
+                        style:
+                            tokens.typography.body2.copyWith(color: titleColor),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (description != null) ...[
+                        SizedBox(height: tokens.dimensions.space4),
+                        Text(
+                          description!,
+                          locale: Localizations.maybeLocaleOf(context),
+                          style: tokens.typography.snackbarCaption.copyWith(
+                            color: tokens.colors.textSecondary,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (actionLabel != null) ...[
+                  SizedBox(width: tokens.dimensions.space16),
+                  SldsButton.label(
+                    label: actionLabel!,
+                    size: SldsButtonSize.medium,
+                    onPressed: onAction,
+                  ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );

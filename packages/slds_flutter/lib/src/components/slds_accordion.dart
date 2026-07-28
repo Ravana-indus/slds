@@ -82,102 +82,123 @@ class _SldsAccordionState extends State<SldsAccordion> {
             .clamp(0.0, available)
             .toDouble();
         final focused = widget.focused || _focused;
-        return SizedBox(
-          width: resolvedWidth,
-          child: Semantics(
-            button: true,
-            enabled: !_disabled,
-            expanded: _expanded,
-            label: widget.semanticLabel ?? widget.title,
-            child: FocusableActionDetector(
+        return Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: resolvedWidth,
+            child: Semantics(
+              button: true,
               enabled: !_disabled,
-              mouseCursor: _disabled
-                  ? SystemMouseCursors.basic
-                  : SystemMouseCursors.click,
-              onShowHoverHighlight: (value) => setState(() => _hovered = value),
-              onShowFocusHighlight: (value) => setState(() => _focused = value),
-              actions: {
-                ActivateIntent: CallbackAction<ActivateIntent>(
-                  onInvoke: (_) {
-                    if (!_disabled) widget.onChanged?.call(!_expanded);
-                    return null;
-                  },
-                ),
-              },
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap:
-                    _disabled ? null : () => widget.onChanged?.call(!_expanded),
-                child: AnimatedContainer(
-                  duration: tokens.motion.normal,
-                  padding: EdgeInsets.only(
-                    left: dimensions.space12,
-                    right: dimensions.space12,
-                    top: _expanded ? dimensions.space8 : dimensions.space4,
-                    bottom: _expanded ? dimensions.space12 : dimensions.space4,
+              expanded: _expanded,
+              label: widget.semanticLabel ?? widget.title,
+              child: FocusableActionDetector(
+                enabled: !_disabled,
+                mouseCursor: _disabled
+                    ? SystemMouseCursors.basic
+                    : SystemMouseCursors.click,
+                onShowHoverHighlight: (value) =>
+                    setState(() => _hovered = value),
+                onShowFocusHighlight: (value) =>
+                    setState(() => _focused = value),
+                actions: {
+                  ActivateIntent: CallbackAction<ActivateIntent>(
+                    onInvoke: (_) {
+                      if (!_disabled) widget.onChanged?.call(!_expanded);
+                      return null;
+                    },
                   ),
-                  decoration: BoxDecoration(
-                    color: _disabled
-                        ? colors.disabledBackground
-                        : _hovered
-                            ? colors.surfaceHover
-                            : colors.surfacePage,
-                    borderRadius: BorderRadius.circular(dimensions.radius2xl),
-                    boxShadow: focused ? sldsFocusRing(tokens) : null,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(
-                        height: dimensions.iconButtonMedium,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                widget.title,
-                                locale: Localizations.maybeLocaleOf(context),
-                                overflow: TextOverflow.ellipsis,
-                                style: tokens.typography.body1.copyWith(
-                                  color: _disabled
-                                      ? colors.disabledForeground
-                                      : colors.textPrimary,
+                },
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _disabled
+                      ? null
+                      : () => widget.onChanged?.call(!_expanded),
+                  child: AnimatedContainer(
+                    duration: tokens.motion.normal,
+                    padding: EdgeInsets.only(
+                      left: dimensions.space12,
+                      right: dimensions.space12,
+                      top: _expanded ? dimensions.space8 : dimensions.space4,
+                      bottom:
+                          _expanded ? dimensions.space12 : dimensions.space4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _disabled
+                          ? colors.disabledBackground
+                          : _hovered
+                              ? colors.surfaceHover
+                              : colors.surfacePage,
+                      borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                      boxShadow: focused ? sldsFocusRing(tokens) : null,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          height: dimensions.iconButtonMedium,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  widget.title,
+                                  locale: Localizations.maybeLocaleOf(context),
+                                  overflow: TextOverflow.ellipsis,
+                                  style:
+                                      tokens.typography.compactLabel.copyWith(
+                                    color: _disabled
+                                        ? colors.disabledForeground
+                                        : colors.textPrimary,
+                                  ),
+                                ),
+                              ),
+                              SizedBox.square(
+                                dimension: dimensions.iconButtonMedium,
+                                child: Center(
+                                  child: Icon(
+                                    _expanded
+                                        ? Icons.keyboard_arrow_up
+                                        : Icons.keyboard_arrow_down,
+                                    size: dimensions.iconSizeMedium,
+                                    color: _disabled
+                                        ? colors.disabledForeground
+                                        : colors.textPrimary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_expanded) ...[
+                          SizedBox(height: dimensions.space8),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: colors.surfaceCard,
+                              borderRadius:
+                                  BorderRadius.circular(dimensions.radiusXl),
+                            ),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 104),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: dimensions.space8,
+                                  vertical: dimensions.space8,
+                                ),
+                                child: DefaultTextStyle.merge(
+                                  style: tokens.typography.compactDescription
+                                      .copyWith(
+                                    color: _disabled
+                                        ? colors.disabledForeground
+                                        : colors.textSecondary,
+                                  ),
+                                  child: widget.child,
                                 ),
                               ),
                             ),
-                            Icon(
-                              _expanded
-                                  ? Icons.keyboard_arrow_up
-                                  : Icons.keyboard_arrow_down,
-                              size: dimensions.iconSizeMedium,
-                              color: _disabled
-                                  ? colors.disabledForeground
-                                  : colors.textPrimary,
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (_expanded) ...[
-                        SizedBox(height: dimensions.space8),
-                        DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: colors.surfaceCard,
-                            borderRadius:
-                                BorderRadius.circular(dimensions.radiusXl),
                           ),
-                          child: Padding(
-                            padding: EdgeInsets.all(dimensions.space8),
-                            child: DefaultTextStyle.merge(
-                              style: tokens.typography.body2.copyWith(
-                                color: _disabled
-                                    ? colors.disabledForeground
-                                    : colors.textSecondary,
-                              ),
-                              child: widget.child,
-                            ),
-                          ),
-                        ),
+                          SizedBox(height: dimensions.space12),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),

@@ -35,6 +35,7 @@ class SldsInput extends StatefulWidget {
     this.width,
     this.horizontalPadding,
     this.affordanceSlotDimension,
+    this.intrinsicAffordanceSlots = false,
     this.focusNode,
     this.onSubmitted,
     this.readOnly = false,
@@ -106,6 +107,13 @@ class SldsInput extends StatefulWidget {
   /// the standard icon-button size; text-affix composites may use a tighter
   /// Figma-approved slot.
   final double? affordanceSlotDimension;
+
+  /// Whether leading and trailing content should retain its intrinsic width.
+  ///
+  /// Icon affordances use the square [affordanceSlotDimension]. Text-affix
+  /// fields instead need their source width (text plus its own inset), which
+  /// grows with localized prefix and suffix values.
+  final bool intrinsicAffordanceSlots;
 
   /// Controls keyboard focus for standard form workflows.
   final FocusNode? focusNode;
@@ -269,6 +277,7 @@ class _SldsInputState extends State<SldsInput> {
                             ? colors.disabledForeground
                             : colors.textSecondary,
                         dimension: widget.affordanceSlotDimension,
+                        intrinsic: widget.intrinsicAffordanceSlots,
                       ),
                       SizedBox(width: dimensions.space4),
                     ],
@@ -319,6 +328,7 @@ class _SldsInputState extends State<SldsInput> {
                             ? colors.disabledForeground
                             : colors.textSecondary,
                         dimension: widget.affordanceSlotDimension,
+                        intrinsic: widget.intrinsicAffordanceSlots,
                       ),
                     ],
                     if (widget.showInfoButton) ...[
@@ -369,23 +379,25 @@ class _SldsInputIconSlot extends StatelessWidget {
     required this.child,
     required this.color,
     this.dimension,
+    this.intrinsic = false,
   });
 
   final Widget child;
   final Color color;
   final double? dimension;
+  final bool intrinsic;
 
   @override
   Widget build(BuildContext context) {
     final dimensions = context.slds.dimensions;
+    final themedChild = IconTheme.merge(
+      data: IconThemeData(color: color, size: dimensions.iconSizeMedium),
+      child: child,
+    );
+    if (intrinsic) return themedChild;
     return SizedBox.square(
       dimension: dimension ?? dimensions.iconButtonMedium,
-      child: Center(
-        child: IconTheme.merge(
-          data: IconThemeData(color: color, size: dimensions.iconSizeMedium),
-          child: child,
-        ),
-      ),
+      child: Center(child: themedChild),
     );
   }
 }
@@ -413,13 +425,13 @@ class _SldsFieldLabel extends StatelessWidget {
           child: Text(
             label,
             locale: Localizations.maybeLocaleOf(context),
-            style: tokens.typography.body1.copyWith(color: color),
+            style: tokens.typography.fieldLabel.copyWith(color: color),
           ),
         ),
         if (required)
           Text(
             '*',
-            style: tokens.typography.body1.copyWith(color: requiredColor),
+            style: tokens.typography.fieldLabel.copyWith(color: requiredColor),
           ),
       ],
     );

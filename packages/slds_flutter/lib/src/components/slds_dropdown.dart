@@ -131,10 +131,6 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
                 link: _layerLink,
                 child: _control(context),
               ),
-              if (_forcedOpen) ...[
-                SizedBox(height: dimensions.space6),
-                _menu(context, forced: true),
-              ],
               if (widget.helperText != null) ...[
                 SizedBox(height: dimensions.space6),
                 Text(
@@ -144,6 +140,10 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
                     color: tokens.colors.inputHelper,
                   ),
                 ),
+              ],
+              if (_forcedOpen) ...[
+                SizedBox(height: dimensions.space6),
+                _menu(context, forced: true),
               ],
             ],
           ),
@@ -160,7 +160,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
           child: Text(
             widget.label,
             locale: Localizations.maybeLocaleOf(context),
-            style: tokens.typography.body1.copyWith(
+            style: tokens.typography.fieldLabel.copyWith(
               color: _enabled
                   ? tokens.colors.inputLabel
                   : tokens.colors.disabledForeground,
@@ -170,7 +170,9 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
         if (widget.required)
           Text(
             '*',
-            style: tokens.typography.body1.copyWith(color: tokens.colors.error),
+            style: tokens.typography.fieldLabel.copyWith(
+              color: tokens.colors.error,
+            ),
           ),
       ],
     );

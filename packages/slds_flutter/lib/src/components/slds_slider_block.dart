@@ -74,18 +74,24 @@ class _SldsSliderBlockState extends State<SldsSliderBlock> {
           onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
           onTap: enabled ? widget.onPressed : null,
           child: SizedBox.square(
-            dimension: 20,
-            child: Center(
-              child: Stack(alignment: Alignment.center, children: [
+            dimension: 16,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
                 if (state == SldsSliderBlockState.focused)
-                  Container(
-                    width: 20,
-                    height: 20,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: tokens.colors.buttonPrimaryBackground,
-                        width: tokens.dimensions.emphasizedBorderWidth,
+                  Positioned(
+                    left: -2,
+                    top: -2,
+                    child: Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: tokens.colors.buttonPrimaryBackground,
+                          width: tokens.dimensions.emphasizedBorderWidth,
+                        ),
                       ),
                     ),
                   ),
@@ -95,7 +101,7 @@ class _SldsSliderBlockState extends State<SldsSliderBlock> {
                   decoration:
                       BoxDecoration(color: color, shape: BoxShape.circle),
                 ),
-              ]),
+              ],
             ),
           ),
         ),

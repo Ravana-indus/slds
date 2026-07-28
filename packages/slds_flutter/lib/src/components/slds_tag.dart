@@ -5,12 +5,17 @@ import 'slds_badge.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
-/// SLDS tag uses the badge palette with a compact, non-removable label shape.
+/// Figma Tag variants from component set `1417:6926`.
+enum SldsTagVariant { information, approved, critical, notice }
+
+/// A compact, non-removable Figma tag.
 class SldsTag extends StatelessWidget {
   /// Creates an SLDS tag.
   const SldsTag({
     super.key,
     required this.label,
+    this.variant,
+    @Deprecated('Use variant: SldsTagVariant instead.')
     this.type = SldsBadgeType.neutral,
     this.state,
   });
@@ -18,7 +23,11 @@ class SldsTag extends StatelessWidget {
   /// Tag label.
   final String label;
 
-  /// Semantic color type.
+  /// Figma's four semantic tag variants.
+  final SldsTagVariant? variant;
+
+  /// Legacy badge-derived type. New code should use [variant].
+  @Deprecated('Use variant: SldsTagVariant instead.')
   final SldsBadgeType type;
 
   /// Optional forced visual state.
@@ -27,31 +36,48 @@ class SldsTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    final colors = _TagColors.resolve(context, type, state);
+    final colors = _TagColors.resolve(context, _resolvedVariant, state);
     return Semantics(
       label: label,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: tokens.dimensions.space8,
-          vertical: tokens.dimensions.space4,
+          horizontal: 15,
+          vertical: 2,
         ),
         decoration: BoxDecoration(
           color: colors.background,
-          borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
-          border: Border.all(color: colors.border),
+          borderRadius: BorderRadius.circular(tokens.dimensions.radiusMd),
+          border: colors.border.opacity == 0
+              ? null
+              : Border.all(color: colors.border),
           boxShadow:
               state == SldsComponentState.focus ? sldsFocusRing(tokens) : null,
         ),
         child: Text(
           label,
           locale: Localizations.maybeLocaleOf(context),
-          style: tokens.typography.body1.copyWith(color: colors.foreground),
+          style: tokens.typography.caption1.copyWith(color: colors.foreground),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
       ),
     );
   }
+
+  SldsTagVariant get _resolvedVariant =>
+      variant ??
+      switch (type) {
+        SldsBadgeType.approved ||
+        SldsBadgeType.success =>
+          SldsTagVariant.approved,
+        SldsBadgeType.info ||
+        SldsBadgeType.submitted =>
+          SldsTagVariant.information,
+        SldsBadgeType.error ||
+        SldsBadgeType.rejected =>
+          SldsTagVariant.critical,
+        _ => SldsTagVariant.notice,
+      };
 }
 
 class _TagColors {
@@ -63,7 +89,7 @@ class _TagColors {
 
   static _TagColors resolve(
     BuildContext context,
-    SldsBadgeType type,
+    SldsTagVariant variant,
     SldsComponentState? state,
   ) {
     final tokens = context.slds;
@@ -91,31 +117,15 @@ class _TagColors {
             c.badgePendingText, c.badgePendingBackground, c.badgePendingText);
       case SldsComponentState.defaultState:
       case null:
-        return switch (type) {
-          SldsBadgeType.success => _TagColors(
-              c.badgeSuccessText, c.badgeSuccessBackground, transparent),
-          SldsBadgeType.pending => _TagColors(
-              c.badgePendingText, c.badgePendingBackground, transparent),
-          SldsBadgeType.error ||
-          SldsBadgeType.rejected =>
-            _TagColors(c.badgeErrorText, c.badgeErrorBackground, transparent),
-          SldsBadgeType.info =>
-            _TagColors(c.badgeInfoText, c.badgeInfoBackground, transparent),
-          SldsBadgeType.submitted => _TagColors(
-              c.badgeSubmittedText, c.badgeSubmittedBackground, transparent),
-          SldsBadgeType.inReview => _TagColors(
-              c.badgeInReviewText, c.badgeInReviewBackground, transparent),
-          SldsBadgeType.approved => _TagColors(
-              c.badgeApprovedText, c.badgeApprovedBackground, transparent),
-          SldsBadgeType.escalated => _TagColors(
-              c.badgeEscalatedText, c.badgeEscalatedBackground, transparent),
-          SldsBadgeType.onHold =>
-            _TagColors(c.badgeOnHoldText, c.badgeOnHoldBackground, transparent),
-          SldsBadgeType.neutral ||
-          SldsBadgeType.draft ||
-          SldsBadgeType.archived =>
-            _TagColors(
-                c.badgeNeutralText, c.badgeNeutralBackground, transparent),
+        return switch (variant) {
+          SldsTagVariant.approved =>
+            _TagColors(c.surfaceCard, c.tagApproved, transparent),
+          SldsTagVariant.notice =>
+            _TagColors(c.surfaceCard, c.tagNotice, transparent),
+          SldsTagVariant.information =>
+            _TagColors(c.surfaceCard, c.badgeSubmittedText, transparent),
+          SldsTagVariant.critical => _TagColors(
+              c.surfaceCard, c.buttonDestructiveBackground, transparent),
         };
     }
   }

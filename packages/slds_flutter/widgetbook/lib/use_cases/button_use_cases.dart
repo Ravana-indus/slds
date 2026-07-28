@@ -58,10 +58,18 @@ Widget buttonInteractiveUseCase(BuildContext context) {
       size: size,
       visualState: state,
       leading: leading
-          ? const ExcludeSemantics(child: Icon(Icons.arrow_back))
+          ? const ExcludeSemantics(
+              child: SldsButtonCaretIcon(
+                direction: SldsButtonCaretDirection.leading,
+              ),
+            )
           : null,
       trailing: trailing
-          ? const ExcludeSemantics(child: Icon(Icons.arrow_forward))
+          ? const ExcludeSemantics(
+              child: SldsButtonCaretIcon(
+                direction: SldsButtonCaretDirection.trailing,
+              ),
+            )
           : null,
     ),
   );
@@ -93,6 +101,16 @@ Widget buttonMatrixUseCase(BuildContext context) => SingleChildScrollView(
                   variant: variant,
                   size: size,
                   visualState: state,
+                  leading: const ExcludeSemantics(
+                    child: SldsButtonCaretIcon(
+                      direction: SldsButtonCaretDirection.leading,
+                    ),
+                  ),
+                  trailing: const ExcludeSemantics(
+                    child: SldsButtonCaretIcon(
+                      direction: SldsButtonCaretDirection.trailing,
+                    ),
+                  ),
                 ),
               ],
             ),

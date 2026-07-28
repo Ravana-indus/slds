@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'slds_focus.dart';
 import '../theme/slds_theme.dart';
 
 /// Figma states for [SldsComboBox], matching node `543:5821`.
@@ -127,6 +128,9 @@ class _SldsComboBoxState extends State<SldsComboBox> {
         widget.visualState == SldsComboBoxState.inputExpanded;
     final expanded = widget.visualState == SldsComboBoxState.inputExpanded ||
         (widget.visualState == null && widget.selectedValues.length > 2);
+    final focused = _focusNode.hasFocus ||
+        widget.visualState == SldsComboBoxState.filling ||
+        widget.visualState == SldsComboBoxState.inputExpanded;
     final displayChips = widget.multiple && widget.selectedValues.isNotEmpty;
     final fieldHeight = expanded ? null : dimensions.inputHeight;
     final query = _controller.text.toLowerCase();
@@ -136,8 +140,7 @@ class _SldsComboBoxState extends State<SldsComboBox> {
 
     return LayoutBuilder(builder: (context, constraints) {
       const referenceWidth = 361.0;
-      final desired = widget.width ??
-          (constraints.hasBoundedWidth ? constraints.maxWidth : referenceWidth);
+      final desired = widget.width ?? referenceWidth;
       final width = constraints.hasBoundedWidth
           ? desired.clamp(0.0, constraints.maxWidth).toDouble()
           : desired;
@@ -147,11 +150,11 @@ class _SldsComboBoxState extends State<SldsComboBox> {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Flexible(
                 child: Text(widget.label,
-                    style: tokens.typography.body1
+                    style: tokens.typography.fieldLabel
                         .copyWith(color: colors.inputLabel))),
             if (widget.required)
               Text('*',
-                  style: tokens.typography.body1
+                  style: tokens.typography.fieldLabel
                       .copyWith(color: colors.inputBorderError)),
           ]),
           SizedBox(height: dimensions.space4),
@@ -162,8 +165,16 @@ class _SldsComboBoxState extends State<SldsComboBox> {
             padding: const EdgeInsets.fromLTRB(4, 8, 8, 8),
             decoration: BoxDecoration(
               color: colors.surfaceCard,
-              border: Border.all(color: colors.inputBorderDefault),
+              border: Border.all(
+                color: focused
+                    ? colors.inputBorderFocused
+                    : colors.inputBorderDefault,
+                width: focused
+                    ? dimensions.emphasizedBorderWidth
+                    : dimensions.controlBorderWidth,
+              ),
               borderRadius: BorderRadius.circular(dimensions.radius2xl),
+              boxShadow: focused ? sldsFocusRing(tokens) : null,
             ),
             child:
                 Row(crossAxisAlignment: CrossAxisAlignment.center, children: [

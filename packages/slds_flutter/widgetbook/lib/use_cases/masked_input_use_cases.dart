@@ -44,16 +44,20 @@ Widget maskedInputFigmaMatrixUseCase(BuildContext context) => Center(
     runSpacing: 24,
     children: [
       for (final state in SldsMaskedInputState.values)
-        SldsMaskedInput(
-          label: 'Input',
-          leadingMask: 'http://',
-          trailingMask: '.com',
-          placeholder: 'slds',
-          helperText: 'Help Text',
-          errorText: 'Error Text',
-          visualState: state,
-          width: 361,
-        ),
+        for (final leadingMask in [false, true])
+          for (final trailingMask in [false, true])
+            for (final required in [false, true])
+              SldsMaskedInput(
+                label: 'Input',
+                leadingMask: leadingMask ? 'http://' : null,
+                trailingMask: trailingMask ? '.com' : null,
+                placeholder: 'slds',
+                helperText: 'Help Text',
+                errorText: 'Error Text',
+                required: required,
+                visualState: state,
+                width: 361,
+              ),
     ],
   ),
 );

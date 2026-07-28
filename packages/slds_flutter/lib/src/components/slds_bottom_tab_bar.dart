@@ -69,30 +69,33 @@ class SldsBottomTabBar extends StatelessWidget {
           : desired;
       return Semantics(
         container: true,
-        child: Material(
-          color: tokens.colors.headerBackground,
-          child: Container(
-            width: resolved,
-            height: 64,
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: tokens.colors.headerBorder),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: Material(
+            color: tokens.colors.headerBackground,
+            child: Container(
+              width: resolved,
+              height: 64,
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(color: tokens.colors.headerBorder),
+                ),
               ),
-            ),
-            child: Row(
-              children: [
-                for (var index = 0; index < items.length; index++)
-                  Expanded(
-                    child: _BottomTab(
-                      item: items[index],
-                      state: pressedIndex == index
-                          ? SldsBottomTabState.pressed
-                          : selectedIndex == index
-                              ? SldsBottomTabState.active
-                              : SldsBottomTabState.defaultState,
+              child: Row(
+                children: [
+                  for (var index = 0; index < items.length; index++)
+                    Expanded(
+                      child: _BottomTab(
+                        item: items[index],
+                        state: pressedIndex == index
+                            ? SldsBottomTabState.pressed
+                            : selectedIndex == index
+                                ? SldsBottomTabState.active
+                                : SldsBottomTabState.defaultState,
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -173,7 +176,13 @@ class _BottomTabState extends State<_BottomTab> {
                     child: Center(
                       child: IconTheme.merge(
                         data: IconThemeData(color: foreground, size: 24),
-                        child: widget.item.icon,
+                        child: SizedBox.square(
+                          dimension: 24,
+                          child: FittedBox(
+                            fit: BoxFit.contain,
+                            child: widget.item.icon,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -207,7 +216,8 @@ class _BottomTabState extends State<_BottomTab> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: tokens.typography.caption1.copyWith(color: foreground),
+                style: tokens.typography.bottomNavigationLabel
+                    .copyWith(color: foreground),
               ),
             ]),
           ),

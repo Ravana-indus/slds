@@ -13,6 +13,7 @@ class SldsSidePanel extends StatelessWidget {
     this.closeSemanticLabel,
     this.footerActions = const [],
     this.semanticLabel,
+    this.bodyHeight,
   });
 
   /// Localized panel heading.
@@ -33,78 +34,102 @@ class SldsSidePanel extends StatelessWidget {
   /// Optional accessible panel name.
   final String? semanticLabel;
 
+  /// Optional body height. The Figma reference uses 900px; leave null for an
+  /// application-sized panel that grows with its content.
+  final double? bodyHeight;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
-    return Semantics(
-      label: semanticLabel ?? title,
-      container: true,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
-        child: Container(
-          width: double.infinity,
-          color: tokens.colors.surfaceCard,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom: BorderSide(color: tokens.colors.borderDefault)),
+    return LayoutBuilder(builder: (context, constraints) {
+      const referenceWidth = 400.0;
+      final width = constraints.hasBoundedWidth
+          ? referenceWidth.clamp(0.0, constraints.maxWidth).toDouble()
+          : referenceWidth;
+      return Semantics(
+        label: semanticLabel ?? title,
+        container: true,
+        child: SizedBox(
+          width: width,
+          child: Container(
+            color: tokens.colors.surfaceCard,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  height: 76,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 20),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            title,
+                            style: tokens.typography.sidePanelTitle.copyWith(
+                              color: tokens.colors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        if (onClose != null)
+                          Semantics(
+                            button: true,
+                            label: closeSemanticLabel,
+                            child: IconButton(
+                              icon: const Icon(Icons.close),
+                              iconSize: 20,
+                              onPressed: onClose,
+                              style: IconButton.styleFrom(
+                                minimumSize: const Size(36, 36),
+                                maximumSize: const Size(36, 36),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                padding: EdgeInsets.zero,
+                              ),
+                              constraints: const BoxConstraints.tightFor(
+                                  width: 36, height: 36),
+                              padding: EdgeInsets.zero,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: tokens.typography.heading4.copyWith(
+                SizedBox(
+                  height: bodyHeight,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 20),
+                    child: Align(
+                      alignment: Alignment.topLeft,
+                      child: DefaultTextStyle.merge(
+                        style: tokens.typography.sidePanelBody.copyWith(
                           color: tokens.colors.textPrimary,
                         ),
+                        child: child,
                       ),
                     ),
-                    if (onClose != null)
-                      Semantics(
-                        button: true,
-                        label: closeSemanticLabel,
-                        child: IconButton(
-                          icon: const Icon(Icons.close),
-                          iconSize: 20,
-                          onPressed: onClose,
-                          constraints: const BoxConstraints.tightFor(
-                              width: 36, height: 36),
-                          padding: EdgeInsets.zero,
-                        ),
+                  ),
+                ),
+                if (footerActions.isNotEmpty)
+                  SizedBox(
+                    height: 76,
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 20),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.end,
+                        children: footerActions,
                       ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-                child: Align(alignment: Alignment.topLeft, child: child),
-              ),
-              if (footerActions.isNotEmpty)
-                Container(
-                  width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-                  decoration: BoxDecoration(
-                    border: Border(
-                        top: BorderSide(color: tokens.colors.borderDefault)),
+                    ),
                   ),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.end,
-                    children: footerActions,
-                  ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

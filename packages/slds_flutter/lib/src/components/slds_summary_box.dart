@@ -44,7 +44,7 @@ class SldsSummaryBox extends StatelessWidget {
     final titleIcon = icon ??
         Icon(
           Icons.warning_amber_outlined,
-          color: tokens.colors.info,
+          color: tokens.colors.summaryBoxAccent,
           size: 24,
         );
     return Semantics(
@@ -56,7 +56,7 @@ class SldsSummaryBox extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
         decoration: BoxDecoration(
           color: tokens.colors.surfaceCard,
-          border: Border.all(color: tokens.colors.info, width: 3),
+          border: Border.all(color: tokens.colors.summaryBoxAccent, width: 3),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -71,8 +71,8 @@ class SldsSummaryBox extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: tokens.typography.desktopTitle1.copyWith(
-                      color: tokens.colors.info,
+                    style: tokens.typography.heading4.copyWith(
+                      color: tokens.colors.summaryBoxAccent,
                     ),
                   ),
                 ),

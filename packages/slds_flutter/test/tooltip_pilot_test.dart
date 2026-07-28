@@ -50,4 +50,26 @@ void main() {
     )));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('locks live Tooltip text styles including action label',
+      (tester) async {
+    await tester.pumpWidget(_app(SldsTooltip(
+      title: 'Tooltip Title',
+      description: 'Enter the description text',
+      detail: '1 of 5',
+      actionLabel: 'Action',
+      onAction: () {},
+      variant: SldsTooltipVariant.action,
+    )));
+    final title = tester.widget<Text>(find.text('Tooltip Title')).style!;
+    final description =
+        tester.widget<Text>(find.text('Enter the description text')).style!;
+    final action = tester.widget<Text>(find.text('Action')).style!;
+    expect(title.fontSize, 18);
+    expect(title.height, closeTo(24 / 18, .0001));
+    expect(description.fontSize, 11);
+    expect(description.height, closeTo(20 / 11, .0001));
+    expect(action.fontSize, 14);
+    expect(action.height, closeTo(24 / 14, .0001));
+  });
 }

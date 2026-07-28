@@ -20,34 +20,29 @@ void main() {
                 height: 1788,
                 child: ColoredBox(
                   color: const Color(0xfff7f7f7),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  child: Stack(
                     children: [
-                      for (final size in SldsButtonSize.values)
-                        Column(
-                          children: [
-                            for (final state in SldsButtonState.values)
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  for (final variant
-                                      in SldsButtonVariant.values)
-                                    SizedBox(
-                                      width: 200,
-                                      child: Center(
-                                        child: SldsButton.label(
-                                          label: 'Button',
-                                          onPressed: () {},
-                                          variant: variant,
-                                          size: size,
-                                          visualState: state,
-                                        ),
-                                      ),
-                                    ),
-                                ],
+                      for (final placement in _placements)
+                        Positioned(
+                          left: placement.left,
+                          top: placement.top,
+                          child: SldsButton.label(
+                            label: 'Button',
+                            onPressed: () {},
+                            variant: placement.variant,
+                            size: placement.size,
+                            visualState: placement.state,
+                            leading: const ExcludeSemantics(
+                              child: SldsButtonCaretIcon(
+                                direction: SldsButtonCaretDirection.leading,
                               ),
-                          ],
+                            ),
+                            trailing: const ExcludeSemantics(
+                              child: SldsButtonCaretIcon(
+                                direction: SldsButtonCaretDirection.trailing,
+                              ),
+                            ),
+                          ),
                         ),
                     ],
                   ),
@@ -64,3 +59,51 @@ void main() {
     );
   });
 }
+
+class _Placement {
+  const _Placement({
+    required this.left,
+    required this.top,
+    required this.variant,
+    required this.size,
+    required this.state,
+  });
+
+  final double left;
+  final double top;
+  final SldsButtonVariant variant;
+  final SldsButtonSize size;
+  final SldsButtonState state;
+}
+
+final _placements = [
+  for (final sizeLayout in _sizeLayouts)
+    for (var stateIndex = 0;
+        stateIndex < SldsButtonState.values.length;
+        stateIndex++)
+      for (var variantIndex = 0;
+          variantIndex < SldsButtonVariant.values.length;
+          variantIndex++)
+        _Placement(
+          left: 16.0 + (202.0 * variantIndex),
+          top: sizeLayout.start + (sizeLayout.step * stateIndex),
+          variant: SldsButtonVariant.values[variantIndex],
+          size: sizeLayout.size,
+          state: SldsButtonState.values[stateIndex],
+        ),
+];
+
+class _SizeLayout {
+  const _SizeLayout(this.size, this.start, this.step);
+
+  final SldsButtonSize size;
+  final double start;
+  final double step;
+}
+
+const _sizeLayouts = [
+  _SizeLayout(SldsButtonSize.extraLarge, 16, 80),
+  _SizeLayout(SldsButtonSize.large, 560, 72),
+  _SizeLayout(SldsButtonSize.medium, 1056, 60),
+  _SizeLayout(SldsButtonSize.small, 1472, 52),
+];

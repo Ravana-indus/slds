@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
+import 'slds_button.dart';
 
 /// The clock value currently edited by [SldsTimePicker].
 enum SldsTimePickerField { hour, minute }
@@ -25,6 +26,10 @@ class SldsTimePicker extends StatelessWidget {
     required this.hourSemanticLabelBuilder,
     required this.minuteSemanticLabelBuilder,
     this.titleLeading,
+    this.cancelLabel = 'Cancel',
+    this.applyLabel = 'Apply',
+    this.onCancel,
+    this.onApply,
     this.width,
   });
 
@@ -58,6 +63,11 @@ class SldsTimePicker extends StatelessWidget {
   /// Optional Figma-backed leading clock icon supplied by the application.
   final Widget? titleLeading;
 
+  final String cancelLabel;
+  final String applyLabel;
+  final VoidCallback? onCancel;
+  final VoidCallback? onApply;
+
   /// Preferred width, clamped to a narrower parent.
   final double? width;
 
@@ -73,16 +83,16 @@ class SldsTimePicker extends StatelessWidget {
     final tokens = context.slds;
     const referenceWidth = 258.0;
     return LayoutBuilder(builder: (context, constraints) {
-      final desired = width ??
-          (constraints.hasBoundedWidth ? constraints.maxWidth : referenceWidth);
+      final desired = width ?? referenceWidth;
       final resolvedWidth = constraints.hasBoundedWidth
           ? desired.clamp(0.0, constraints.maxWidth).toDouble()
           : desired;
       return Material(
         color: tokens.colors.surfaceCard,
         borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
-        child: SizedBox(
+        child: Container(
           width: resolvedWidth,
+          height: resolvedWidth < referenceWidth ? null : 394,
           child: Padding(
             padding: EdgeInsets.all(tokens.dimensions.space16),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -95,12 +105,17 @@ class SldsTimePicker extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.only(bottom: tokens.dimensions.space16),
                   child: Row(children: [
-                    if (titleLeading != null) ...[
-                      titleLeading!,
-                      SizedBox(width: tokens.dimensions.space10),
-                    ],
+                    titleLeading ??
+                        const Icon(Icons.access_time_outlined, size: 24),
+                    SizedBox(width: tokens.dimensions.space10),
                     Expanded(
-                      child: Text(title, style: tokens.typography.body1),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(title,
+                            maxLines: 1,
+                            style: tokens.typography.timePickerLabel),
+                      ),
                     ),
                   ]),
                 ),
@@ -128,6 +143,36 @@ class SldsTimePicker extends StatelessWidget {
                     onMinuteSelected: _setMinute,
                     hourSemanticLabelBuilder: hourSemanticLabelBuilder,
                     minuteSemanticLabelBuilder: minuteSemanticLabelBuilder,
+                  ),
+                ),
+              ),
+              SizedBox(height: tokens.dimensions.space16),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: 109,
+                        child: SldsButton.label(
+                          label: cancelLabel,
+                          variant: SldsButtonVariant.secondary,
+                          size: SldsButtonSize.small,
+                          onPressed: onCancel,
+                        ),
+                      ),
+                      SizedBox(width: tokens.dimensions.space8),
+                      SizedBox(
+                        width: 109,
+                        child: SldsButton.label(
+                          label: applyLabel,
+                          size: SldsButtonSize.small,
+                          onPressed: onApply,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -182,6 +227,7 @@ class _TimeFields extends StatelessWidget {
     final timeFields = Row(mainAxisSize: MainAxisSize.min, children: [
       _TimeField(
         value: displayHour.toString().padLeft(2, '0'),
+        width: 44,
         selected: activeField == SldsTimePickerField.hour,
         onPressed: () => onActiveFieldChanged(SldsTimePickerField.hour),
       ),
@@ -191,6 +237,7 @@ class _TimeFields extends StatelessWidget {
       ),
       _TimeField(
         value: minute.toString().padLeft(2, '0'),
+        width: 49,
         selected: activeField == SldsTimePickerField.minute,
         onPressed: () => onActiveFieldChanged(SldsTimePickerField.minute),
       ),
@@ -224,9 +271,14 @@ class _TimeFields extends StatelessWidget {
 }
 
 class _TimeField extends StatelessWidget {
-  const _TimeField(
-      {required this.value, required this.selected, required this.onPressed});
+  const _TimeField({
+    required this.value,
+    required this.width,
+    required this.selected,
+    required this.onPressed,
+  });
   final String value;
+  final double width;
   final bool selected;
   final VoidCallback onPressed;
 
@@ -241,7 +293,8 @@ class _TimeField extends StatelessWidget {
         onTap: onPressed,
         borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          width: width,
+          height: 40,
           decoration: BoxDecoration(
             color: selected
                 ? tokens.colors.badgePendingBackground
@@ -251,12 +304,14 @@ class _TimeField extends StatelessWidget {
                 : Border.all(color: tokens.colors.inputBorderDefault),
             borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
           ),
-          child: Text(value,
-              style: tokens.typography.body2.copyWith(
-                color: selected
-                    ? tokens.colors.buttonPrimaryBackground
-                    : tokens.colors.textPrimary,
-              )),
+          child: Center(
+            child: Text(value,
+                style: tokens.typography.body2.copyWith(
+                  color: selected
+                      ? tokens.colors.buttonPrimaryBackground
+                      : tokens.colors.textPrimary,
+                )),
+          ),
         ),
       ),
     );
@@ -279,7 +334,7 @@ class _PeriodLabel extends StatelessWidget {
       child: InkWell(
         onTap: onPressed,
         child: Text(label,
-            style: tokens.typography.title1.copyWith(
+            style: tokens.typography.timePickerPeriod.copyWith(
               color: selected
                   ? tokens.colors.buttonPrimaryBackground
                   : tokens.colors.textSecondary,
@@ -413,7 +468,7 @@ class _ClockValue extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Text(value.toString().padLeft(2, '0'),
-                style: tokens.typography.body1),
+                style: tokens.typography.timePickerLabel),
           ),
         ),
       ),

@@ -17,6 +17,65 @@ enum SldsButtonSize { small, medium, large, extraLarge }
 /// Button does not expose success, error, or empty visual variants.
 enum SldsButtonState { defaultState, hover, focus, pressed, disabled, loading }
 
+/// Direction of the caret used by the Figma Button icon slots.
+enum SldsButtonCaretDirection { leading, trailing }
+
+/// Figma-compatible 24px caret asset for Button leading/trailing slots.
+///
+/// The design source uses a filled vector rather than a Material icon glyph,
+/// so catalog examples should use this widget when they need the source caret.
+class SldsButtonCaretIcon extends StatelessWidget {
+  /// Creates a Figma Button caret.
+  const SldsButtonCaretIcon({super.key, required this.direction});
+
+  /// Whether the caret points into or out of the label.
+  final SldsButtonCaretDirection direction;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        size: const Size.square(24),
+        painter: _SldsButtonCaretPainter(
+          color: IconTheme.of(context).color ?? Colors.black,
+          direction: direction,
+        ),
+      );
+}
+
+class _SldsButtonCaretPainter extends CustomPainter {
+  const _SldsButtonCaretPainter({required this.color, required this.direction});
+  final Color color;
+  final SldsButtonCaretDirection direction;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path();
+    if (direction == SldsButtonCaretDirection.leading) {
+      path
+        ..moveTo(15, 3.75)
+        ..lineTo(6.75, 12)
+        ..lineTo(15, 20.25);
+    } else {
+      path
+        ..moveTo(9, 3.75)
+        ..lineTo(17.25, 12)
+        ..lineTo(9, 20.25);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..strokeCap = StrokeCap.square
+        ..strokeJoin = StrokeJoin.miter,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SldsButtonCaretPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.direction != direction;
+}
+
 /// An accessible, Figma-backed SLDS Button.
 ///
 /// Prefer [SldsButton.label] when the content is text. [child] remains
@@ -117,23 +176,23 @@ class _SldsButtonState extends State<SldsButton> {
       state: renderedState,
     );
     final height = _height(tokens, widget.size);
-    final tapTargetHeight = height < tokens.dimensions.tapTargetMin
-        ? tokens.dimensions.tapTargetMin
-        : height;
     final radius = widget.size == SldsButtonSize.extraLarge
         ? tokens.dimensions.radius2xl
         : tokens.dimensions.radiusXl;
-    final horizontalPadding = widget.size == SldsButtonSize.extraLarge
+    final horizontalPadding = widget.size == SldsButtonSize.large ||
+            widget.size == SldsButtonSize.extraLarge
         ? tokens.dimensions.space16
         : tokens.dimensions.space8;
     final gap = widget.size == SldsButtonSize.extraLarge
         ? tokens.dimensions.space4
         : tokens.dimensions.space0;
-    final textStyle = widget.size == SldsButtonSize.extraLarge
-        ? tokens.typography.title1
-        : tokens.typography.body1;
+    final textStyle = _textStyle(tokens, widget.size);
 
-    final content = widget.child ?? Text(widget.label!);
+    final content = widget.child ??
+        Text(
+          widget.label!,
+          style: textStyle.copyWith(color: style.foreground),
+        );
     return Semantics(
       button: true,
       enabled: enabled,
@@ -157,65 +216,65 @@ class _SldsButtonState extends State<SldsButton> {
           onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
           onTapUp: enabled ? (_) => setState(() => _pressed = false) : null,
           onTap: enabled ? widget.onPressed : null,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: tapTargetHeight),
-            child: Center(
-              widthFactor: tokens.dimensions.controlBorderWidth,
-              heightFactor: tokens.dimensions.controlBorderWidth,
-              child: AnimatedContainer(
-                duration: tokens.motion.fast,
-                height: height,
-                padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-                decoration: BoxDecoration(
-                  color: style.background,
-                  border: Border.all(
-                    color: style.border,
-                    width: style.borderWidth,
-                  ),
-                  borderRadius: BorderRadius.circular(radius),
-                  boxShadow: renderedState == SldsButtonState.focus
-                      ? sldsFocusRing(tokens)
-                      : null,
-                ),
-                child: DefaultTextStyle.merge(
-                  style: textStyle.copyWith(color: style.foreground),
-                  child: IconTheme.merge(
-                    data: IconThemeData(color: style.foreground),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (renderedState == SldsButtonState.loading)
-                          SizedBox.square(
-                            dimension: _iconSize(tokens, widget.size),
-                            child: CircularProgressIndicator(
-                              strokeWidth:
-                                  tokens.dimensions.progressStrokeWidth,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                style.foreground,
-                              ),
-                            ),
-                          )
-                        else if (widget.leading != null)
-                          widget.leading!,
-                        if (widget.leading != null ||
-                            renderedState == SldsButtonState.loading)
-                          SizedBox(width: gap),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: tokens.dimensions.space6,
+          child: AnimatedContainer(
+            duration: tokens.motion.fast,
+            height: height,
+            padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+            decoration: BoxDecoration(
+              color: style.background,
+              border: Border.all(
+                color: style.border,
+                width: style.borderWidth,
+              ),
+              borderRadius: BorderRadius.circular(radius),
+              boxShadow: renderedState == SldsButtonState.focus
+                  ? sldsFocusRing(tokens)
+                  : null,
+            ),
+            child: DefaultTextStyle.merge(
+              style: textStyle.copyWith(color: style.foreground),
+              child: IconTheme.merge(
+                data: IconThemeData(color: style.foreground),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (renderedState == SldsButtonState.loading)
+                      SizedBox.square(
+                        dimension: _iconSize(tokens, widget.size),
+                        child: CircularProgressIndicator(
+                          strokeWidth: tokens.dimensions.progressStrokeWidth,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            style.foreground,
                           ),
+                        ),
+                      )
+                    else if (widget.leading != null)
+                      _iconSlot(
+                          widget.leading!, _iconSize(tokens, widget.size)),
+                    if (widget.leading != null ||
+                        renderedState == SldsButtonState.loading)
+                      SizedBox(width: gap),
+                    Flexible(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: tokens.dimensions.space6,
+                        ),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.center,
                           child: content,
                         ),
-                        if (widget.trailing != null &&
-                            renderedState != SldsButtonState.loading)
-                          SizedBox(width: gap),
-                        if (widget.trailing != null &&
-                            renderedState != SldsButtonState.loading)
-                          widget.trailing!,
-                      ],
+                      ),
                     ),
-                  ),
+                    if (widget.trailing != null &&
+                        renderedState != SldsButtonState.loading)
+                      SizedBox(width: gap),
+                    if (widget.trailing != null &&
+                        renderedState != SldsButtonState.loading)
+                      _iconSlot(
+                          widget.trailing!, _iconSize(tokens, widget.size)),
+                  ],
                 ),
               ),
             ),
@@ -269,6 +328,27 @@ class _SldsButtonState extends State<SldsButton> {
           tokens.dimensions.space20,
         SldsButtonSize.extraLarge => tokens.dimensions.space24,
       };
+
+  TextStyle _textStyle(SldsTokenSet tokens, SldsButtonSize size) {
+    final (fontSize, lineHeight) = switch (size) {
+      SldsButtonSize.small => (14.0, 24.0),
+      SldsButtonSize.medium => (16.0, 20.0),
+      SldsButtonSize.large || SldsButtonSize.extraLarge => (18.0, 24.0),
+    };
+    return tokens.typography.body1.copyWith(
+      fontSize: fontSize,
+      height: lineHeight / fontSize,
+      fontWeight:
+          size == SldsButtonSize.large || size == SldsButtonSize.extraLarge
+              ? FontWeight.w500
+              : FontWeight.w400,
+    );
+  }
+
+  Widget _iconSlot(Widget icon, double dimension) => SizedBox.square(
+        dimension: dimension,
+        child: FittedBox(fit: BoxFit.contain, child: icon),
+      );
 }
 
 class _SldsButtonVisualStyle {

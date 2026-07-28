@@ -32,7 +32,7 @@ Widget iconButtonInteractiveUseCase(BuildContext context) {
   final enabled = knobs.boolean(label: 'Enabled', initialValue: true);
   return Center(
     child: SldsIconButton(
-      icon: const ExcludeSemantics(child: Icon(Icons.add)),
+      icon: const ExcludeSemantics(child: SldsIconButtonPlusIcon()),
       semanticLabel: 'Add item',
       onPressed: enabled ? () {} : null,
       variant: variant,
@@ -63,7 +63,7 @@ Widget iconButtonMatrixUseCase(BuildContext context) => SingleChildScrollView(
                 Text('${variant.name} / ${size.name} / ${state.name}'),
                 const SizedBox(height: 6),
                 SldsIconButton(
-                  icon: const ExcludeSemantics(child: Icon(Icons.add)),
+                  icon: const ExcludeSemantics(child: SldsIconButtonPlusIcon()),
                   semanticLabel: 'Add item',
                   onPressed: () {},
                   variant: variant,

@@ -9,16 +9,16 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
   designLink:
       'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=346-4321',
 )
-Widget progressBarUseCase(BuildContext context) => const Padding(
-      padding: EdgeInsets.all(16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SldsProgressBar(value: 0),
-          SizedBox(height: 12),
-          SldsProgressBar(value: 50),
-          SizedBox(height: 12),
-          SldsProgressBar(value: 100),
-        ],
-      ),
-    );
+Widget progressBarUseCase(BuildContext context) => Padding(
+  padding: const EdgeInsets.all(16),
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (var value = 0; value <= 100; value += 10) ...[
+        SldsProgressBar(value: value),
+        const SizedBox(height: 12),
+      ],
+      const SldsProgressBar(value: 50, showLabel: false),
+    ],
+  ),
+);

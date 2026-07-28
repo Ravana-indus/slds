@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
+import 'slds_icon_button.dart';
 
 /// The two arrangements supplied by the SLDS Figma Divider component set.
 enum SldsDividerVariant { defaultLine, withButton }
@@ -39,17 +40,30 @@ class SldsDivider extends StatelessWidget {
       label: semanticLabel ?? label,
       child: Row(children: [
         line,
-        TextButton.icon(
-          onPressed: onPressed,
-          icon: const Icon(Icons.add, size: 16),
-          label: Text(label),
-          style: TextButton.styleFrom(
-            minimumSize: const Size(0, 28),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-            foregroundColor: tokens.colors.textPrimary,
-            textStyle: tokens.typography.body2,
+        SizedBox(
+          height: 28,
+          child: Semantics(
+            button: onPressed != null,
+            enabled: onPressed != null,
+            child: InkWell(
+              onTap: onPressed,
+              borderRadius: BorderRadius.circular(8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const SizedBox.square(
+                    dimension: 16,
+                    child: FittedBox(child: SldsIconButtonPlusIcon()),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text(label,
+                        style: tokens.typography.buttonSmallLabel
+                            .copyWith(color: tokens.colors.textPrimary)),
+                  ),
+                ]),
+              ),
+            ),
           ),
         ),
         line,

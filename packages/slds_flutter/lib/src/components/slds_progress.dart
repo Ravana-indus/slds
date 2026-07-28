@@ -45,6 +45,7 @@ class SldsProgressBar extends StatelessWidget {
         // Figma reference geometry is 339dp including the optional label;
         // application layouts may supply anything narrower.
         constraints: const BoxConstraints(maxWidth: 339),
+        height: 20,
         decoration: BoxDecoration(
           boxShadow:
               state == SldsComponentState.focus ? sldsFocusRing(tokens) : null,

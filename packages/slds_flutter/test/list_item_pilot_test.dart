@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:slds_flutter/slds_flutter.dart';
 
+Widget _app(Widget child) => MaterialApp(
+      home: SldsTheme(
+        data: SldsTokenSet.light(),
+        child: Scaffold(body: Center(child: child)),
+      ),
+    );
+
 void main() {
   testWidgets('renders every Figma List Item state within a phone constraint',
       (tester) async {
@@ -28,4 +35,21 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+
+  testWidgets('exposes the Figma slot and badge contract', (tester) async {
+    await tester.pumpWidget(_app(const SldsListItem(
+      title: 'List Name',
+      description: 'Enter the description text',
+      leading: Icon(Icons.business_center_outlined),
+      badge: SldsBadge(label: 'New', type: SldsBadgeType.success),
+      trailing: Icon(Icons.chevron_right),
+      onTap: _noop,
+    )));
+    expect(find.text('New'), findsOneWidget);
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+    expect(tester.getSize(find.byType(SldsListItem)).height,
+        greaterThanOrEqualTo(58));
+  });
 }
+
+void _noop() {}

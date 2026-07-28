@@ -5,6 +5,23 @@ import 'slds_focus.dart';
 import 'slds_state.dart';
 
 /// SLDS pagination control.
+enum SldsPaginationType {
+  /// Compact pagination with only previous, page, and next actions.
+  withoutCounter,
+
+  /// Full pagination with the optional item count and page-size controls.
+  withCounter,
+
+  /// Full pagination positioned near the first page.
+  withCounterStart,
+
+  /// Full pagination positioned in the middle of a long result set.
+  withCounterMiddle,
+
+  /// Full pagination positioned near the final page.
+  withCounterEnd,
+}
+
 class SldsPagination extends StatelessWidget {
   /// Creates an SLDS pagination control.
   const SldsPagination({
@@ -17,6 +34,15 @@ class SldsPagination extends StatelessWidget {
     this.previousPageSemanticLabel,
     this.nextPageSemanticLabel,
     this.pageSemanticLabelBuilder,
+    this.firstPageSemanticLabel,
+    this.lastPageSemanticLabel,
+    this.type = SldsPaginationType.withoutCounter,
+    this.itemRangeLabel,
+    this.itemsPerPageLabel,
+    this.pageSize,
+    this.pageSizeOptions = const [],
+    this.onPageSizeChanged,
+    this.width,
   });
 
   /// Current one-based page.
@@ -43,6 +69,33 @@ class SldsPagination extends StatelessWidget {
   /// Builds a localized accessible name for a numbered page action.
   final String Function(int page)? pageSemanticLabelBuilder;
 
+  /// Localized accessible name for the first-page action.
+  final String? firstPageSemanticLabel;
+
+  /// Localized accessible name for the last-page action.
+  final String? lastPageSemanticLabel;
+
+  /// Figma pagination layout to render.
+  final SldsPaginationType type;
+
+  /// Localized result range, for example supplied by the host application.
+  final String? itemRangeLabel;
+
+  /// Localized label shown beside the page-size selector.
+  final String? itemsPerPageLabel;
+
+  /// Currently selected page size.
+  final int? pageSize;
+
+  /// Available page-size choices. Leave empty to omit the selector.
+  final List<int> pageSizeOptions;
+
+  /// Invoked when the page-size selection changes.
+  final ValueChanged<int>? onPageSizeChanged;
+
+  /// Optional responsive width constraint. By default it uses its parent width.
+  final double? width;
+
   @override
   Widget build(BuildContext context) {
     final safeTotal = totalPages <= 0 ? 1 : totalPages;
@@ -51,57 +104,224 @@ class SldsPagination extends StatelessWidget {
         sldsStateIsDisabled(
           state ?? SldsComponentState.defaultState,
         );
-    final pages = _visiblePages(safeCurrent, safeTotal);
+    final pages = _pageItems(safeCurrent, safeTotal);
+    final hasBoundaryControls = switch (type) {
+      SldsPaginationType.withCounterStart ||
+      SldsPaginationType.withCounterMiddle ||
+      SldsPaginationType.withCounterEnd =>
+        true,
+      SldsPaginationType.withoutCounter ||
+      SldsPaginationType.withCounter =>
+        false,
+    };
+    final pager = Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: context.slds.dimensions.space12,
+      runSpacing: context.slds.dimensions.space12,
+      children: [
+        if (hasBoundaryControls)
+          _PageButton(
+            icon: Icons.first_page,
+            label: '',
+            semanticLabel: firstPageSemanticLabel,
+            selected: false,
+            disabled: disabled || safeCurrent == 1,
+            state: state,
+            onTap: () => onPageChanged?.call(1),
+          ),
+        _PageButton(
+          icon: Icons.chevron_left,
+          label: '',
+          semanticLabel: previousPageSemanticLabel,
+          selected: false,
+          disabled: disabled || safeCurrent == 1,
+          state: state,
+          onTap: () => onPageChanged?.call(safeCurrent - 1),
+        ),
+        for (final item in pages)
+          item == null
+              ? _Ellipsis(color: context.slds.colors.textPrimary)
+              : _PageButton(
+                  label: '$item',
+                  semanticLabel: pageSemanticLabelBuilder?.call(item),
+                  selected: item == safeCurrent,
+                  disabled: disabled,
+                  state: state,
+                  onTap: () => onPageChanged?.call(item),
+                ),
+        if (hasBoundaryControls)
+          _PageButton(
+            icon: Icons.last_page,
+            label: '',
+            semanticLabel: lastPageSemanticLabel,
+            selected: false,
+            disabled: disabled || safeCurrent == safeTotal,
+            state: state,
+            onTap: () => onPageChanged?.call(safeTotal),
+          ),
+        _PageButton(
+          icon: Icons.chevron_right,
+          label: '',
+          semanticLabel: nextPageSemanticLabel,
+          selected: false,
+          disabled: disabled || safeCurrent == safeTotal,
+          state: state,
+          onTap: () => onPageChanged?.call(safeCurrent + 1),
+        ),
+      ],
+    );
 
     return Semantics(
       container: true,
       label: semanticLabel,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _PageButton(
-            icon: Icons.chevron_left,
-            label: '',
-            semanticLabel: previousPageSemanticLabel,
-            selected: false,
-            disabled: disabled || safeCurrent == 1,
-            state: state,
-            onTap: () => onPageChanged?.call(safeCurrent - 1),
-          ),
-          for (final page in pages) ...[
-            SizedBox(width: context.slds.dimensions.space4),
-            _PageButton(
-              label: '$page',
-              semanticLabel: pageSemanticLabelBuilder?.call(page),
-              selected: page == safeCurrent,
-              disabled: disabled,
-              state: state,
-              onTap: () => onPageChanged?.call(page),
-            ),
-          ],
-          SizedBox(width: context.slds.dimensions.space4),
-          _PageButton(
-            icon: Icons.chevron_right,
-            label: '',
-            semanticLabel: nextPageSemanticLabel,
-            selected: false,
-            disabled: disabled || safeCurrent == safeTotal,
-            state: state,
-            onTap: () => onPageChanged?.call(safeCurrent + 1),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final resolvedWidth = width ?? constraints.maxWidth;
+          final hasMeta = type == SldsPaginationType.withCounter &&
+              (itemRangeLabel != null ||
+                  (itemsPerPageLabel != null && pageSizeOptions.isNotEmpty));
+          final metadata = _PaginationMetadata(
+            itemRangeLabel: itemRangeLabel,
+            itemsPerPageLabel: itemsPerPageLabel,
+            pageSize: pageSize,
+            pageSizeOptions: pageSizeOptions,
+            onPageSizeChanged: onPageSizeChanged,
+          );
+          final content = hasMeta && resolvedWidth >= 720
+              ? Row(
+                  children: [
+                    Expanded(
+                        child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: metadata.range)),
+                    Expanded(child: pager),
+                    Expanded(
+                        child: Align(
+                            alignment: Alignment.centerRight,
+                            child: metadata.selector)),
+                  ],
+                )
+              : hasMeta
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [metadata, pager],
+                    )
+                  : Align(alignment: Alignment.center, child: pager);
+          return SizedBox(
+            width: resolvedWidth.isFinite ? resolvedWidth : null,
+            height: hasMeta ? null : 68,
+            child: content,
+          );
+        },
       ),
     );
   }
 
-  List<int> _visiblePages(int current, int total) {
-    if (total <= 5) {
-      return [for (var page = 1; page <= total; page++) page];
+  List<int?> _pageItems(int current, int total) {
+    if (type == SldsPaginationType.withoutCounter || total <= 5) {
+      return [for (var page = 1; page <= total && page <= 4; page++) page];
     }
-    final start =
-        current <= 3 ? 1 : (current >= total - 2 ? total - 4 : current - 2);
-    return [for (var page = start; page < start + 5; page++) page];
+    switch (type) {
+      case SldsPaginationType.withCounterEnd:
+        return [
+          1,
+          null,
+          for (var page = total - 3; page <= total; page++) page
+        ];
+      case SldsPaginationType.withCounterMiddle:
+        return [1, null, current - 1, current, current + 1, null, total];
+      case SldsPaginationType.withCounter:
+      case SldsPaginationType.withCounterStart:
+        return [1, 2, 3, 4, null, total];
+      case SldsPaginationType.withoutCounter:
+        return const [];
+    }
   }
+}
+
+class _PaginationMetadata extends StatelessWidget {
+  const _PaginationMetadata({
+    required this.itemRangeLabel,
+    required this.itemsPerPageLabel,
+    required this.pageSize,
+    required this.pageSizeOptions,
+    required this.onPageSizeChanged,
+  });
+
+  final String? itemRangeLabel;
+  final String? itemsPerPageLabel;
+  final int? pageSize;
+  final List<int> pageSizeOptions;
+  final ValueChanged<int>? onPageSizeChanged;
+
+  Widget get range =>
+      itemRangeLabel == null ? const SizedBox() : Text(itemRangeLabel!);
+
+  Widget get selector => itemsPerPageLabel == null || pageSizeOptions.isEmpty
+      ? const SizedBox()
+      : _PageSizeSelector(
+          label: itemsPerPageLabel!,
+          value: pageSize ?? pageSizeOptions.first,
+          options: pageSizeOptions,
+          onChanged: onPageSizeChanged,
+        );
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+        alignment: WrapAlignment.center,
+        spacing: context.slds.dimensions.space4,
+        runSpacing: context.slds.dimensions.space4,
+        children: [range, selector],
+      );
+}
+
+class _PageSizeSelector extends StatelessWidget {
+  const _PageSizeSelector(
+      {required this.label,
+      required this.value,
+      required this.options,
+      this.onChanged});
+
+  final String label;
+  final int value;
+  final List<int> options;
+  final ValueChanged<int>? onChanged;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: context.slds.dimensions.space2,
+        children: [
+          DropdownButton<int>(
+            value: options.contains(value) ? value : options.first,
+            items: [
+              for (final option in options)
+                DropdownMenuItem(value: option, child: Text('$option'))
+            ],
+            onChanged: onChanged == null
+                ? null
+                : (value) {
+                    if (value != null) onChanged!(value);
+                  },
+          ),
+          Text(label),
+        ],
+      );
+}
+
+class _Ellipsis extends StatelessWidget {
+  const _Ellipsis({required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: context.slds.dimensions.paginationItemSize,
+        height: context.slds.dimensions.paginationItemSize,
+        child: Center(
+            child: Text('…',
+                style: context.slds.typography.body1.copyWith(color: color))),
+      );
 }
 
 class _PageButton extends StatelessWidget {

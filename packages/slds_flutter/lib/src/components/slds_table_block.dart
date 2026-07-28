@@ -11,6 +11,10 @@ enum SldsTableBlockType {
   cell,
 }
 
+enum SldsTableBlockControl { none, filter, sort, filterAndSort }
+
+enum SldsTableSortDirection { ascending, descending }
+
 /// A responsive table header or cell building block from SLDS Figma.
 ///
 /// It intentionally does not impose the 200dp design-artboard width. Place it
@@ -23,6 +27,9 @@ class SldsTableBlock extends StatelessWidget {
     required this.label,
     required this.type,
     this.showIconContainer = true,
+    this.control = SldsTableBlockControl.filter,
+    this.sortDirection = SldsTableSortDirection.ascending,
+    this.enabled = true,
     this.onPressed,
     this.semanticLabel,
   });
@@ -36,6 +43,10 @@ class SldsTableBlock extends StatelessWidget {
   /// Figma `showIconContainer` property for headers.
   final bool showIconContainer;
 
+  final SldsTableBlockControl control;
+  final SldsTableSortDirection sortDirection;
+  final bool enabled;
+
   /// Optional sort/filter action for a header.
   final VoidCallback? onPressed;
 
@@ -46,6 +57,8 @@ class SldsTableBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.slds;
     final isHeader = type == SldsTableBlockType.header;
+    final effectiveControl =
+        showIconContainer ? control : SldsTableBlockControl.none;
     final content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       child: isHeader
@@ -58,13 +71,21 @@ class SldsTableBlock extends StatelessWidget {
                     color: tokens.colors.textPrimary,
                   ),
                 ),
-                if (showIconContainer) ...[
+                if (isHeader &&
+                    effectiveControl != SldsTableBlockControl.none) ...[
                   const SizedBox(width: 8),
-                  Icon(
-                    Icons.filter_alt_outlined,
-                    size: 14,
-                    color: tokens.colors.textPrimary,
-                  ),
+                  if (effectiveControl == SldsTableBlockControl.filter ||
+                      effectiveControl == SldsTableBlockControl.filterAndSort)
+                    Icon(Icons.filter_alt_outlined,
+                        size: 14, color: tokens.colors.textPrimary),
+                  if (effectiveControl == SldsTableBlockControl.sort ||
+                      effectiveControl == SldsTableBlockControl.filterAndSort)
+                    Icon(
+                        sortDirection == SldsTableSortDirection.ascending
+                            ? Icons.arrow_upward
+                            : Icons.arrow_downward,
+                        size: 14,
+                        color: tokens.colors.textPrimary),
                 ],
               ],
             )
@@ -77,9 +98,10 @@ class SldsTableBlock extends StatelessWidget {
     );
     return Semantics(
       button: isHeader && onPressed != null,
+      enabled: !isHeader || enabled,
       label: semanticLabel ?? label,
       child: InkWell(
-        onTap: isHeader ? onPressed : null,
+        onTap: isHeader && enabled ? onPressed : null,
         child: Container(
           width: double.infinity,
           constraints: const BoxConstraints(minHeight: 42),

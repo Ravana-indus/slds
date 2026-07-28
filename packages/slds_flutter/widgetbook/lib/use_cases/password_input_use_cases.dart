@@ -44,15 +44,19 @@ Widget passwordFigmaMatrixUseCase(BuildContext context) => Center(
     runSpacing: 24,
     children: [
       for (final state in SldsPasswordInputState.values)
-        SldsPasswordInput(
-          label: 'Password',
-          placeholder: 'Example',
-          helperText: 'Help Text',
-          errorText: 'Error Text',
-          visualState: state,
-          width: 361,
-          visibilitySemanticLabel: 'Toggle password visibility',
-        ),
+        for (final visible in [false, true])
+          for (final required in [false, true])
+            SldsPasswordInput(
+              label: 'Password',
+              placeholder: 'Example',
+              helperText: 'Help Text',
+              errorText: 'Error Text',
+              visualState: state,
+              initiallyVisible: visible,
+              required: required,
+              width: 361,
+              visibilitySemanticLabel: 'Toggle password visibility',
+            ),
     ],
   ),
 );

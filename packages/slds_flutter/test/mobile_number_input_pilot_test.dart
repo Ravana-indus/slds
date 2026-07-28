@@ -34,7 +34,33 @@ void main() {
             : 'Help Text'),
         findsOneWidget,
       );
+      final support = state == SldsMobileNumberInputState.error
+          ? find.text('Error Text')
+          : find.text('Help Text');
+      expect(
+        tester.getRect(support).bottom -
+            tester.getRect(find.text('Mobile Number')).top,
+        98,
+      );
     }
+  });
+
+  testWidgets('supports the source 72px error action region', (tester) async {
+    await tester.pumpWidget(_host(const SldsMobileNumberInput(
+      label: 'Mobile Number',
+      visualState: SldsMobileNumberInputState.error,
+      trailingWidth: 72,
+      trailing: Row(
+        children: [
+          Icon(Icons.close, size: 20),
+          Icon(Icons.error_outline, size: 20)
+        ],
+      ),
+    )));
+
+    expect(tester.getSize(find.byIcon(Icons.close)).width, 20);
+    expect(tester.getSize(find.byIcon(Icons.error_outline)).width, 20);
+    expect(tester.getSize(find.byType(AnimatedContainer)).height, 52);
   });
 
   testWidgets('uses numeric input, focus treatment, and standard callbacks',

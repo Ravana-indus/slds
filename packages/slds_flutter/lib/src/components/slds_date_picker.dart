@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
+import 'slds_button.dart';
 import 'slds_date_cell.dart';
 
 /// A month calendar picker based on Figma Date Pickers `1091:8108`.
@@ -21,6 +22,10 @@ class SldsDatePicker extends StatelessWidget {
     this.selectedDate,
     this.firstDate,
     this.lastDate,
+    this.cancelLabel = 'Cancel',
+    this.applyLabel = 'Apply',
+    this.onCancel,
+    this.onApply,
     this.width,
   });
 
@@ -41,6 +46,11 @@ class SldsDatePicker extends StatelessWidget {
 
   /// Inclusive latest selectable date.
   final DateTime? lastDate;
+
+  final String cancelLabel;
+  final String applyLabel;
+  final VoidCallback? onCancel;
+  final VoidCallback? onApply;
 
   /// Builds the localized visible month name.
   final String Function(DateTime month) monthLabelBuilder;
@@ -65,8 +75,7 @@ class SldsDatePicker extends StatelessWidget {
     final month = DateTime(displayedMonth.year, displayedMonth.month);
     const referenceWidth = 328.0;
     return LayoutBuilder(builder: (context, constraints) {
-      final desired = width ??
-          (constraints.hasBoundedWidth ? constraints.maxWidth : referenceWidth);
+      final desired = width ?? referenceWidth;
       final resolvedWidth = constraints.hasBoundedWidth
           ? desired.clamp(0.0, constraints.maxWidth).toDouble()
           : desired;
@@ -110,6 +119,24 @@ class SldsDatePicker extends StatelessWidget {
                     ),
                   ]),
                 ),
+              ),
+              SizedBox(height: tokens.dimensions.space12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  SldsButton.label(
+                    label: cancelLabel,
+                    variant: SldsButtonVariant.secondary,
+                    size: SldsButtonSize.small,
+                    onPressed: onCancel,
+                  ),
+                  SizedBox(width: tokens.dimensions.space8),
+                  SldsButton.label(
+                    label: applyLabel,
+                    size: SldsButtonSize.small,
+                    onPressed: onApply,
+                  ),
+                ],
               ),
             ]),
           ),
@@ -207,6 +234,7 @@ class SldsCalendarGrid extends StatelessWidget {
     final tokens = context.slds;
     final firstWeekday = DateTime(month.year, month.month, 1).weekday - 1;
     final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
+    final cellCount = ((firstWeekday + daysInMonth + 6) ~/ 7) * 7;
     final cells = <Widget>[
       for (final label in weekdayLabels)
         SizedBox(
@@ -216,7 +244,7 @@ class SldsCalendarGrid extends StatelessWidget {
             child: Text(label, style: tokens.typography.body2),
           ),
         ),
-      for (var index = 0; index < 42; index++)
+      for (var index = 0; index < cellCount; index++)
         if (index < firstWeekday || index >= firstWeekday + daysInMonth)
           const SizedBox(width: 40, height: 40)
         else

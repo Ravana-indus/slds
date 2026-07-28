@@ -105,8 +105,17 @@ class _SldsIconButtonState extends State<SldsIconButton> {
                     )
                   : IconTheme.merge(
                       data: IconThemeData(
-                          color: style.foreground, size: iconSize),
-                      child: widget.icon),
+                        color: style.foreground,
+                        size: iconSize,
+                      ),
+                      child: SizedBox.square(
+                        dimension: iconSize,
+                        child: FittedBox(
+                          fit: BoxFit.contain,
+                          child: widget.icon,
+                        ),
+                      ),
+                    ),
             ),
           ),
         ),
@@ -129,10 +138,10 @@ class _SldsIconButtonState extends State<SldsIconButton> {
       };
   double _iconSize(SldsTokenSet tokens, SldsButtonSize size) => switch (size) {
         SldsButtonSize.small => tokens.dimensions.space16,
-        SldsButtonSize.medium ||
-        SldsButtonSize.large =>
-          tokens.dimensions.space20,
-        SldsButtonSize.extraLarge => tokens.dimensions.space24
+        SldsButtonSize.medium => tokens.dimensions.space20,
+        SldsButtonSize.large ||
+        SldsButtonSize.extraLarge =>
+          tokens.dimensions.space24,
       };
 }
 
@@ -162,6 +171,53 @@ class _IconButtonStyle {
   final Color foreground;
   final Color border;
   final double borderWidth;
+}
+
+/// The Figma 24px outline Plus asset used by the default Icon Button variant.
+class SldsIconButtonPlusIcon extends StatelessWidget {
+  /// Creates the source-shaped Plus vector.
+  const SldsIconButtonPlusIcon({super.key});
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        size: const Size.square(24),
+        painter: _SldsIconButtonPlusPainter(
+          IconTheme.of(context).color ?? Colors.black,
+        ),
+      );
+}
+
+class _SldsIconButtonPlusPainter extends CustomPainter {
+  const _SldsIconButtonPlusPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.shortestSide / 24;
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5 * scale
+      ..strokeCap = StrokeCap.round;
+    final center = size.center(Offset.zero);
+    final extent = 9 * scale;
+    canvas
+      ..drawLine(
+        Offset(center.dx - extent, center.dy),
+        Offset(center.dx + extent, center.dy),
+        paint,
+      )
+      ..drawLine(
+        Offset(center.dx, center.dy - extent),
+        Offset(center.dx, center.dy + extent),
+        paint,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_SldsIconButtonPlusPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 /// The eight-tick loading glyph used by the Figma Icon Button component set.

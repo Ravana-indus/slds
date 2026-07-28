@@ -24,6 +24,10 @@ Widget headerInteractiveUseCase(BuildContext context) {
       ),
       leading: knobs.boolean(label: 'Leading button', initialValue: true),
       trailing: knobs.boolean(label: 'Trailing button', initialValue: true),
+      showProgressBar: knobs.boolean(
+        label: 'Show progress bar',
+        initialValue: true,
+      ),
       leadingSemanticLabel: 'Go back',
       trailingSemanticLabel: 'Open navigation',
       progressSemanticValue: '3 of 6 steps complete',
@@ -59,8 +63,10 @@ Widget headerMatrixUseCase(BuildContext context) => Column(
     SldsHeader(
       pageTitle: 'Page Title',
       state: SldsHeaderState.progress,
+      leadingSemanticLabel: 'Go back',
       trailingSemanticLabel: 'Open navigation',
       progressSemanticValue: '3 of 6 steps complete',
+      onLeadingPressed: () {},
       onTrailingPressed: () {},
     ),
   ],

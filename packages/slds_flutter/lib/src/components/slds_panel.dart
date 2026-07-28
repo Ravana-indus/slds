@@ -49,7 +49,11 @@ class SldsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.slds;
     return LayoutBuilder(builder: (context, constraints) {
-      final horizontalPadding = constraints.maxWidth <= 360 ? 16.0 : 32.0;
+      // The Figma reference uses the 32dp desktop inset.  On a 320dp phone
+      // reduce this to 12dp so the component retains usable content width
+      // rather than overflowing its parent.
+      final horizontalPadding = constraints.maxWidth <= 360 ? 12.0 : 32.0;
+      final contentWidth = constraints.maxWidth - horizontalPadding * 2;
       return Semantics(
         label: semanticLabel ?? title,
         container: true,
@@ -80,6 +84,9 @@ class SldsPanel extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: tokens.typography.heading3.copyWith(
                     color: tokens.colors.textPrimary,
+                    fontSize: 24,
+                    height: 32 / 24,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -94,41 +101,60 @@ class SldsPanel extends StatelessWidget {
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(
-                    color: tokens.colors.surfaceHover,
-                    border: Border.all(
-                      color: tokens.colors.borderDefault,
-                      style: BorderStyle.solid,
+                  child: CustomPaint(
+                    painter: _DashedRoundedRectPainter(
+                      tokens.colors.borderDefault,
+                      tokens.dimensions.radiusXl,
                     ),
-                    borderRadius:
-                        BorderRadius.circular(tokens.dimensions.radiusXl),
-                  ),
-                  child: Column(
-                    children: [
-                      Text(
-                        referenceLabel,
-                        style: tokens.typography.caption1.copyWith(
-                          color: tokens.colors.textPrimary,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: tokens.colors.surfaceHover,
+                        borderRadius:
+                            BorderRadius.circular(tokens.dimensions.radiusXl),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
+                          children: [
+                            Text(
+                              referenceLabel,
+                              style: tokens.typography.caption1.copyWith(
+                                color: tokens.colors.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              reference,
+                              style: tokens.typography.body1.copyWith(
+                                color: tokens.colors.textPrimary,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        reference,
-                        style: tokens.typography.body1.copyWith(
-                          color: tokens.colors.textPrimary,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 const Spacer(),
                 SizedBox(
                   width: double.infinity,
-                  child: SldsButton.label(
-                    label: actionLabel,
-                    size: SldsButtonSize.extraLarge,
-                    onPressed: onAction,
-                  ),
+                  child: constraints.maxWidth <= 360
+                      ? FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: SizedBox(
+                            width: contentWidth + 2,
+                            child: SldsButton.label(
+                              label: actionLabel,
+                              size: SldsButtonSize.large,
+                              onPressed: onAction,
+                            ),
+                          ),
+                        )
+                      : SldsButton.label(
+                          label: actionLabel,
+                          size: SldsButtonSize.large,
+                          onPressed: onAction,
+                        ),
                 ),
               ],
             ),
@@ -137,4 +163,35 @@ class SldsPanel extends StatelessWidget {
       );
     });
   }
+}
+
+class _DashedRoundedRectPainter extends CustomPainter {
+  const _DashedRoundedRectPainter(this.color, this.radius);
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final rect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+    final path = Path()..addRRect(rect);
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final end = (distance + 5).clamp(0, metric.length).toDouble();
+        canvas.drawPath(metric.extractPath(distance, end), paint);
+        distance += 8;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedRoundedRectPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.radius != radius;
 }

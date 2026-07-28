@@ -51,7 +51,7 @@ class SldsNotificationBanner extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 452),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 60),
+          height: 60,
           padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
           decoration: BoxDecoration(
             color: style.background,
@@ -81,14 +81,14 @@ class SldsNotificationBanner extends StatelessWidget {
                 TextButton(
                   onPressed: onAction,
                   style: TextButton.styleFrom(
-                    foregroundColor: tokens.colors.textPrimary,
+                    foregroundColor: tokens.colors.textTertiary,
                     minimumSize: const Size(0, 24),
                     padding: EdgeInsets.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text(
                     actionLabel!,
-                    style: tokens.typography.body1.copyWith(
+                    style: tokens.typography.compactLabel.copyWith(
                       decoration: TextDecoration.underline,
                     ),
                   ),

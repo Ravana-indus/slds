@@ -60,4 +60,54 @@ void main() {
     expect(tester.getSize(find.byType(SldsBottomTabBar)).width, 320);
     addTearDown(() => tester.binding.setSurfaceSize(null));
   });
+
+  testWidgets('locks source tab typography, icon slot, and reference width',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SldsTheme(
+          data: SldsTokenSet.light(),
+          child: Scaffold(
+            body: SldsBottomTabBar(
+              selectedIndex: 0,
+              items: [
+                SldsBottomTabItem(
+                  label: 'Home',
+                  icon: const Icon(Icons.home, size: 72),
+                  onPressed: () {},
+                ),
+                SldsBottomTabItem(
+                  label: 'Search',
+                  icon: const Icon(Icons.search, size: 72),
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(
+      tester.getSize(
+        find.descendant(
+          of: find.byType(SldsBottomTabBar),
+          matching: find.byType(Material),
+        ),
+      ),
+      const Size(393, 64),
+    );
+    final style = tester.widget<Text>(find.text('Home')).style!;
+    expect(style.fontSize, 12);
+    expect(style.height, 1.5);
+    expect(style.letterSpacing, .2);
+    expect(
+      find.descendant(
+        of: find.byType(SldsBottomTabBar),
+        matching: find.byType(FittedBox),
+      ),
+      findsNWidgets(2),
+    );
+  });
 }

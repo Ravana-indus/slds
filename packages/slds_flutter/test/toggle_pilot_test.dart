@@ -4,6 +4,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:slds_flutter/slds_flutter.dart';
 
 void main() {
+  testWidgets('locks Figma track and thumb geometry', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SldsTheme(
+          data: SldsTokenSet.light(),
+          child: Scaffold(
+            body: SldsToggle(
+              value: true,
+              onChanged: (_) {},
+              semanticLabel: 'Status alerts',
+            ),
+          ),
+        ),
+      ),
+    );
+    final animated = find.byType(AnimatedContainer);
+    expect(tester.getSize(animated.first), const Size(50.4, 28));
+    expect(tester.getSize(animated.last), const Size(22.4, 22.4));
+  });
+
   testWidgets('matches every Figma Toggle property combination',
       (tester) async {
     for (final value in [false, true]) {
@@ -52,11 +72,11 @@ void main() {
     expect(
       tester.getSemantics(find.byType(SldsToggle)),
       matchesSemantics(
-        label: 'Status alerts',
-        hasEnabledState: true,
-        isEnabled: true,
-        hasTapAction: true,
-        hasToggledState: true,
+          label: 'Status alerts',
+          hasEnabledState: true,
+          isEnabled: true,
+          hasTapAction: true,
+          hasToggledState: true,
           isToggled: false),
     );
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);

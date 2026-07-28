@@ -10,6 +10,26 @@ Widget _host(Widget child) => MaterialApp(
     );
 
 void main() {
+  testWidgets('locks source label, helper, and trailing-eye slot contracts',
+      (tester) async {
+    await tester.pumpWidget(_host(const SldsPasswordInput(
+      label: 'Password',
+      placeholder: 'Example',
+      helperText: 'Help Text',
+      width: 361,
+      visibilitySemanticLabel: 'Toggle password visibility',
+    )));
+    expect(tester.getSize(find.byType(SldsInput)).width, 361);
+    expect(tester.getSize(find.byType(AnimatedContainer)), const Size(361, 52));
+    final label = tester.widget<Text>(find.text('Password')).style!;
+    expect(label.fontSize, 16);
+    expect(label.height, closeTo(20 / 16, .0001));
+    final helper = tester.widget<Text>(find.text('Help Text')).style!;
+    expect(helper.fontSize, 12);
+    expect(helper.height, closeTo(16 / 12, .0001));
+    expect(tester.getSize(find.byType(Icon)), const Size(20, 20));
+  });
+
   testWidgets('renders every Figma state at 361dp', (tester) async {
     for (final state in SldsPasswordInputState.values) {
       await tester.pumpWidget(_host(SldsPasswordInput(

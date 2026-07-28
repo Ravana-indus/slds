@@ -26,7 +26,39 @@ void main() {
 
   testWidgets('matches the Figma 12-hour clock composition', (tester) async {
     await tester.pumpWidget(buildPicker(field: SldsTimePickerField.hour));
+    final frame = find.descendant(
+      of: find.byType(SldsTimePicker),
+      matching: find.byType(Material),
+    );
+    expect(tester.getSize(frame.first), const Size(258, 394));
     expect(find.text('Set your time'), findsOneWidget);
+    expect(tester.getSize(find.byIcon(Icons.access_time_outlined)),
+        const Size(24, 24));
+    final title = tester.widget<Text>(find.text('Set your time')).style!;
+    expect(title.fontSize, 16);
+    expect(title.height, closeTo(26 / 16, .0001));
+    final period = tester.widget<Text>(find.text('AM')).style!;
+    expect(period.fontSize, 18);
+    expect(period.height, closeTo(28 / 18, .0001));
+    final hourField = find.byWidgetPredicate(
+      (widget) =>
+          widget is Container &&
+          widget.constraints?.maxWidth == 44 &&
+          widget.constraints?.maxHeight == 40,
+    );
+    final minuteField = find.byWidgetPredicate(
+      (widget) =>
+          widget is Container &&
+          widget.constraints?.maxWidth == 49 &&
+          widget.constraints?.maxHeight == 40,
+    );
+    expect(tester.getSize(hourField), const Size(44, 40));
+    expect(tester.getSize(minuteField), const Size(49, 40));
+    expect(
+        tester.getSize(find.bySemanticsLabel('Hour 12')), const Size(48, 48));
+    expect(find.text('Cancel'), findsOneWidget);
+    expect(find.text('Apply'), findsOneWidget);
+    expect(tester.getSize(find.byType(SldsButton).first), const Size(109, 28));
     expect(find.bySemanticsLabel('Hour 12'), findsOneWidget);
     expect(find.bySemanticsLabel('Hour 11'), findsOneWidget);
     expect(find.bySemanticsLabel('Hour 1'), findsOneWidget);

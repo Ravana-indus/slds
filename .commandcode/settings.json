@@ -1,7 +1,17 @@
 {
   "permissions": {
     "allow": [
-      "Shell(pnpm:*)"
+      "Shell(pnpm:*)",
+      "Shell(claude:*)",
+      "Shell(bun:*)",
+      "mcp__figma__get_document_info",
+      "mcp__figma__get_nodes_info",
+      "mcp__figma__get_node_info",
+      "Shell(cmd:*)",
+      "Shell(cat > /tmp/figma-join.ts << 'SCRIPT' const proc = Bun.spawn([\"bunx\", \"cursor-talk-to-figma-mcp@latest\"], { stdin: \"pipe\", stdout: \"pipe\", stderr: \"pipe\", }); const reader = proc.stdout.getReader(); const decoder = new TextDecoder(); async function sendRequest(method, params, id) { const msg = JSON.stringify({ jsonrpc: \"2.0\", id, method, params }) + \"\\n\"; proc.stdin.write(msg); await Bun.sleep(800); } async function readLine() { let buffer = \"\"; while (true) { const { done, value } = await reader.read(); if (done) return buffer; buffer += decoder.decode(value, { stream: true }); if (buffer.includes(\"\\n\")) return buffer; await Bun.sleep(50); } } await sendRequest(\"initialize\", { protocolVersion: \"2024-11-05\", capabilities: {}, clientInfo: { name: \"test\", version: \"1.0\" } }, 1); let r = await readLine(); console.log(\"INIT:\", r.split(\"\\n\")[0]); proc.stdin.write(JSON.stringify({ jsonrpc: \"2.0\", method: \"notifications/initialized\" }) + \"\\n\"); await Bun.sleep(300); await sendRequest(\"tools/call\", { name: \"join_channel\", arguments: { channel: \"3zn4x3l6\" } }, 2); r = await readLine(); console.log(\"JOIN:\", r.split(\"\\n\")[0]); proc.kill(); SCRIPT timeout 10 bun run /tmp/figma-join.ts 2>&1)",
+      "Shell(cat > /tmp/figma-get-node.ts << 'SCRIPT' const proc = Bun.spawn([\"bunx\", \"cursor-talk-to-figma-mcp@latest\"], { stdin: \"pipe\", stdout: \"pipe\", stderr: \"pipe\", }); const reader = proc.stdout.getReader(); const decoder = new TextDecoder(); async function sendAndWait(method, params, id, waitMs = 8000) { proc.stdin.write(JSON.stringify({ jsonrpc: \"2.0\", id, method, params }) + \"\\n\"); const start = Date.now(); let buffer = \"\"; while (Date.now() - start < waitMs) { const { done, value } = await reader.read(); if (done) break; buffer += decoder.decode(value, { stream: true }); if (buffer.match(/\\n/)) break; await Bun.sleep(50); } return buffer; } // Init await sendAndWait(\"initialize\", { protocolVersion: \"2024-11-05\", capabilities: {}, clientInfo: { name: \"test\", version: \"1.0\" } }, 1, 2000); proc.stdin.write(JSON.stringify({ jsonrpc: \"2.0\", method: \"notifications/initialized\" }) + \"\\n\"); await Bun.sleep(500); // Join channel let r = await sendAndWait(\"tools/call\", { name: \"join_channel\", arguments: { channel: \"3zn4x3l6\" } }, 2, 3000); console.log(\"JOIN:\", r.split(\"\\n\")[0]); // Get Button node 213:1969 r = await sendAndWait(\"tools/call\", { name: \"get_node_info\", arguments: { nodeId: \"213:1969\" } }, 3, 10000); console.log(\"GET_NODE:\", r.slice(0, 500)); proc.kill(); SCRIPT timeout 25 bun run /tmp/figma-get-node.ts 2>&1)",
+      "Shell(python3 -c from PIL import Image; print('OK') 2 >& 1)",
+      "Shell(python3 -m pip install --quiet Pillow 2 >& 1)"
     ],
     "deny": [],
     "defaultMode": "default"

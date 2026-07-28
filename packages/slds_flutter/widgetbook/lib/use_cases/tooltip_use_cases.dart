@@ -39,3 +39,32 @@ Widget tooltipUseCase(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Three-variant source matrix',
+  type: SldsTooltip,
+  path: '[Display]/Tooltip',
+  designLink: _figmaTooltip,
+)
+Widget tooltipMatrixUseCase(BuildContext context) => Column(
+  mainAxisSize: MainAxisSize.min,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    const SldsTooltip(title: 'Title', variant: SldsTooltipVariant.title),
+    const SizedBox(height: 16),
+    const SldsTooltip(
+      title: 'Tooltip Title',
+      description: 'Enter the description text',
+      variant: SldsTooltipVariant.titleDescription,
+    ),
+    const SizedBox(height: 16),
+    SldsTooltip(
+      title: 'Tooltip Title',
+      description: 'Enter the description text',
+      detail: '1 of 5',
+      actionLabel: 'Action',
+      onAction: () {},
+      variant: SldsTooltipVariant.action,
+    ),
+  ],
+);

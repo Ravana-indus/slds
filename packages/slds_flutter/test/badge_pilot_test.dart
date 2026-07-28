@@ -19,4 +19,25 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+
+  testWidgets('uses the Figma 16/20 label and 28px badge height',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SldsTheme(
+          data: SldsTokenSet.light(),
+          child: Scaffold(
+            body: SldsBadge(label: 'Success', type: SldsBadgeType.success),
+          ),
+        ),
+      ),
+    );
+    final style = tester.widget<Text>(find.text('Success')).style!;
+    expect(style.fontSize, 16);
+    expect(style.height, 1.25);
+    expect(
+      tester.getSize(find.byType(DecoratedBox)).height,
+      28,
+    );
+  });
 }

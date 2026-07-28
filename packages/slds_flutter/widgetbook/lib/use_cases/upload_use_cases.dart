@@ -41,3 +41,36 @@ Widget uploadInteractiveUseCase(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Figma state and remove-slot matrix',
+  type: SldsUpload,
+  path: '[Input]/Upload',
+  designLink: _figmaUpload,
+)
+Widget uploadMatrixUseCase(BuildContext context) => Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    for (final state in SldsUploadState.values) ...[
+      SldsUpload(
+        label: 'Upload',
+        uploadActionLabel: 'Upload',
+        supportingText: 'PDF, JPEG or PNG less than 5MB',
+        fileName: state == SldsUploadState.defaultState
+            ? null
+            : 'Birth_certificate.pdf',
+        statusText: switch (state) {
+          SldsUploadState.defaultState => null,
+          SldsUploadState.uploading => '72%',
+          SldsUploadState.success => 'Uploaded',
+          SldsUploadState.failed => 'File size is too big',
+        },
+        state: state,
+        onSelectRequested: () {},
+        onRemove: state == SldsUploadState.success ? () {} : null,
+        removeSemanticLabel: 'Remove uploaded file',
+      ),
+      const SizedBox(height: 20),
+    ],
+  ],
+);

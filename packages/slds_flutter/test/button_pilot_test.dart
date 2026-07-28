@@ -13,6 +13,41 @@ Widget _host(Widget child, {SldsTokenSet? tokens}) => MaterialApp(
     );
 
 void main() {
+  testWidgets('matches the Figma visual geometry, text, and icon slots by size',
+      (tester) async {
+    const expected = {
+      SldsButtonSize.small: (28.0, 14.0, 24.0, 16.0),
+      SldsButtonSize.medium: (36.0, 16.0, 20.0, 20.0),
+      SldsButtonSize.large: (48.0, 18.0, 24.0, 20.0),
+      SldsButtonSize.extraLarge: (56.0, 18.0, 24.0, 24.0),
+    };
+    for (final size in SldsButtonSize.values) {
+      await tester.pumpWidget(_host(SldsButton.label(
+        label: 'Button',
+        onPressed: () {},
+        size: size,
+        leading: const SldsButtonCaretIcon(
+          direction: SldsButtonCaretDirection.leading,
+        ),
+        trailing: const SldsButtonCaretIcon(
+          direction: SldsButtonCaretDirection.trailing,
+        ),
+      )));
+      await tester.pumpAndSettle();
+      final contract = expected[size]!;
+      final visual = find.descendant(
+        of: find.byType(SldsButton),
+        matching: find.byType(AnimatedContainer),
+      );
+      expect(tester.getSize(visual).height, contract.$1);
+      final text = tester.widget<Text>(find.text('Button'));
+      expect(text.style?.fontSize, contract.$2);
+      expect(text.style?.height, closeTo(contract.$3 / contract.$2, .0001));
+      expect(tester.getSize(find.byType(FittedBox).first),
+          Size.square(contract.$4));
+    }
+  });
+
   testWidgets('renders every Figma-approved variant, size, and state', (
     tester,
   ) async {

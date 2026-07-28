@@ -69,52 +69,74 @@ class SldsDialog extends StatelessWidget {
       namesRoute: true,
       explicitChildNodes: true,
       label: title,
-      child: Container(
-        width: width ?? tokens.dimensions.dialogWidth,
-        padding: EdgeInsets.symmetric(
-          horizontal: tokens.dimensions.space16,
-          vertical: tokens.dimensions.space12,
-        ),
-        decoration: BoxDecoration(
-          color: disabled
-              ? tokens.colors.disabledBackground
-              : tokens.colors.surfaceCard,
-          borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
-          border: border == null ? null : Border.all(color: border),
-          boxShadow: shadows,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              locale: Localizations.maybeLocaleOf(context),
-              style: tokens.typography.desktopTitle1.copyWith(
-                color: titleColor,
-              ),
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: width ?? tokens.dimensions.dialogWidth,
+          height: 178,
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: tokens.dimensions.space16,
+              vertical: tokens.dimensions.space12,
             ),
-            SizedBox(height: tokens.dimensions.space4),
-            Text(
-              message,
-              locale: Localizations.maybeLocaleOf(context),
-              style: tokens.typography.body2.copyWith(
-                color: tokens.colors.textSecondary,
-              ),
+            decoration: BoxDecoration(
+              color: disabled
+                  ? tokens.colors.disabledBackground
+                  : tokens.colors.surfaceCard,
+              borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
+              border: border == null ? null : Border.all(color: border),
+              boxShadow: shadows,
             ),
-            if (primaryAction != null || secondaryAction != null) ...[
-              SizedBox(height: tokens.dimensions.space20),
-              Wrap(
-                alignment: WrapAlignment.end,
-                spacing: tokens.dimensions.space8,
-                runSpacing: tokens.dimensions.space8,
-                children: [
-                  if (secondaryAction != null) secondaryAction!,
-                  if (primaryAction != null) primaryAction!,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  locale: Localizations.maybeLocaleOf(context),
+                  style: tokens.typography.desktopTitle1.copyWith(
+                    color: titleColor,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: tokens.dimensions.space4),
+                Text(
+                  message,
+                  locale: Localizations.maybeLocaleOf(context),
+                  style: tokens.typography.body2.copyWith(
+                    color: tokens.colors.textSecondary,
+                  ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (primaryAction != null || secondaryAction != null) ...[
+                  SizedBox(height: tokens.dimensions.space20),
+                  SizedBox(
+                    height: 36,
+                    width: double.infinity,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (secondaryAction != null) secondaryAction!,
+                            if (secondaryAction != null &&
+                                primaryAction != null)
+                              SizedBox(width: tokens.dimensions.space8),
+                            if (primaryAction != null) primaryAction!,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
-              ),
-            ],
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );

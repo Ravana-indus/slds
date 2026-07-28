@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
+import '../tokens/slds_tokens.dart';
 
 /// Figma Popover variants.
 enum SldsPopoverVariant { basic, minimal, advance }
@@ -41,65 +42,120 @@ class SldsPopover extends StatelessWidget {
     final tokens = context.slds;
     final minimal = variant == SldsPopoverVariant.minimal;
     final advance = variant == SldsPopoverVariant.advance;
-    return Semantics(
-      label: semanticLabel ?? title,
-      container: true,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 300),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: tokens.colors.surfaceCard,
-            borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
-            boxShadow: [
-              BoxShadow(
-                color: tokens.colors.textPrimary.withAlpha(31),
-                blurRadius: 7.5,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: (minimal
-                        ? tokens.typography.caption1
-                        : tokens.typography.body1)
-                    .copyWith(
-                  color: minimal
-                      ? tokens.colors.textSecondary
-                      : tokens.colors.textPrimary,
-                ),
-              ),
-              if (!minimal && description != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  description!,
-                  style: tokens.typography.caption1.copyWith(
-                    color: tokens.colors.textSecondary,
-                  ),
-                ),
-              ],
-              if (advance &&
-                  (secondaryAction != null || primaryAction != null)) ...[
-                const SizedBox(height: 20),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.end,
-                  children: [
-                    if (secondaryAction != null) secondaryAction!,
-                    if (primaryAction != null) primaryAction!,
-                  ],
-                ),
-              ],
-            ],
+    return LayoutBuilder(builder: (context, constraints) {
+      final referenceWidth = minimal ? 167.0 : 300.0;
+      final resolvedWidth = constraints.hasBoundedWidth
+          ? referenceWidth.clamp(0.0, constraints.maxWidth).toDouble()
+          : referenceWidth;
+      final titleStyle = (minimal
+              ? tokens.typography.caption1.copyWith(
+                  height: 18 / 12,
+                  letterSpacing: 0.2,
+                )
+              : tokens.typography.body1.copyWith(
+                  height: 26 / 16,
+                ))
+          .copyWith(
+        color:
+            minimal ? tokens.colors.textSecondary : tokens.colors.textPrimary,
+      );
+      final descriptionStyle = tokens.typography.caption1.copyWith(
+        color: tokens.colors.textSecondary,
+        height: 18 / 12,
+        letterSpacing: 0.2,
+      );
+      return Semantics(
+        label: semanticLabel ?? title,
+        container: true,
+        child: SizedBox(
+          width: resolvedWidth,
+          child: SizedBox(
+            height: minimal
+                ? 42
+                : advance
+                    ? 164
+                    : 108,
+            child: _content(
+              tokens,
+              titleStyle,
+              descriptionStyle,
+              minimal: minimal,
+              advance: advance,
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
+
+  Widget _content(
+    SldsTokenSet tokens,
+    TextStyle titleStyle,
+    TextStyle descriptionStyle, {
+    required bool minimal,
+    required bool advance,
+  }) =>
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: tokens.colors.surfaceCard,
+          borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
+          boxShadow: [
+            BoxShadow(
+              color: tokens.colors.textPrimary.withAlpha(31),
+              blurRadius: tokens.dimensions.elevationBlur,
+              offset: const Offset(0, 10),
+              spreadRadius: tokens.dimensions.elevationSpread,
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: titleStyle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (!minimal && description != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                description!,
+                style: descriptionStyle,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            if (advance &&
+                (secondaryAction != null || primaryAction != null)) ...[
+              const SizedBox(height: 20),
+              SizedBox(
+                height: 36,
+                child: Row(
+                  children: [
+                    if (secondaryAction != null)
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: secondaryAction!,
+                        ),
+                      ),
+                    if (secondaryAction != null && primaryAction != null)
+                      const SizedBox(width: 8),
+                    if (primaryAction != null)
+                      Expanded(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: primaryAction!,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
 }

@@ -10,6 +10,29 @@ Widget host(Widget child) => MaterialApp(
         child: Scaffold(body: Center(child: child))));
 
 void main() {
+  testWidgets('matches the Figma size and Plus icon-slot scaling contract',
+      (tester) async {
+    const expected = {
+      SldsButtonSize.small: (28.0, 16.0),
+      SldsButtonSize.medium: (36.0, 20.0),
+      SldsButtonSize.large: (48.0, 24.0),
+      SldsButtonSize.extraLarge: (56.0, 24.0),
+    };
+    for (final size in SldsButtonSize.values) {
+      await tester.pumpWidget(host(SldsIconButton(
+        icon: const SldsIconButtonPlusIcon(),
+        semanticLabel: 'Add item',
+        onPressed: () {},
+        size: size,
+      )));
+      await tester.pumpAndSettle();
+      final contract = expected[size]!;
+      expect(tester.getSize(find.byType(AnimatedContainer)),
+          Size.square(contract.$1));
+      expect(tester.getSize(find.byType(FittedBox)), Size.square(contract.$2));
+    }
+  });
+
   testWidgets('covers all 96 Figma combinations', (tester) async {
     await tester.pumpWidget(host(Wrap(children: [
       for (final variant in SldsButtonVariant.values)

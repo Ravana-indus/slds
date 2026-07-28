@@ -42,6 +42,7 @@ class SldsHeader extends StatelessWidget {
     this.state = SldsHeaderState.defaultState,
     this.leading = true,
     this.trailing = true,
+    this.showProgressBar = true,
     this.onLeadingPressed,
     this.onTrailingPressed,
     this.leadingSemanticLabel,
@@ -65,6 +66,9 @@ class SldsHeader extends StatelessWidget {
 
   /// Shows the menu action in either Figma state.
   final bool trailing;
+
+  /// Figma's `Progress Bar` boolean for the progress state.
+  final bool showProgressBar;
 
   /// Invoked by the leading action.
   final VoidCallback? onLeadingPressed;
@@ -98,7 +102,7 @@ class SldsHeader extends StatelessWidget {
     final tokens = context.slds;
     final dimensions = tokens.dimensions;
     final colors = tokens.colors;
-    final hasLeading = state == SldsHeaderState.defaultState && leading;
+    final hasLeading = leading;
 
     return Semantics(
       container: true,
@@ -108,9 +112,11 @@ class SldsHeader extends StatelessWidget {
           final width = constraints.hasBoundedWidth
               ? constraints.maxWidth.clamp(0.0, 393.0).toDouble()
               : 393.0;
+          final headerHeight =
+              state == SldsHeaderState.defaultState ? 72.0 : 64.0;
           return SizedBox(
             width: width,
-            height: 64,
+            height: headerHeight,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: style?.backgroundColor ?? colors.headerBackground,
@@ -121,7 +127,7 @@ class SldsHeader extends StatelessWidget {
                 ),
               ),
               child: Padding(
-                padding: EdgeInsets.all(dimensions.space8),
+                padding: EdgeInsets.symmetric(horizontal: dimensions.space8),
                 child: Row(
                   children: [
                     if (hasLeading)
@@ -144,23 +150,28 @@ class SldsHeader extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   locale: Localizations.maybeLocaleOf(context),
-                                  style: tokens.typography.heading1.copyWith(
+                                  style: tokens.typography.heading4.copyWith(
                                     color: colors.textPrimary,
+                                    fontWeight: FontWeight.w700,
+                                    height: 40 / 20,
+                                    letterSpacing: -0.5,
                                   ),
                                 ),
                               )
-                            : _ProgressSegments(
-                                completedSteps: completedSteps,
-                                totalSteps: totalSteps,
-                                trackColor: style?.progressTrackColor ??
-                                    colors.headerProgressTrack,
-                                semanticValue: progressSemanticValue,
-                              ),
+                            : showProgressBar
+                                ? _ProgressSegments(
+                                    completedSteps: completedSteps,
+                                    totalSteps: totalSteps,
+                                    trackColor: style?.progressTrackColor ??
+                                        colors.headerProgressTrack,
+                                    semanticValue: progressSemanticValue,
+                                  )
+                                : const SizedBox.shrink(),
                       ),
                     ),
                     if (trailing)
                       _HeaderAction(
-                        icon: Icons.format_list_bulleted,
+                        icon: Icons.menu,
                         semanticLabel: trailingSemanticLabel,
                         onPressed: onTrailingPressed,
                       ),
@@ -245,21 +256,24 @@ class _ProgressSegments extends StatelessWidget {
     final completedColor = context.slds.colors.buttonPrimaryBackground;
     return Semantics(
       value: semanticValue,
-      child: Row(
-        children: [
-          for (var index = 0; index < totalSteps; index++) ...[
-            if (index > 0) SizedBox(width: dimensions.space8),
-            Expanded(
-              child: Container(
-                height: 6,
-                decoration: BoxDecoration(
-                  color: index < completedSteps ? completedColor : trackColor,
-                  borderRadius: BorderRadius.circular(dimensions.radiusFull),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: dimensions.space16),
+        child: Row(
+          children: [
+            for (var index = 0; index < totalSteps; index++) ...[
+              if (index > 0) SizedBox(width: dimensions.space8),
+              Expanded(
+                child: Container(
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: index < completedSteps ? completedColor : trackColor,
+                    borderRadius: BorderRadius.circular(dimensions.radiusFull),
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

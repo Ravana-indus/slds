@@ -47,3 +47,36 @@ Widget accordionInteractiveUseCase(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Collapsed and expanded source matrix',
+  type: SldsAccordion,
+  path: '[Display]/Accordion',
+  designLink: _figmaAccordion,
+)
+Widget accordionMatrixUseCase(BuildContext context) => Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    SldsAccordion(
+      title: 'Accordion Name',
+      child: _sourceContent(),
+      visualState: SldsAccordionVisualState.collapsed,
+      onChanged: (_) {},
+    ),
+    const SizedBox(height: 16),
+    SldsAccordion(
+      title: 'Accordion Name',
+      child: _sourceContent(),
+      visualState: SldsAccordionVisualState.expanded,
+      onChanged: (_) {},
+    ),
+  ],
+);
+
+Widget _sourceContent() => const SizedBox(
+  height: 88,
+  child: Align(
+    alignment: Alignment.topLeft,
+    child: Text('This is the expanded accordion content.'),
+  ),
+);

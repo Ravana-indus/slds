@@ -66,7 +66,16 @@ class SldsErrorState extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(height: 180, child: Center(child: illustration)),
+                    SizedBox(
+                      width: 216,
+                      height: 180,
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.contain,
+                          child: illustration,
+                        ),
+                      ),
+                    ),
                     if (_code != null)
                       Text(
                         _code!,
@@ -74,6 +83,7 @@ class SldsErrorState extends StatelessWidget {
                           color: tokens.colors.textTertiary,
                         ),
                       ),
+                    const SizedBox(height: 6),
                     Text(
                       title,
                       textAlign: TextAlign.center,

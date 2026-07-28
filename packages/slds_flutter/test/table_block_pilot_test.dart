@@ -32,4 +32,24 @@ void main() {
     expect(find.byIcon(Icons.filter_alt_outlined), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('supports filter, sort, and combined data controls',
+      (tester) async {
+    for (final control in SldsTableBlockControl.values) {
+      await tester.pumpWidget(MaterialApp(
+        home: SldsTheme(
+          data: SldsTokenSet.light(),
+          child: Scaffold(
+            body: SldsTableBlock(
+              label: 'Status',
+              type: SldsTableBlockType.header,
+              control: control,
+              sortDirection: SldsTableSortDirection.descending,
+            ),
+          ),
+        ),
+      ));
+      expect(tester.takeException(), isNull);
+    }
+  });
 }

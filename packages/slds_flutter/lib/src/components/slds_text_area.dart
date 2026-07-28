@@ -237,13 +237,13 @@ class _SldsTextAreaLabel extends StatelessWidget {
       Flexible(
           child: Text(label,
               locale: Localizations.maybeLocaleOf(context),
-              style: tokens.typography.body1.copyWith(
+              style: tokens.typography.fieldLabel.copyWith(
                   color: disabled
                       ? tokens.colors.disabledForeground
                       : tokens.colors.inputLabel))),
       if (required)
         Text('*',
-            style: tokens.typography.body1.copyWith(
+            style: tokens.typography.fieldLabel.copyWith(
                 color: disabled
                     ? tokens.colors.disabledForeground
                     : tokens.colors.inputBorderError)),

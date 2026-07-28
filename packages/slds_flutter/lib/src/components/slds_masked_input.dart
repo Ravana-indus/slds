@@ -178,10 +178,7 @@ class _SldsMaskedInputState extends State<SldsMaskedInput> {
     return LayoutBuilder(
       builder: (context, constraints) {
         const referenceWidth = 361.0;
-        final desired = widget.width ??
-            (constraints.hasBoundedWidth
-                ? constraints.maxWidth
-                : referenceWidth);
+        final desired = widget.width ?? referenceWidth;
         final width = constraints.hasBoundedWidth
             ? desired.clamp(0.0, constraints.maxWidth).toDouble()
             : desired;
@@ -193,11 +190,12 @@ class _SldsMaskedInputState extends State<SldsMaskedInput> {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 Flexible(
                   child: Text(widget.label,
-                      style: tokens.typography.body1.copyWith(color: muted)),
+                      style:
+                          tokens.typography.fieldLabel.copyWith(color: muted)),
                 ),
                 if (widget.required)
                   Text('*',
-                      style: tokens.typography.body1.copyWith(
+                      style: tokens.typography.fieldLabel.copyWith(
                           color: disabled
                               ? colors.disabledForeground
                               : colors.inputBorderError)),
@@ -296,7 +294,9 @@ class _MaskSegment extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         height: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        // Figma measures a 12px visual inset. Flutter lays the segment inside
+        // the field's 1px border, so 11px padding preserves that source edge.
+        padding: const EdgeInsets.symmetric(horizontal: 11),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           border: Border(

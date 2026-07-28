@@ -57,8 +57,14 @@ class SldsBreadcrumbs extends StatelessWidget {
           for (var index = 0; index < items.length; index++) ...[
             _BreadcrumbBlock(item: items[index]),
             if (index < items.length - 1)
-              Icon(Icons.chevron_right,
-                  size: 16, color: tokens.colors.textTertiary),
+              SizedBox(
+                width: 28,
+                height: 28,
+                child: Center(
+                  child: Icon(Icons.chevron_right,
+                      size: 16, color: tokens.colors.textTertiary),
+                ),
+              ),
           ],
         ],
       ),
@@ -88,23 +94,31 @@ class _BreadcrumbBlock extends StatelessWidget {
           child: Center(
             child: IconTheme.merge(
               data: IconThemeData(color: foreground, size: 16),
-              child: item.leading!,
+              child: SizedBox.square(
+                dimension: 16,
+                child: FittedBox(fit: BoxFit.contain, child: item.leading!),
+              ),
             ),
           ),
         ),
       Text(item.label,
           style: tokens.typography.body2.copyWith(color: foreground)),
-      if (item.trailing != null)
+      if (item.trailing != null) ...[
+        SizedBox(width: tokens.dimensions.space8),
         SizedBox(
           width: 28,
           height: 28,
           child: Center(
             child: IconTheme.merge(
               data: IconThemeData(color: foreground, size: 16),
-              child: item.trailing!,
+              child: SizedBox.square(
+                dimension: 16,
+                child: FittedBox(fit: BoxFit.contain, child: item.trailing!),
+              ),
             ),
           ),
         ),
+      ],
     ]);
     return Semantics(
       button: item.onPressed != null && !disabled && !current,

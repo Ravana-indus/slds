@@ -126,53 +126,59 @@ class _SldsTooltipState extends State<SldsTooltip> {
     return Semantics(
       liveRegion: true,
       label: widget.title,
-      child: SizedBox(
-        width: titleOnly
-            ? tokens.dimensions.tooltipTitleWidth
-            : tokens.dimensions.tooltipWidth,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: tokens.colors.textPrimary.withAlpha(26),
-                blurRadius: 6,
-                spreadRadius: -1,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CustomPaint(
-                size: Size(
-                  tokens.dimensions.tooltipArrowWidth,
-                  tokens.dimensions.tooltipArrowHeight,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width - 32,
+        ),
+        child: SizedBox(
+          width: titleOnly
+              ? tokens.dimensions.tooltipTitleWidth
+              : tokens.dimensions.tooltipWidth,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: tokens.colors.textPrimary.withAlpha(26),
+                  blurRadius: 6,
+                  spreadRadius: -1,
+                  offset: const Offset(0, 4),
                 ),
-                painter: _TooltipArrowPainter(background),
-              ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: background,
-                  borderRadius:
-                      BorderRadius.circular(tokens.dimensions.radiusXl),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: tokens.dimensions.space12,
-                    vertical: titleOnly
-                        ? tokens.dimensions.space8
-                        : tokens.dimensions.space12,
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CustomPaint(
+                  size: Size(
+                    tokens.dimensions.tooltipArrowWidth,
+                    tokens.dimensions.tooltipArrowHeight,
                   ),
-                  child: DefaultTextStyle.merge(
-                    style: tokens.typography.caption1.copyWith(color: text),
-                    child:
-                        titleOnly ? _titleOnly(context) : _rich(context, text),
+                  painter: _TooltipArrowPainter(background),
+                ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: background,
+                    borderRadius:
+                        BorderRadius.circular(tokens.dimensions.radiusMd),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: tokens.dimensions.space12,
+                      vertical: titleOnly
+                          ? tokens.dimensions.space8
+                          : tokens.dimensions.space12,
+                    ),
+                    child: DefaultTextStyle.merge(
+                      style: tokens.typography.caption1.copyWith(color: text),
+                      child: titleOnly
+                          ? _titleOnly(context)
+                          : _rich(context, text),
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -202,7 +208,12 @@ class _SldsTooltipState extends State<SldsTooltip> {
               child: Text(
                 widget.title,
                 locale: Localizations.maybeLocaleOf(context),
-                style: tokens.typography.title1.copyWith(color: text),
+                style: tokens.typography.title1.copyWith(
+                  color: text,
+                  fontSize: 18,
+                  height: 24 / 18,
+                  fontWeight: FontWeight.w500,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -247,12 +258,12 @@ class _SldsTooltipState extends State<SldsTooltip> {
       child: GestureDetector(
         onTap: widget.onAction,
         child: SizedBox(
-          height: tokens.dimensions.buttonHeightSmall,
+          height: 28,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: tokens.colors.buttonSecondaryBackground,
               border: Border.all(color: tokens.colors.buttonSecondaryBorder),
-              borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
+              borderRadius: BorderRadius.circular(tokens.dimensions.radiusMd),
             ),
             child: Padding(
               padding:
@@ -262,6 +273,8 @@ class _SldsTooltipState extends State<SldsTooltip> {
                   widget.actionLabel!,
                   style: tokens.typography.body2.copyWith(
                     color: tokens.colors.buttonSecondaryLabel,
+                    fontSize: 14,
+                    height: 24 / 14,
                   ),
                 ),
               ),

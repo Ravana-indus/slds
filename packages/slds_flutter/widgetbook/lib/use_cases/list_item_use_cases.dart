@@ -21,6 +21,8 @@ Widget listItemMatrixUseCase(BuildContext context) => Padding(
           title: 'List Name',
           description: 'Enter the description text',
           leading: const Icon(Icons.business_center_outlined),
+          badge: const SldsBadge(label: 'New', type: SldsBadgeType.success),
+          trailing: const Icon(Icons.chevron_right),
           visualState: state,
           onTap: () {},
         ),

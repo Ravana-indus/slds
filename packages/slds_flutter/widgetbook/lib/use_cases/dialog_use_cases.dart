@@ -42,3 +42,17 @@ Widget dialogInteractiveUseCase(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Optional action slot',
+  type: SldsDialog,
+  path: '[Feedback]/Dialog',
+  designLink: _figmaDialog,
+)
+Widget dialogPrimaryOnlyUseCase(BuildContext context) => Center(
+  child: SldsDialog(
+    title: 'Unsaved changes',
+    message: 'Your changes will be lost if you continue.',
+    primaryAction: SldsButton.label(label: 'Continue', onPressed: () {}),
+  ),
+);

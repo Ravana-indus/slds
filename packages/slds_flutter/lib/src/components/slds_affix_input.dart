@@ -123,6 +123,7 @@ class SldsAffixInput extends StatelessWidget {
         width: width,
         horizontalPadding: 8,
         affordanceSlotDimension: 28,
+        intrinsicAffordanceSlots: true,
         focusNode: focusNode,
         onSubmitted: onSubmitted,
         readOnly: readOnly,
@@ -139,8 +140,8 @@ class _Affix extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(
-        text,
-        style: context.slds.typography.body1,
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Text(text, style: context.slds.typography.body1),
       );
 }

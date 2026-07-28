@@ -16,7 +16,9 @@ class SldsListItem extends StatefulWidget {
     required this.title,
     this.description,
     this.leading,
+    this.showSlot = true,
     this.badge,
+    this.showBadge = true,
     this.trailing,
     this.onTap,
     this.visualState,
@@ -33,8 +35,14 @@ class SldsListItem extends StatefulWidget {
   /// Leading slot.
   final Widget? leading;
 
+  /// Whether the leading slot is rendered.
+  final bool showSlot;
+
   /// Optional status badge.
   final SldsBadge? badge;
+
+  /// Whether the badge slot is rendered when [badge] is supplied.
+  final bool showBadge;
 
   /// Optional trailing widget.
   final Widget? trailing;
@@ -104,6 +112,7 @@ class _SldsListItemState extends State<SldsListItem> {
               top: tokens.dimensions.space8,
               bottom: tokens.dimensions.space8,
             ),
+            constraints: const BoxConstraints(minHeight: 58),
             decoration: BoxDecoration(
               color: style.background,
               border: Border.all(color: style.border),
@@ -117,20 +126,26 @@ class _SldsListItemState extends State<SldsListItem> {
                 Flexible(
                   child: Row(
                     children: [
-                      if (widget.leading != null)
+                      if (widget.showSlot && widget.leading != null)
                         SizedBox.square(
                           dimension: tokens.dimensions.listSlotSize,
-                          child: Center(
-                            child: IconTheme.merge(
-                              data: IconThemeData(
-                                color: style.foreground,
-                                size: tokens.dimensions.avatarIconExtraLarge,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: tokens.colors.surfaceCard,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Center(
+                              child: IconTheme.merge(
+                                data: IconThemeData(
+                                  color: style.foreground,
+                                  size: tokens.dimensions.avatarIconExtraLarge,
+                                ),
+                                child: widget.leading!,
                               ),
-                              child: widget.leading!,
                             ),
                           ),
                         ),
-                      if (widget.leading != null)
+                      if (widget.showSlot && widget.leading != null)
                         SizedBox(width: tokens.dimensions.space12),
                       Flexible(
                         child: Column(
@@ -140,7 +155,7 @@ class _SldsListItemState extends State<SldsListItem> {
                             Text(
                               widget.title,
                               locale: Localizations.maybeLocaleOf(context),
-                              style: tokens.typography.body1.copyWith(
+                              style: tokens.typography.compactLabel.copyWith(
                                 color: style.foreground,
                               ),
                               maxLines: 1,
@@ -176,7 +191,7 @@ class _SldsListItemState extends State<SldsListItem> {
                           ),
                         ),
                       )
-                    else if (widget.badge != null)
+                    else if (widget.showBadge && widget.badge != null)
                       widget.badge!,
                     if (widget.trailing != null) ...[
                       SizedBox(width: tokens.dimensions.space8),

@@ -20,6 +20,7 @@ Widget chipInteractiveUseCase(BuildContext context) => Center(
       options: SldsChipVariant.values,
       labelBuilder: (value) => value.name,
     ),
+    compact: context.knobs.boolean(label: 'Compact'),
     onDeleted: () {},
   ),
 );
@@ -34,10 +35,16 @@ Widget chipMatrixUseCase(BuildContext context) => Center(
   child: Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      for (final variant in SldsChipVariant.values) ...[
-        SldsChip(label: 'Label', variant: variant, onDeleted: () {}),
-        const SizedBox(height: 16),
-      ],
+      for (final compact in [false, true])
+        for (final variant in SldsChipVariant.values) ...[
+          SldsChip(
+            label: 'Label',
+            variant: variant,
+            compact: compact,
+            onDeleted: () {},
+          ),
+          const SizedBox(height: 16),
+        ],
     ],
   ),
 );

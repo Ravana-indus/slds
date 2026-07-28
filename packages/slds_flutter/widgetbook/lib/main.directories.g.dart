@@ -12,12 +12,18 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:slds_widgetbook/use_cases/accordion_use_cases.dart'
     as _slds_widgetbook_use_cases_accordion_use_cases;
+import 'package:slds_widgetbook/use_cases/action_components_use_cases.dart'
+    as _slds_widgetbook_use_cases_action_components_use_cases;
 import 'package:slds_widgetbook/use_cases/affix_input_use_cases.dart'
     as _slds_widgetbook_use_cases_affix_input_use_cases;
 import 'package:slds_widgetbook/use_cases/avatar_use_cases.dart'
     as _slds_widgetbook_use_cases_avatar_use_cases;
+import 'package:slds_widgetbook/use_cases/back_to_top_use_cases.dart'
+    as _slds_widgetbook_use_cases_back_to_top_use_cases;
 import 'package:slds_widgetbook/use_cases/badge_use_cases.dart'
     as _slds_widgetbook_use_cases_badge_use_cases;
+import 'package:slds_widgetbook/use_cases/banner_use_cases.dart'
+    as _slds_widgetbook_use_cases_banner_use_cases;
 import 'package:slds_widgetbook/use_cases/bottom_sheet_use_cases.dart'
     as _slds_widgetbook_use_cases_bottom_sheet_use_cases;
 import 'package:slds_widgetbook/use_cases/bottom_tab_bar_use_cases.dart'
@@ -38,6 +44,8 @@ import 'package:slds_widgetbook/use_cases/confirmation_dialog_use_cases.dart'
     as _slds_widgetbook_use_cases_confirmation_dialog_use_cases;
 import 'package:slds_widgetbook/use_cases/contact_form_use_cases.dart'
     as _slds_widgetbook_use_cases_contact_form_use_cases;
+import 'package:slds_widgetbook/use_cases/cookie_consent_use_cases.dart'
+    as _slds_widgetbook_use_cases_cookie_consent_use_cases;
 import 'package:slds_widgetbook/use_cases/date_cell_use_cases.dart'
     as _slds_widgetbook_use_cases_date_cell_use_cases;
 import 'package:slds_widgetbook/use_cases/date_picker_use_cases.dart'
@@ -66,8 +74,14 @@ import 'package:slds_widgetbook/use_cases/filter_side_bar_use_cases.dart'
     as _slds_widgetbook_use_cases_filter_side_bar_use_cases;
 import 'package:slds_widgetbook/use_cases/filter_top_bar_use_cases.dart'
     as _slds_widgetbook_use_cases_filter_top_bar_use_cases;
+import 'package:slds_widgetbook/use_cases/flyout_mobile_use_cases.dart'
+    as _slds_widgetbook_use_cases_flyout_mobile_use_cases;
+import 'package:slds_widgetbook/use_cases/flyout_use_cases.dart'
+    as _slds_widgetbook_use_cases_flyout_use_cases;
 import 'package:slds_widgetbook/use_cases/form_field_use_cases.dart'
     as _slds_widgetbook_use_cases_form_field_use_cases;
+import 'package:slds_widgetbook/use_cases/foundation_component_use_cases.dart'
+    as _slds_widgetbook_use_cases_foundation_component_use_cases;
 import 'package:slds_widgetbook/use_cases/header_use_cases.dart'
     as _slds_widgetbook_use_cases_header_use_cases;
 import 'package:slds_widgetbook/use_cases/icon_button_use_cases.dart'
@@ -78,8 +92,12 @@ import 'package:slds_widgetbook/use_cases/list_item_use_cases.dart'
     as _slds_widgetbook_use_cases_list_item_use_cases;
 import 'package:slds_widgetbook/use_cases/loading_spinner_use_cases.dart'
     as _slds_widgetbook_use_cases_loading_spinner_use_cases;
+import 'package:slds_widgetbook/use_cases/main_navigation_use_cases.dart'
+    as _slds_widgetbook_use_cases_main_navigation_use_cases;
 import 'package:slds_widgetbook/use_cases/masked_input_use_cases.dart'
     as _slds_widgetbook_use_cases_masked_input_use_cases;
+import 'package:slds_widgetbook/use_cases/masthead_use_cases.dart'
+    as _slds_widgetbook_use_cases_masthead_use_cases;
 import 'package:slds_widgetbook/use_cases/mobile_number_input_use_cases.dart'
     as _slds_widgetbook_use_cases_mobile_number_input_use_cases;
 import 'package:slds_widgetbook/use_cases/news_card_use_cases.dart'
@@ -90,6 +108,8 @@ import 'package:slds_widgetbook/use_cases/notification_banner_use_cases.dart'
     as _slds_widgetbook_use_cases_notification_banner_use_cases;
 import 'package:slds_widgetbook/use_cases/otp_field_use_cases.dart'
     as _slds_widgetbook_use_cases_otp_field_use_cases;
+import 'package:slds_widgetbook/use_cases/pagination_use_cases.dart'
+    as _slds_widgetbook_use_cases_pagination_use_cases;
 import 'package:slds_widgetbook/use_cases/panel_use_cases.dart'
     as _slds_widgetbook_use_cases_panel_use_cases;
 import 'package:slds_widgetbook/use_cases/password_input_use_cases.dart'
@@ -110,6 +130,10 @@ import 'package:slds_widgetbook/use_cases/service_card_use_cases.dart'
     as _slds_widgetbook_use_cases_service_card_use_cases;
 import 'package:slds_widgetbook/use_cases/side_panel_use_cases.dart'
     as _slds_widgetbook_use_cases_side_panel_use_cases;
+import 'package:slds_widgetbook/use_cases/sidebar_navigation_use_cases.dart'
+    as _slds_widgetbook_use_cases_sidebar_navigation_use_cases;
+import 'package:slds_widgetbook/use_cases/skip_link_use_cases.dart'
+    as _slds_widgetbook_use_cases_skip_link_use_cases;
 import 'package:slds_widgetbook/use_cases/slider_block_use_cases.dart'
     as _slds_widgetbook_use_cases_slider_block_use_cases;
 import 'package:slds_widgetbook/use_cases/summary_box_use_cases.dart'
@@ -135,6 +159,40 @@ final directories = <_widgetbook.WidgetbookNode>[
     name: 'Actions',
     children: [
       _widgetbook.WidgetbookFolder(
+        name: 'Action Menu',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsActionMenu',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Five semantic action slots',
+                builder: _slds_widgetbook_use_cases_action_components_use_cases
+                    .actionMenuUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=654-3858',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Bulk Action Bar',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsBulkActionBar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Primary and two icon-action slots',
+                builder: _slds_widgetbook_use_cases_action_components_use_cases
+                    .bulkActionBarUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=654-3269',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'Button',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -153,6 +211,40 @@ final directories = <_widgetbook.WidgetbookNode>[
                     .buttonInteractiveUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=213-1969',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Button Group',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsButtonGroup',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Text and icon nested slots',
+                builder: _slds_widgetbook_use_cases_action_components_use_cases
+                    .buttonGroupUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=662-3551',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Floating Action Button',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsFloatingActionButton',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: '18-variant Figma matrix',
+                builder: _slds_widgetbook_use_cases_action_components_use_cases
+                    .floatingActionButtonMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=248-1851',
               ),
             ],
           ),
@@ -182,6 +274,23 @@ final directories = <_widgetbook.WidgetbookNode>[
           ),
         ],
       ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Link Button',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsLinkButton',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Types and hover states',
+                builder: _slds_widgetbook_use_cases_action_components_use_cases
+                    .linkButtonMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=248-2291',
+              ),
+            ],
+          ),
+        ],
+      ),
     ],
   ),
   _widgetbook.WidgetbookCategory(
@@ -193,6 +302,13 @@ final directories = <_widgetbook.WidgetbookNode>[
           _widgetbook.WidgetbookComponent(
             name: 'SldsAccordion',
             useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Collapsed and expanded source matrix',
+                builder: _slds_widgetbook_use_cases_accordion_use_cases
+                    .accordionMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-3035',
+              ),
               _widgetbook.WidgetbookUseCase(
                 name: 'Interactive contract',
                 builder: _slds_widgetbook_use_cases_accordion_use_cases
@@ -216,6 +332,24 @@ final directories = <_widgetbook.WidgetbookNode>[
                     _slds_widgetbook_use_cases_avatar_use_cases.avatarUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=502-3768',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Card',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsCard',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Variants and slots',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .cardUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=62-10',
               ),
             ],
           ),
@@ -280,6 +414,42 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookFolder(
+        name: 'Icon Card',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsIconCard',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma state and content matrix',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .iconCardUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-2742',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Inset',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsInset',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Status variants with leading slot',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .insetUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=1074-7029',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'List Item',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -314,6 +484,24 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookFolder(
+        name: 'Process List',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsProcessList',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'All process states',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .processListUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-3256',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'Service Card',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -325,6 +513,42 @@ final directories = <_widgetbook.WidgetbookNode>[
                     .serviceCardMatrixUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-2563',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Slot',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsSlot',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'All states and child slot',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .slotUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-3229',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Summary List',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsSummaryList',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Value and trailing-slot examples',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .summaryListUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-3130',
               ),
             ],
           ),
@@ -360,6 +584,13 @@ final directories = <_widgetbook.WidgetbookNode>[
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=502-4336',
               ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Three-variant source matrix',
+                builder: _slds_widgetbook_use_cases_tooltip_use_cases
+                    .tooltipMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=502-4336',
+              ),
             ],
           ),
         ],
@@ -369,6 +600,24 @@ final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookCategory(
     name: 'Feedback',
     children: [
+      _widgetbook.WidgetbookFolder(
+        name: 'Alert Dialog',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsAlertDialog',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Nested actions',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .alertDialogUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=430-4660',
+              ),
+            ],
+          ),
+        ],
+      ),
       _widgetbook.WidgetbookFolder(
         name: 'Badge',
         children: [
@@ -403,6 +652,13 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'Interactive contract',
                 builder: _slds_widgetbook_use_cases_dialog_use_cases
                     .dialogInteractiveUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-3910',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Optional action slot',
+                builder: _slds_widgetbook_use_cases_dialog_use_cases
+                    .dialogPrimaryOnlyUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=533-3910',
               ),
@@ -514,6 +770,50 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookFolder(
+        name: 'Snackbar',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsSnackbar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Source default and empty action slot',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .snackbarSourceAndEmptyActionUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=408-3047',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'State and action-slot matrix',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .snackbarUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=408-3047',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Step Indicator',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsStepIndicator',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Progress matrix',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .stepIndicatorUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=502-2651',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'Summary Box',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -525,6 +825,24 @@ final directories = <_widgetbook.WidgetbookNode>[
                     .summaryBoxUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1075-260',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Tag',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsTag',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Semantic and interaction matrix',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .tagUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=1417-6926',
               ),
             ],
           ),
@@ -559,6 +877,13 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'SldsDateCell',
             useCases: [
               _widgetbook.WidgetbookUseCase(
+                name: 'Figma range-panel matrix',
+                builder: _slds_widgetbook_use_cases_date_cell_use_cases
+                    .dateCellMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1091-7673',
+              ),
+              _widgetbook.WidgetbookUseCase(
                 name: 'Figma states',
                 builder: _slds_widgetbook_use_cases_date_cell_use_cases
                     .dateCellUseCase,
@@ -592,6 +917,13 @@ final directories = <_widgetbook.WidgetbookNode>[
           _widgetbook.WidgetbookComponent(
             name: 'SldsCheckbox',
             useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma state matrix',
+                builder: _slds_widgetbook_use_cases_checkbox_use_cases
+                    .checkboxMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=542-442',
+              ),
               _widgetbook.WidgetbookUseCase(
                 name: 'Interactive contract',
                 builder: _slds_widgetbook_use_cases_checkbox_use_cases
@@ -941,6 +1273,13 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'SldsRadio<int>',
             useCases: [
               _widgetbook.WidgetbookUseCase(
+                name: 'Figma state matrix',
+                builder: _slds_widgetbook_use_cases_radio_use_cases
+                    .radioMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=541-307',
+              ),
+              _widgetbook.WidgetbookUseCase(
                 name: 'Interactive contract',
                 builder: _slds_widgetbook_use_cases_radio_use_cases
                     .radioInteractiveUseCase,
@@ -974,6 +1313,13 @@ final directories = <_widgetbook.WidgetbookNode>[
           _widgetbook.WidgetbookComponent(
             name: 'SldsSearchBar',
             useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma web and mobile state matrix',
+                builder: _slds_widgetbook_use_cases_search_bar_use_cases
+                    .searchBarMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=797-8840',
+              ),
               _widgetbook.WidgetbookUseCase(
                 name: 'Interactive contract',
                 builder: _slds_widgetbook_use_cases_search_bar_use_cases
@@ -1098,6 +1444,13 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'SldsUpload',
             useCases: [
               _widgetbook.WidgetbookUseCase(
+                name: 'Figma state and remove-slot matrix',
+                builder: _slds_widgetbook_use_cases_upload_use_cases
+                    .uploadMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=543-5715',
+              ),
+              _widgetbook.WidgetbookUseCase(
                 name: 'Interactive contract',
                 builder: _slds_widgetbook_use_cases_upload_use_cases
                     .uploadInteractiveUseCase,
@@ -1114,6 +1467,40 @@ final directories = <_widgetbook.WidgetbookNode>[
     name: 'Navigation',
     children: [
       _widgetbook.WidgetbookFolder(
+        name: 'Back to Top',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsBackToTop',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma states',
+                builder: _slds_widgetbook_use_cases_back_to_top_use_cases
+                    .backToTopUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1002-7338',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Banner',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsBanner',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma variants',
+                builder:
+                    _slds_widgetbook_use_cases_banner_use_cases.bannerUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1025-34665',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'Bottom Tab Bar',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -1123,6 +1510,13 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'Five destinations',
                 builder: _slds_widgetbook_use_cases_bottom_tab_bar_use_cases
                     .bottomTabBarUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=342-584',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Two-to-five nested destination matrix',
+                builder: _slds_widgetbook_use_cases_bottom_tab_bar_use_cases
+                    .bottomTabBarCountMatrixUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=342-584',
               ),
@@ -1142,6 +1536,103 @@ final directories = <_widgetbook.WidgetbookNode>[
                     .breadcrumbUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=956-3723',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'State and icon-slot matrix',
+                builder: _slds_widgetbook_use_cases_breadcrumb_use_cases
+                    .breadcrumbMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=956-3723',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Cookie',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsCookieConsent',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma layouts',
+                builder: _slds_widgetbook_use_cases_cookie_consent_use_cases
+                    .cookieConsentUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1009-30715',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Flyout',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsFlyout',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Basic',
+                builder: _slds_widgetbook_use_cases_flyout_use_cases
+                    .flyoutBasicUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1017-32937',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder: _slds_widgetbook_use_cases_flyout_use_cases
+                    .flyoutDefaultUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1017-32937',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Double',
+                builder: _slds_widgetbook_use_cases_flyout_use_cases
+                    .flyoutDoubleUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1017-32937',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Single',
+                builder: _slds_widgetbook_use_cases_flyout_use_cases
+                    .flyoutSingleUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1017-32937',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Flyout Mobile',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsFlyoutMobile',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Expanded',
+                builder: _slds_widgetbook_use_cases_flyout_mobile_use_cases
+                    .flyoutMobileUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1018-33957',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Footer',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsFooter',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'All responsive layouts',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .footerUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=1052-36390',
               ),
             ],
           ),
@@ -1172,6 +1663,100 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookFolder(
+        name: 'In-page Navigation',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsInPageNavigation',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'All levels and states',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .inPageNavigationUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=1342-7368',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Main Navigation',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsMainNavigation',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Desktop',
+                builder: _slds_widgetbook_use_cases_main_navigation_use_cases
+                    .mainNavigationDesktopUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1017-32750',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Mobile',
+                builder: _slds_widgetbook_use_cases_main_navigation_use_cases
+                    .mainNavigationMobileUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1017-32750',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Masthead',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsMasthead',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder: _slds_widgetbook_use_cases_masthead_use_cases
+                    .mastheadUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1009-31140',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Navigation Drawer',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsNavigationDrawer',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Selected and footer slots',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .navigationDrawerUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=959-4570',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Pagination',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsPagination',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Figma layouts',
+                builder: _slds_widgetbook_use_cases_pagination_use_cases
+                    .paginationUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1023-34230',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
         name: 'Pull To Refresh',
         children: [
           _widgetbook.WidgetbookComponent(
@@ -1183,6 +1768,58 @@ final directories = <_widgetbook.WidgetbookNode>[
                     .pullToRefreshUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=342-825',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Sidebar Navigation',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsSidebarNavigation',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Expanded and collapsed',
+                builder: _slds_widgetbook_use_cases_sidebar_navigation_use_cases
+                    .sidebarNavigationUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=959-4570',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Skip Link',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsSkipLink',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder: _slds_widgetbook_use_cases_skip_link_use_cases
+                    .skipLinkUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1237-9375',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Tabs',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsTabBar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Nested item matrix',
+                builder:
+                    _slds_widgetbook_use_cases_foundation_component_use_cases
+                        .tabsUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=346-487',
               ),
             ],
           ),
@@ -1206,6 +1843,13 @@ final directories = <_widgetbook.WidgetbookNode>[
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=533-4755',
               ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Navigation-control matrix',
+                builder: _slds_widgetbook_use_cases_bottom_sheet_use_cases
+                    .bottomSheetControlMatrixUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=533-4755',
+              ),
             ],
           ),
         ],
@@ -1216,6 +1860,14 @@ final directories = <_widgetbook.WidgetbookNode>[
           _widgetbook.WidgetbookComponent(
             name: 'SldsConfirmationDialog',
             useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Confirmation action only',
+                builder:
+                    _slds_widgetbook_use_cases_confirmation_dialog_use_cases
+                        .confirmationDialogPrimaryOnlyUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1165-1272',
+              ),
               _widgetbook.WidgetbookUseCase(
                 name: 'Default',
                 builder:
@@ -1234,6 +1886,13 @@ final directories = <_widgetbook.WidgetbookNode>[
           _widgetbook.WidgetbookComponent(
             name: 'SldsPopover',
             useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Advance action-slot matrix',
+                builder: _slds_widgetbook_use_cases_popover_use_cases
+                    .popoverActionSlotsUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1186-1353',
+              ),
               _widgetbook.WidgetbookUseCase(
                 name: 'All variants',
                 builder:
@@ -1255,6 +1914,13 @@ final directories = <_widgetbook.WidgetbookNode>[
                 name: 'Default',
                 builder: _slds_widgetbook_use_cases_side_panel_use_cases
                     .sidePanelUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1165-2587',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Optional regions and content slot',
+                builder: _slds_widgetbook_use_cases_side_panel_use_cases
+                    .sidePanelOptionalRegionsUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=1165-2587',
               ),

@@ -31,3 +31,40 @@ Widget radioInteractiveUseCase(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Figma state matrix',
+  type: SldsRadio<int>,
+  path: '[Input]/Radio',
+  designLink: _figmaRadio,
+)
+Widget radioMatrixUseCase(BuildContext context) => SingleChildScrollView(
+  padding: const EdgeInsets.all(24),
+  child: Wrap(
+    spacing: 24,
+    runSpacing: 16,
+    children: [
+      for (final size in SldsRadioSize.values)
+        for (final selected in [false, true])
+          for (final focused in [false, true])
+            for (final disabled in [false, true])
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${size.name} / selected $selected / focus $focused / '
+                    'disabled $disabled',
+                  ),
+                  const SizedBox(height: 8),
+                  SldsRadio<int>(
+                    value: 1,
+                    groupValue: selected ? 1 : 2,
+                    size: size,
+                    focused: focused,
+                    onChanged: disabled ? null : (_) {},
+                  ),
+                ],
+              ),
+    ],
+  ),
+);

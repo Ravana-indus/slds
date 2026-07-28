@@ -18,6 +18,11 @@ class SldsColorTokens {
     required this.focusRing,
     required this.focusHalo,
     required this.headerBackground,
+    required this.mastheadBackground,
+    required this.serviceCardIcon,
+    required this.summaryBoxAccent,
+    required this.tagApproved,
+    required this.tagNotice,
     required this.headerBorder,
     required this.headerProgressTrack,
     required this.buttonPrimaryBackground,
@@ -108,6 +113,21 @@ class SldsColorTokens {
 
   /// Top navigation surface.
   final Color headerBackground;
+
+  /// Government masthead surface.
+  final Color mastheadBackground;
+
+  /// Leading icon colour for a Service Card.
+  final Color serviceCardIcon;
+
+  /// Summary Box outline, icon, and title colour.
+  final Color summaryBoxAccent;
+
+  /// Approved Tag fill from Figma.
+  final Color tagApproved;
+
+  /// Notice Tag fill from Figma.
+  final Color tagNotice;
 
   /// Top navigation divider.
   final Color headerBorder;
@@ -282,6 +302,11 @@ class SldsColorTokens {
     Color? focusRing,
     Color? focusHalo,
     Color? headerBackground,
+    Color? mastheadBackground,
+    Color? serviceCardIcon,
+    Color? summaryBoxAccent,
+    Color? tagApproved,
+    Color? tagNotice,
     Color? headerBorder,
     Color? headerProgressTrack,
     Color? buttonPrimaryBackground,
@@ -349,6 +374,11 @@ class SldsColorTokens {
         focusRing: focusRing ?? this.focusRing,
         focusHalo: focusHalo ?? this.focusHalo,
         headerBackground: headerBackground ?? this.headerBackground,
+        mastheadBackground: mastheadBackground ?? this.mastheadBackground,
+        serviceCardIcon: serviceCardIcon ?? this.serviceCardIcon,
+        summaryBoxAccent: summaryBoxAccent ?? this.summaryBoxAccent,
+        tagApproved: tagApproved ?? this.tagApproved,
+        tagNotice: tagNotice ?? this.tagNotice,
         headerBorder: headerBorder ?? this.headerBorder,
         headerProgressTrack: headerProgressTrack ?? this.headerProgressTrack,
         buttonPrimaryBackground:
@@ -434,6 +464,11 @@ class SldsColorTokens {
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
         headerBackground: Color(0xfff7f7f7),
+        mastheadBackground: Color(0xff8d153a),
+        serviceCardIcon: Color(0xff6c3df5),
+        summaryBoxAccent: Color(0xff00a7bd),
+        tagApproved: Color(0xff059669),
+        tagNotice: Color(0xfff57c00),
         headerBorder: Color(0xffdddddd),
         headerProgressTrack: Color(0xffffffff),
         buttonPrimaryBackground: Color(0xffffc700),
@@ -503,6 +538,11 @@ class SldsColorTokens {
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
         headerBackground: Color(0xff212529),
+        mastheadBackground: Color(0xff8d153a),
+        serviceCardIcon: Color(0xffa78bfa),
+        summaryBoxAccent: Color(0xff7dd8e8),
+        tagApproved: Color(0xff5dc896),
+        tagNotice: Color(0xffffe880),
         headerBorder: Color(0xff3f4548),
         headerProgressTrack: Color(0xff111111),
         buttonPrimaryBackground: Color(0xffffc700),
@@ -572,6 +612,11 @@ class SldsColorTokens {
         focusRing: Color(0xff000000),
         focusHalo: Color(0xff000000),
         headerBackground: Color(0xffffffff),
+        mastheadBackground: Color(0xff000000),
+        serviceCardIcon: Color(0xff000000),
+        summaryBoxAccent: Color(0xff000000),
+        tagApproved: Color(0xff000000),
+        tagNotice: Color(0xff000000),
         headerBorder: Color(0xff000000),
         headerProgressTrack: Color(0xffffffff),
         buttonPrimaryBackground: Color(0xffffc700),
@@ -679,6 +724,9 @@ class SldsDimensionTokens {
   /// 32px spacing.
   double get space32 => _value('space32', 32);
 
+  /// 40px spacing.
+  double get space40 => _value('space40', 40);
+
   /// Medium radius.
   double get radiusMd => _value('radiusMd', 4);
 
@@ -784,6 +832,9 @@ class SldsDimensionTokens {
   /// Figma stepper width.
   double get stepperWidth => _value('stepperWidth', 393);
 
+  /// 16px avatar size.
+  double get avatarSize16 => _value('avatarSize16', 16);
+
   /// 20px avatar size.
   double get avatarSize20 => _value('avatarSize20', 20);
 
@@ -801,6 +852,9 @@ class SldsDimensionTokens {
 
   /// 56px avatar size.
   double get avatarSize56 => _value('avatarSize56', 56);
+
+  /// 16px avatar icon slot.
+  double get avatarIconExtraSmall => _value('avatarIconExtraSmall', 11.2);
 
   /// Small avatar icon size.
   double get avatarIconSmall => _value('avatarIconSmall', 14);
@@ -908,6 +962,10 @@ class SldsTypographyTokens {
     TextStyle? desktopHeading2,
     TextStyle? heading3,
     TextStyle? desktopTitle1,
+    TextStyle? compactLabel,
+    TextStyle? compactDescription,
+    TextStyle? fieldLabel,
+    TextStyle? bottomNavigationLabel,
   })  : _body1 = body1,
         _body2 = body2,
         _caption1 = caption1,
@@ -922,7 +980,11 @@ class SldsTypographyTokens {
         _heading2 = heading2,
         _desktopHeading2 = desktopHeading2,
         _heading3 = heading3,
-        _desktopTitle1 = desktopTitle1;
+        _desktopTitle1 = desktopTitle1,
+        _compactLabel = compactLabel,
+        _compactDescription = compactDescription,
+        _fieldLabel = fieldLabel,
+        _bottomNavigationLabel = bottomNavigationLabel;
 
   /// Creates a copy with only the supplied typography values replaced.
   SldsTypographyTokens copyWith({
@@ -942,6 +1004,10 @@ class SldsTypographyTokens {
     TextStyle? desktopHeading2,
     TextStyle? heading3,
     TextStyle? desktopTitle1,
+    TextStyle? compactLabel,
+    TextStyle? compactDescription,
+    TextStyle? fieldLabel,
+    TextStyle? bottomNavigationLabel,
   }) =>
       SldsTypographyTokens(
         fontFamily: fontFamily ?? this.fontFamily,
@@ -960,6 +1026,10 @@ class SldsTypographyTokens {
         desktopHeading2: desktopHeading2 ?? _desktopHeading2,
         heading3: heading3 ?? _heading3,
         desktopTitle1: desktopTitle1 ?? _desktopTitle1,
+        compactLabel: compactLabel ?? _compactLabel,
+        compactDescription: compactDescription ?? _compactDescription,
+        fieldLabel: fieldLabel ?? _fieldLabel,
+        bottomNavigationLabel: bottomNavigationLabel ?? _bottomNavigationLabel,
       );
 
   /// Font stack primary family name.
@@ -979,14 +1049,50 @@ class SldsTypographyTokens {
   final TextStyle? _desktopHeading2;
   final TextStyle? _heading3;
   final TextStyle? _desktopTitle1;
+  final TextStyle? _compactLabel;
+  final TextStyle? _compactDescription;
+  final TextStyle? _fieldLabel;
+  final TextStyle? _bottomNavigationLabel;
+
+  /// Bottom Navigation label (Figma: 12px/18px regular, +0.2 tracking).
+  TextStyle get bottomNavigationLabel =>
+      _bottomNavigationLabel ??
+      TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 12,
+        height: 18 / 12,
+        fontWeight: FontWeight.w400,
+        letterSpacing: .2,
+      );
+
+  /// Input and selection-field label (Figma: 16px/20px regular).
+  TextStyle get fieldLabel =>
+      _fieldLabel ??
+      body1.copyWith(
+        fontSize: 16,
+        height: 20 / 16,
+        fontWeight: FontWeight.w400,
+      );
+
+  /// Compact component label (Figma: 16px/20px regular).
+  TextStyle get compactLabel =>
+      _compactLabel ??
+      body1.copyWith(
+          fontSize: 16, height: 20 / 16, fontWeight: FontWeight.w400);
+
+  /// Compact component description (Figma: 14px/22px regular).
+  TextStyle get compactDescription =>
+      _compactDescription ??
+      body2.copyWith(
+          fontSize: 14, height: 22 / 14, fontWeight: FontWeight.w400);
 
   /// Mobile body 1 style.
   TextStyle get body1 =>
       _body1 ??
       TextStyle(
         fontFamily: fontFamily,
-        fontSize: 15,
-        height: 20 / 15,
+        fontSize: 16,
+        height: 20 / 16,
         fontWeight: FontWeight.w400,
         letterSpacing: 0,
       );
@@ -1062,8 +1168,8 @@ class SldsTypographyTokens {
       _heading4 ??
       TextStyle(
         fontFamily: fontFamily,
-        fontSize: 20,
-        height: 32 / 20,
+        fontSize: 24,
+        height: 32 / 24,
         fontWeight: FontWeight.w500,
         letterSpacing: -0.1,
       );
@@ -1084,8 +1190,8 @@ class SldsTypographyTokens {
       _title1 ??
       TextStyle(
         fontFamily: fontFamily,
-        fontSize: 17,
-        height: 24 / 17,
+        fontSize: 18,
+        height: 24 / 18,
         fontWeight: FontWeight.w500,
         letterSpacing: 0,
       );
@@ -1101,13 +1207,40 @@ class SldsTypographyTokens {
         letterSpacing: 0,
       );
 
+  /// Figma Time Picker title and clock-label style.
+  TextStyle get timePickerLabel => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 16,
+        height: 26 / 16,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+      );
+
+  /// Figma Time Picker AM/PM selector style.
+  TextStyle get timePickerPeriod => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 18,
+        height: 28 / 18,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0,
+      );
+
+  /// Figma small-button label style.
+  TextStyle get buttonSmallLabel => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 14,
+        height: 24 / 14,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0,
+      );
+
   /// Mobile heading 2 style.
   TextStyle get heading2 =>
       _heading2 ??
       TextStyle(
         fontFamily: fontFamily,
-        fontSize: 22,
-        height: 32 / 22,
+        fontSize: 24,
+        height: 32 / 24,
         fontWeight: FontWeight.w500,
         letterSpacing: 0,
       );
@@ -1128,10 +1261,10 @@ class SldsTypographyTokens {
       _heading3 ??
       TextStyle(
         fontFamily: fontFamily,
-        fontSize: 26,
-        height: 36 / 26,
+        fontSize: 22,
+        height: 36 / 22,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0,
+        letterSpacing: -0.5,
       );
 
   /// Desktop title style.
@@ -1142,6 +1275,24 @@ class SldsTypographyTokens {
         fontSize: 18,
         height: 28 / 18,
         fontWeight: FontWeight.w500,
+        letterSpacing: 0,
+      );
+
+  /// Side panel title style from Figma `1165:2587`.
+  TextStyle get sidePanelTitle => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 20,
+        height: 32 / 20,
+        fontWeight: FontWeight.w500,
+        letterSpacing: -0.1,
+      );
+
+  /// Side panel content style from Figma `1165:2587`.
+  TextStyle get sidePanelBody => TextStyle(
+        fontFamily: fontFamily,
+        fontSize: 16,
+        height: 26 / 16,
+        fontWeight: FontWeight.w400,
         letterSpacing: 0,
       );
 }

@@ -79,10 +79,7 @@ class SldsUpload extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         const referenceWidth = 361.0;
-        final desired = width ??
-            (constraints.hasBoundedWidth
-                ? constraints.maxWidth
-                : referenceWidth);
+        final desired = width ?? referenceWidth;
         final resolvedWidth = constraints.hasBoundedWidth
             ? desired.clamp(0.0, constraints.maxWidth).toDouble()
             : desired;
@@ -92,119 +89,139 @@ class SldsUpload extends StatelessWidget {
           liveRegion: state != SldsUploadState.defaultState,
           child: SizedBox(
             width: resolvedWidth,
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                Flexible(
-                    child: Text(label,
-                        style: tokens.typography.body1
-                            .copyWith(color: colors.inputLabel))),
-                if (required)
-                  Text('*',
-                      style: tokens.typography.body1
-                          .copyWith(color: colors.inputBorderError)),
-              ]),
-              SizedBox(height: dimensions.space4),
-              Container(
-                constraints: const BoxConstraints(minHeight: 82),
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: colors.surfacePage,
-                  border: Border.all(color: colors.inputBorderDefault),
-                  borderRadius: BorderRadius.circular(dimensions.radius3xl),
-                ),
-                child: switch (state) {
-                  SldsUploadState.defaultState => Row(children: [
-                      _UploadButton(onPressed: onSelectRequested),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              TextButton(
-                                onPressed: onSelectRequested,
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  minimumSize: const Size(0, 24),
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  foregroundColor: colors.textPrimary,
-                                ),
-                                child: Text(uploadActionLabel,
-                                    style: tokens.typography.body1.copyWith(
-                                        decoration: TextDecoration.underline)),
-                              ),
-                              if (supportingText != null) ...[
-                                const SizedBox(height: 6),
-                                Text(supportingText!,
-                                    style: tokens.typography.caption1
-                                        .copyWith(color: colors.textSecondary)),
-                              ],
-                            ]),
-                      ),
-                    ]),
-                  SldsUploadState.uploading => Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(strokeWidth: 2)),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _FileDetails(
-                              fileName: fileName,
-                              statusText: statusText,
-                              statusColor: colors.textSecondary),
-                        ),
-                      ],
+            child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Flexible(
+                        child: Text(label,
+                            style: tokens.typography.body1
+                                .copyWith(color: colors.inputLabel))),
+                    if (required)
+                      Text('*',
+                          style: tokens.typography.body1
+                              .copyWith(color: colors.inputBorderError)),
+                  ]),
+                  SizedBox(height: dimensions.space4),
+                  Container(
+                    // Figma uses a 64px default surface and a 58px status
+                    // surface; the 20px label and 4px separation live outside.
+                    // A 1px border plus 7px padding preserves the source 8px
+                    // visual inset while keeping those dimensions outer sizes.
+                    height: state == SldsUploadState.defaultState ? 64 : 58,
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: colors.surfacePage,
+                      border: Border.all(color: colors.inputBorderDefault),
+                      borderRadius: BorderRadius.circular(dimensions.radius3xl),
                     ),
-                  SldsUploadState.success || SldsUploadState.failed => Row(
-                      children: [
-                        Expanded(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 24,
-                                height: 24,
-                                decoration: BoxDecoration(
-                                    color: statusBackground,
-                                    shape: BoxShape.circle),
-                                child: Icon(statusIcon,
-                                    size: 16, color: statusColor),
+                    child: switch (state) {
+                      SldsUploadState.defaultState => Row(children: [
+                          _UploadButton(onPressed: onSelectRequested),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: SizedBox(
+                              height: 48,
+                              child: Stack(
+                                children: [
+                                  SizedBox(
+                                    height: 24,
+                                    child: Semantics(
+                                      button: true,
+                                      child: InkWell(
+                                        onTap: onSelectRequested,
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(uploadActionLabel,
+                                              style: tokens.typography.body1
+                                                  .copyWith(
+                                                decoration:
+                                                    TextDecoration.underline,
+                                              )),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  if (supportingText != null)
+                                    Positioned(
+                                      top: 30,
+                                      left: 0,
+                                      right: 0,
+                                      child: Text(supportingText!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: tokens.typography.caption1
+                                              .copyWith(
+                                                  color: colors.textSecondary)),
+                                    ),
+                                ],
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: _FileDetails(
-                                    fileName: fileName,
-                                    statusText: statusText,
-                                    statusColor: statusColor),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (onRemove != null)
-                          Semantics(
-                            container: true,
-                            excludeSemantics: true,
-                            button: true,
-                            label: removeSemanticLabel,
-                            child: IconButton(
-                              onPressed: onRemove,
-                              icon: const Icon(Icons.close),
-                              iconSize: 20,
-                              constraints: const BoxConstraints.tightFor(
-                                  width: 36, height: 36),
-                              padding: EdgeInsets.zero,
                             ),
                           ),
-                      ],
-                    ),
-                },
-              ),
-            ]),
+                        ]),
+                      SldsUploadState.uploading => Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2)),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _FileDetails(
+                                  fileName: fileName,
+                                  statusText: statusText,
+                                  statusColor: colors.textSecondary),
+                            ),
+                          ],
+                        ),
+                      SldsUploadState.success || SldsUploadState.failed => Row(
+                          children: [
+                            Expanded(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                        color: statusBackground,
+                                        shape: BoxShape.circle),
+                                    child: Icon(statusIcon,
+                                        size: 16, color: statusColor),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: _FileDetails(
+                                        fileName: fileName,
+                                        statusText: statusText,
+                                        statusColor: statusColor),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (onRemove != null)
+                              Semantics(
+                                container: true,
+                                excludeSemantics: true,
+                                button: true,
+                                label: removeSemanticLabel,
+                                child: IconButton(
+                                  onPressed: onRemove,
+                                  icon: const Icon(Icons.close),
+                                  iconSize: 20,
+                                  constraints: const BoxConstraints.tightFor(
+                                      width: 36, height: 36),
+                                  padding: EdgeInsets.zero,
+                                ),
+                              ),
+                          ],
+                        ),
+                    },
+                  ),
+                ]),
           ),
         );
       },

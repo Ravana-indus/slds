@@ -40,7 +40,9 @@ class SldsCheckButton extends StatelessWidget {
           onTap: onChanged == null ? null : () => onChanged!(!selected),
           child: Container(
             constraints: const BoxConstraints(minHeight: 42),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            // Flutter's border occupies layout space. These insets preserve
+            // Figma's 16px/8px visual offsets inside the 1px border.
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
             decoration: BoxDecoration(
               border: Border.all(
                 color: selected
@@ -49,7 +51,9 @@ class SldsCheckButton extends StatelessWidget {
               ),
             ),
             child: Text(label,
-                style: tokens.typography.body1
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: tokens.typography.timePickerLabel
                     .copyWith(color: tokens.colors.textPrimary)),
           ),
         ),

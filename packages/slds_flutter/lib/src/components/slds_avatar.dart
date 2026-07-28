@@ -4,8 +4,8 @@ import '../theme/slds_theme.dart';
 import '../tokens/slds_tokens.dart';
 import 'slds_state.dart';
 
-/// The six Avatar sizes supplied by SLDS Figma.
-enum SldsAvatarSize { size20, size24, size32, size40, size48, size56 }
+/// The seven Avatar sizes supplied by SLDS Figma.
+enum SldsAvatarSize { size16, size20, size24, size32, size40, size48, size56 }
 
 /// The content types supplied by the SLDS Avatar Figma component set.
 enum SldsAvatarVariant { image, text, icon }
@@ -54,7 +54,7 @@ class SldsAvatar extends StatelessWidget {
     final tokens = context.slds;
     final dimension = _dimension(tokens.dimensions);
     final imageVariant = variant == SldsAvatarVariant.image && image != null;
-    final foreground = tokens.colors.buttonPrimaryLabel;
+    final foreground = tokens.colors.textPrimary;
     final content = switch (variant) {
       SldsAvatarVariant.image when image != null => Image(
           image: image!,
@@ -90,6 +90,7 @@ class SldsAvatar extends StatelessWidget {
   }
 
   double _dimension(SldsDimensionTokens d) => switch (size) {
+        SldsAvatarSize.size16 => d.avatarSize16,
         SldsAvatarSize.size20 => d.avatarSize20,
         SldsAvatarSize.size24 => d.avatarSize24,
         SldsAvatarSize.size32 => d.avatarSize32,
@@ -99,6 +100,7 @@ class SldsAvatar extends StatelessWidget {
       };
 
   double _iconDimension(SldsDimensionTokens d) => switch (size) {
+        SldsAvatarSize.size16 => d.avatarIconExtraSmall,
         SldsAvatarSize.size20 => d.avatarIconSmall,
         SldsAvatarSize.size24 => d.avatarIconMedium,
         SldsAvatarSize.size32 => d.iconSizeMedium,
@@ -107,10 +109,16 @@ class SldsAvatar extends StatelessWidget {
       };
 
   TextStyle _textStyle(SldsTypographyTokens t) => switch (size) {
+        SldsAvatarSize.size16 =>
+          t.caption1.copyWith(fontSize: 9.6, height: 12.8 / 9.6),
         SldsAvatarSize.size20 || SldsAvatarSize.size24 => t.caption1,
-        SldsAvatarSize.size32 => t.body1,
-        SldsAvatarSize.size40 => t.title1,
-        SldsAvatarSize.size48 => t.heading2,
-        SldsAvatarSize.size56 => t.heading3,
+        SldsAvatarSize.size32 =>
+          t.body1.copyWith(fontSize: 16, height: 20 / 16),
+        SldsAvatarSize.size40 =>
+          t.title1.copyWith(fontSize: 18, height: 24 / 18),
+        SldsAvatarSize.size48 =>
+          t.heading2.copyWith(fontSize: 24, height: 32 / 24),
+        SldsAvatarSize.size56 => t.heading3.copyWith(
+            fontSize: 22, height: 36 / 22, fontWeight: FontWeight.w700),
       };
 }

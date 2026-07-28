@@ -33,3 +33,42 @@ Widget checkboxInteractiveUseCase(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Figma state matrix',
+  type: SldsCheckbox,
+  path: '[Input]/Checkbox',
+  designLink: _figmaCheckbox,
+)
+Widget checkboxMatrixUseCase(BuildContext context) => SingleChildScrollView(
+  padding: const EdgeInsets.all(24),
+  child: Wrap(
+    spacing: 24,
+    runSpacing: 16,
+    children: [
+      for (final size in SldsCheckboxSize.values)
+        for (final checked in [false, true])
+          for (final indeterminate in [false, true])
+            for (final focused in [false, true])
+              for (final disabled in [false, true])
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '${size.name} / checked $checked / '
+                      'indeterminate $indeterminate / focus $focused / '
+                      'disabled $disabled',
+                    ),
+                    const SizedBox(height: 8),
+                    SldsCheckbox(
+                      value: checked,
+                      indeterminate: indeterminate,
+                      size: size,
+                      focused: focused,
+                      onChanged: disabled ? null : (_) {},
+                    ),
+                  ],
+                ),
+    ],
+  ),
+);

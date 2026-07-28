@@ -26,8 +26,7 @@ class SldsFeedbackWidget extends StatelessWidget {
     final tokens = context.slds;
     const referenceWidth = 404.0;
     return LayoutBuilder(builder: (context, constraints) {
-      final desired = width ??
-          (constraints.hasBoundedWidth ? constraints.maxWidth : referenceWidth);
+      final desired = width ?? referenceWidth;
       final resolved = constraints.hasBoundedWidth
           ? desired.clamp(0.0, constraints.maxWidth).toDouble()
           : desired;
@@ -47,18 +46,26 @@ class SldsFeedbackWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(question, style: tokens.typography.title1),
+                  Text(
+                    question,
+                    style: tokens.typography.desktopTitle1,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   SizedBox(height: tokens.dimensions.space16),
                   if (stacked) ...[
                     positive,
                     SizedBox(height: tokens.dimensions.space12),
                     negative,
                   ] else
-                    Row(children: [
-                      Expanded(child: positive),
-                      SizedBox(width: tokens.dimensions.space12),
-                      Expanded(child: negative)
-                    ]),
+                    SizedBox(
+                      height: 36,
+                      child: Row(children: [
+                        Expanded(child: positive),
+                        SizedBox(width: tokens.dimensions.space12),
+                        Expanded(child: negative)
+                      ]),
+                    ),
                 ]),
           ),
         ),

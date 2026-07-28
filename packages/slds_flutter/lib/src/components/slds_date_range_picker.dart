@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
+import 'slds_button.dart';
 import 'slds_date_picker.dart';
 
 /// A controlled inclusive date range.
@@ -26,6 +27,10 @@ class SldsDateRangePicker extends StatelessWidget {
     this.range,
     this.firstDate,
     this.lastDate,
+    this.cancelLabel = 'Cancel',
+    this.applyLabel = 'Apply',
+    this.onCancel,
+    this.onApply,
     this.width,
   });
   final DateTime displayedMonth;
@@ -38,6 +43,10 @@ class SldsDateRangePicker extends StatelessWidget {
   final SldsDateRange? range;
   final DateTime? firstDate;
   final DateTime? lastDate;
+  final String cancelLabel;
+  final String applyLabel;
+  final VoidCallback? onCancel;
+  final VoidCallback? onApply;
   final double? width;
 
   @override
@@ -48,8 +57,7 @@ class SldsDateRangePicker extends StatelessWidget {
     final secondMonth = DateTime(firstMonth.year, firstMonth.month + 1);
     const referenceWidth = 648.0;
     return LayoutBuilder(builder: (context, constraints) {
-      final desired = width ??
-          (constraints.hasBoundedWidth ? constraints.maxWidth : referenceWidth);
+      final desired = width ?? referenceWidth;
       final resolved = constraints.hasBoundedWidth
           ? desired.clamp(0.0, constraints.maxWidth).toDouble()
           : desired;
@@ -93,15 +101,35 @@ class SldsDateRangePicker extends StatelessWidget {
           width: resolved,
           child: Padding(
             padding: EdgeInsets.all(tokens.dimensions.space24),
-            child: stacked
-                ? Column(mainAxisSize: MainAxisSize.min, children: [
-                    calendars[0],
-                    SizedBox(height: tokens.dimensions.space24),
-                    calendars[1],
-                  ])
-                : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: calendars),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              stacked
+                  ? Column(mainAxisSize: MainAxisSize.min, children: [
+                      calendars[0],
+                      SizedBox(height: tokens.dimensions.space24),
+                      calendars[1],
+                    ])
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: calendars),
+              SizedBox(height: tokens.dimensions.space12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  SldsButton.label(
+                    label: cancelLabel,
+                    variant: SldsButtonVariant.secondary,
+                    size: SldsButtonSize.small,
+                    onPressed: onCancel,
+                  ),
+                  SizedBox(width: tokens.dimensions.space8),
+                  SldsButton.label(
+                    label: applyLabel,
+                    size: SldsButtonSize.small,
+                    onPressed: onApply,
+                  ),
+                ],
+              ),
+            ]),
           ),
         ),
       );

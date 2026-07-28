@@ -27,35 +27,63 @@ class SldsLoadingSpinner extends StatelessWidget {
     return Semantics(
       label: semanticLabel ?? label,
       liveRegion: true,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 393),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 40),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox.square(
-                dimension: 72,
-                child: CircularProgressIndicator(
-                  value: value,
-                  strokeWidth: 6,
-                  color: tokens.colors.disabledForeground,
-                  backgroundColor: tokens.colors.disabledBackground,
-                  semanticsLabel: semanticLabel ?? label,
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: 393,
+          height: 98,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox.square(
+                  dimension: 72,
+                  child: CustomPaint(
+                    painter:
+                        _SldsLoadingMarkPainter(tokens.colors.textSecondary),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: tokens.typography.body1.copyWith(
-                  color: tokens.colors.textSecondary,
+                const SizedBox(height: 6),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: tokens.typography.body1.copyWith(
+                    color: tokens.colors.textSecondary,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+class _SldsLoadingMarkPainter extends CustomPainter {
+  const _SldsLoadingMarkPainter(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    final scale = size.width / 32;
+    final cx = size.width / 2;
+    canvas.drawLine(Offset(cx - 5 * scale, 8 * scale),
+        Offset(cx + 2 * scale, 15 * scale), paint);
+    canvas.drawLine(Offset(cx - 9 * scale, 21 * scale),
+        Offset(cx + scale, 21 * scale), paint);
+    canvas.drawLine(Offset(cx - 5 * scale, 34 * scale),
+        Offset(cx + 2 * scale, 27 * scale), paint);
+  }
+
+  @override
+  bool shouldRepaint(_SldsLoadingMarkPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

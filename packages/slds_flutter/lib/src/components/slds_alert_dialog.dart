@@ -1,28 +1,107 @@
 import 'package:flutter/material.dart';
-import 'slds_dialog.dart';
 
-/// Figma Alert Dialog composition with optional left-side link action.
+import '../theme/slds_theme.dart';
+
+/// Figma Alert Dialog composition with caller-owned actions.
 class SldsAlertDialog extends StatelessWidget {
-  const SldsAlertDialog(
-      {super.key,
-      required this.title,
-      required this.message,
-      required this.confirmAction,
-      this.declineAction,
-      this.cancelAction});
+  /// Creates an alert dialog.
+  const SldsAlertDialog({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.confirmAction,
+    this.declineAction,
+    this.cancelAction,
+  });
+
+  /// Dialog title from Figma `430:4660`.
   final String title;
+
+  /// Supporting message, constrained to the source's two-line region.
   final String message;
+
+  /// Primary caller-owned confirmation action.
   final Widget confirmAction;
+
+  /// Optional caller-owned declining action.
   final Widget? declineAction;
+
+  /// Optional legacy cancellation action.
   final Widget? cancelAction;
+
   @override
-  Widget build(BuildContext context) => SldsDialog(
-      title: title,
-      message: message,
-      primaryAction: Wrap(spacing: 8, runSpacing: 8, children: [
-        if (cancelAction != null) cancelAction!,
-        if (declineAction != null) declineAction!,
-        confirmAction
-      ]),
-      secondaryAction: null);
+  Widget build(BuildContext context) {
+    final tokens = context.slds;
+    return Semantics(
+      label: title,
+      container: true,
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: 300,
+          height: 152,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: tokens.colors.surfaceCard,
+              borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
+              boxShadow: [
+                BoxShadow(
+                  color: tokens.colors.textPrimary.withAlpha(
+                    tokens.dimensions.elevationAlpha,
+                  ),
+                  blurRadius: tokens.dimensions.elevationBlur,
+                  offset: Offset(0, tokens.dimensions.elevationOffsetY),
+                  spreadRadius: tokens.dimensions.elevationSpread,
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: tokens.typography.desktopTitle1.copyWith(
+                    color: tokens.colors.textPrimary,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  message,
+                  style: tokens.typography.body2.copyWith(
+                    color: tokens.colors.textSecondary,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  height: 36,
+                  width: double.infinity,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (cancelAction != null) cancelAction!,
+                          if (cancelAction != null) const SizedBox(width: 8),
+                          if (declineAction != null) declineAction!,
+                          if (declineAction != null) const SizedBox(width: 8),
+                          confirmAction,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

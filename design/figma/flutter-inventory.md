@@ -32,14 +32,17 @@ Widgetbook entry, and Flutter verification.
 
 The source inventory contains 89 Figma components. The following have a
 dedicated Flutter export, source reference, Widgetbook entry, and focused
-verification: Button, Icon Button, Text Input, Text Area, Mobile Number, Input with Prefix/Suffix, Input Mask, Password, Upload, Search Bar, Combo Box, Date Picker, Time Picker, Newsletter signup, Contact Form, Form Fieldset, Slider Blocks, Date Range Pickers, Feedback Widget, Filter Dropdown, Filter Side Bar, Filter Top Bar, Bottom tab bar, Pull to refresh, Breadcrumb Blocks,
+verification: Button, Icon Button, Text Input, Text Area, Mobile Number, Input with Prefix/Suffix, Input Mask, Password, Upload, Search Bar, Combo Box, Date Picker, Time Picker, Newsletter signup, Contact Form, Form Fieldset, Slider Blocks, Date Range Pickers, Feedback Widget, Filter Dropdown, Filter Side Bar, Filter Top Bar, Bottom tab bar, Pull to refresh, Breadcrumb Blocks, Pagination, Sidebar Navigation, Back to Top, Cookie, Skip Link, Masthead, Banner,
 Checkbox, Radio, Toggle, Badge, Dialog, Alert Dialog, Bottom Sheet,
 Confirmation Dialog, Side Panel, Popover, Header, Dropdown, Accordion,
 Avatar, Tooltip, Chip, Divider, List Item, Service Card, Step Indicator,
 Icon Card, Process List, Summary List, Slot, Inset, Description List, Warning
 Text, Panel, Table Blocks, News Card, Summary Box, Loading Spinner,
 Notification Banner, Empty State, Error State, Progress Bar, OTP Verification,
-Base Date Component, Check Button, Range Slider, and Filter Button.
+Base Date Component, Check Button, Range Slider, Filter Button, Main
+Navigation (`1017:32750`), Flyout (`1017:32937`), and Flyout Mobile
+(`1018:33957`), Footer (`1052:36390`), and In-Page Navigation (current
+Figma source `1342:7368`; the previously recorded `1055:1355` node is stale).
 
 This is deliberately **not** a completion claim: remaining Figma source
 components, especially Input composites, Navigation, time/range pickers,

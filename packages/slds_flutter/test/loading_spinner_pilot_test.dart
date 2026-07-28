@@ -3,6 +3,32 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:slds_flutter/slds_flutter.dart';
 
 void main() {
+  testWidgets('locks source geometry and loading label typography',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(500, 150));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      home: SldsTheme(
+        data: SldsTokenSet.light(),
+        child: const Scaffold(body: SldsLoadingSpinner(label: 'Loading...')),
+      ),
+    ));
+
+    final spinner = find.byWidgetPredicate(
+      (widget) =>
+          widget is SizedBox && widget.width == 393 && widget.height == 98,
+    );
+    expect(tester.getSize(spinner), const Size(393, 98));
+    final mark = find.byWidgetPredicate(
+      (widget) =>
+          widget is SizedBox && widget.width == 72 && widget.height == 72,
+    );
+    expect(tester.getSize(mark), const Size(72, 72));
+    final style = tester.widget<Text>(find.text('Loading...')).style!;
+    expect(style.fontSize, 16);
+    expect(style.height, closeTo(20 / 16, .0001));
+  });
+
   testWidgets('renders localized indeterminate and determinate loading states',
       (tester) async {
     await tester.pumpWidget(MaterialApp(
@@ -16,7 +42,7 @@ void main() {
         ),
       ),
     ));
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(CustomPaint), findsNWidgets(2));
     expect(find.text('පූරණය වෙමින් පවතී…'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

@@ -75,7 +75,7 @@ class _SldsRadioState<T> extends State<SldsRadio<T>> {
     final size = widget.size == SldsRadioSize.large
         ? dimensions.radioLarge
         : dimensions.radioDefault;
-    final dotSize = size - dimensions.space8;
+    final dotSize = widget.size == SldsRadioSize.large ? 8.0 : 6.0;
     final fill = !enabled
         ? colors.disabledBackground
         : selected || focused

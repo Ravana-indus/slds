@@ -16,6 +16,7 @@ class SldsChip extends StatelessWidget {
     super.key,
     required this.label,
     this.variant = SldsChipVariant.label,
+    this.compact = false,
     this.leading,
     this.avatar,
     this.onDeleted,
@@ -26,6 +27,9 @@ class SldsChip extends StatelessWidget {
 
   final String label;
   final SldsChipVariant variant;
+
+  /// Figma `Compact` property.
+  final bool compact;
   final Widget? leading;
   final SldsAvatar? avatar;
   final VoidCallback? onDeleted;
@@ -42,6 +46,9 @@ class SldsChip extends StatelessWidget {
         state != SldsComponentState.loading;
     final left = hasImage || hasIcon ? 4.0 : 8.0;
     final gap = hasImage ? 12.0 : 4.0;
+    final leadSize =
+        hasImage ? (compact ? 16.0 : 20.0) : (compact ? 14.0 : 20.0);
+    final removeSize = compact ? 14.0 : 16.0;
     final lead = hasImage
         ? (avatar ?? const SldsAvatar())
         : hasIcon
@@ -52,7 +59,7 @@ class SldsChip extends StatelessWidget {
       label: semanticLabel ?? label,
       enabled: enabled,
       child: Container(
-        height: 28,
+        height: compact ? 24 : 28,
         padding: EdgeInsets.only(left: left, right: 8, top: 4, bottom: 4),
         decoration: BoxDecoration(
           color: tokens.colors.badgeNeutralBackground,
@@ -62,9 +69,11 @@ class SldsChip extends StatelessWidget {
           if (lead != null) ...[
             IconTheme.merge(
               data: IconThemeData(
-                  color: tokens.colors.textPrimary, size: hasIcon ? 20 : 16),
+                  color: tokens.colors.textPrimary, size: leadSize),
               child: SizedBox.square(
-                  dimension: hasImage ? 20 : 20, child: Center(child: lead)),
+                dimension: leadSize,
+                child: FittedBox(fit: BoxFit.contain, child: lead),
+              ),
             ),
             SizedBox(width: gap),
           ],
@@ -74,7 +83,9 @@ class SldsChip extends StatelessWidget {
               locale: Localizations.maybeLocaleOf(context),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: tokens.typography.body1
+              style: (compact
+                      ? tokens.typography.caption1
+                      : tokens.typography.body1)
                   .copyWith(color: tokens.colors.textPrimary),
             ),
           ),
@@ -87,9 +98,9 @@ class SldsChip extends StatelessWidget {
               child: InkWell(
                 onTap: enabled ? onDeleted : null,
                 borderRadius: BorderRadius.circular(8),
-                child: const SizedBox.square(
-                  dimension: 16,
-                  child: Icon(Icons.close, size: 10),
+                child: SizedBox.square(
+                  dimension: removeSize,
+                  child: Icon(Icons.close, size: compact ? 9 : 10),
                 ),
               ),
             ),

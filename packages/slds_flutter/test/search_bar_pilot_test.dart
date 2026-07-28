@@ -10,6 +10,42 @@ Widget _host(Widget child) => MaterialApp(
     );
 
 void main() {
+  testWidgets('locks Figma device widths, field typography, and clear slot',
+      (tester) async {
+    const widths = {
+      SldsSearchBarDevice.web: 362.0,
+      SldsSearchBarDevice.mobile: 345.0,
+    };
+    for (final device in SldsSearchBarDevice.values) {
+      await tester.pumpWidget(_host(SldsSearchBar(
+        placeholder: 'Search',
+        initialValue: 'Service',
+        clearSemanticLabel: 'Clear search',
+        visualState: SldsSearchBarState.filled,
+        device: device,
+      )));
+      final sourceFrame = find.descendant(
+        of: find.byType(SldsSearchBar),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Column &&
+              widget.crossAxisAlignment == CrossAxisAlignment.start,
+        ),
+      );
+      expect(tester.getSize(sourceFrame.first), Size(widths[device]!, 52));
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.style?.fontSize, 16);
+      expect(field.style?.height, closeTo(20 / 16, .0001));
+      final clearSlot = find.byWidgetPredicate(
+        (widget) =>
+            widget is SizedBox && widget.width == 28 && widget.height == 28,
+      );
+      expect(tester.getSize(clearSlot), const Size(28, 28));
+      expect(tester.getSize(find.byType(SldsSearchBarCloseIcon)),
+          const Size(16, 16));
+    }
+  });
+
   testWidgets('renders Figma states without a fixed mobile overflow',
       (tester) async {
     for (final state in SldsSearchBarState.values) {
