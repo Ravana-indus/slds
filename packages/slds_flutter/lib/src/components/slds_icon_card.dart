@@ -42,14 +42,12 @@ class SldsIconCard extends StatelessWidget {
                       ? 96
                       : 150,
               minHeight: quick ? 96 : 0),
-          padding: EdgeInsets.all(quick
-              ? 20
-              : featured
-                  ? 16
-                  : 12),
+          padding: quick || featured
+              ? EdgeInsets.all(quick ? 20 : 16)
+              : const EdgeInsets.fromLTRB(12, 12, 12, 8),
           decoration: BoxDecoration(
               color: t.colors.surfaceCard,
-              border: Border.all(color: t.colors.borderDecorative),
+              border: Border.all(color: t.colors.disabledBackground),
               borderRadius: BorderRadius.circular(featured || quick ? 16 : 12)),
           child: Stack(children: [
             Column(
@@ -62,7 +60,8 @@ class SldsIconCard extends StatelessWidget {
                     Text(title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: t.typography.body1),
+                        style: t.typography.body1
+                            .copyWith(color: t.colors.textPrimary)),
                     if (description != null)
                       Text(description!,
                           maxLines: featured ? 2 : 1,

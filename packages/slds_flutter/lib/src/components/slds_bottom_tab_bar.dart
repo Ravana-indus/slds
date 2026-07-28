@@ -124,7 +124,7 @@ class _BottomTabState extends State<_BottomTab> {
     final active = visualState == SldsBottomTabState.active;
     final pressed = visualState == SldsBottomTabState.pressed;
     final foreground =
-        active ? tokens.colors.textPrimary : tokens.colors.textTertiary;
+        active ? tokens.colors.textPrimary : tokens.colors.textSecondary;
     return Semantics(
       button: true,
       selected: active,
@@ -196,7 +196,7 @@ class _BottomTabState extends State<_BottomTab> {
                           const BoxConstraints(minWidth: 16, maxWidth: 34),
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                        color: tokens.colors.error,
+                        color: tokens.colors.notificationBadgeBackground,
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Text(

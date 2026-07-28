@@ -118,8 +118,9 @@ class SldsBadge extends StatelessWidget {
         return _BadgeColors(c.badgeInfoText, c.badgeInfoBackground);
       case SldsBadgeType.neutral:
       case SldsBadgeType.draft:
-      case SldsBadgeType.archived:
         return _BadgeColors(c.badgeNeutralText, c.badgeNeutralBackground);
+      case SldsBadgeType.archived:
+        return _BadgeColors(c.badgeArchivedText, c.badgeNeutralBackground);
       case SldsBadgeType.submitted:
         return _BadgeColors(c.badgeSubmittedText, c.badgeSubmittedBackground);
       case SldsBadgeType.inReview:

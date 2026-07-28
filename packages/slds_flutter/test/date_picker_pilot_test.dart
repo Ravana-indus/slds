@@ -31,7 +31,9 @@ void main() {
     expect(find.text('January'), findsOneWidget);
     expect(find.text('2026'), findsOneWidget);
     expect(find.text('Mo'), findsOneWidget);
-    expect(find.byType(SldsDateCell), findsNWidgets(31));
+    // January 2026 starts on Thursday, so the 5-row grid also renders the
+    // trailing December/February spillover days per the Figma calendar.
+    expect(find.byType(SldsDateCell), findsNWidgets(35));
   });
 
   testWidgets('selects only enabled calendar dates', (tester) async {

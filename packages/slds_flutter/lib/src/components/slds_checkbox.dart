@@ -74,15 +74,13 @@ class _SldsCheckboxState extends State<SldsCheckbox> {
     final size = widget.size == SldsCheckboxSize.large
         ? dimensions.checkboxLarge
         : dimensions.checkboxDefault;
-    final radius = widget.size == SldsCheckboxSize.large
-        ? dimensions.radiusMd + dimensions.space4 / 2
-        : dimensions.radiusMd;
+    final radius = dimensions.radiusSm;
     final selected = widget.value || widget.indeterminate;
     final fill = !enabled
         ? colors.disabledBackground
         : selected
             ? colors.buttonPrimaryBackground
-            : colors.surfacePrimary;
+            : colors.surfacePage;
     final Color? border;
     if (!enabled) {
       border = colors.disabledForeground;

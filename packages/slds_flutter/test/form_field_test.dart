@@ -109,8 +109,10 @@ void main() {
       children: const [SizedBox(height: 48), SizedBox(height: 48)],
     )));
 
+    // The legend chip is also a DecoratedBox (for its rounded background);
+    // the fieldset outline is the first one built.
     final decoration = tester
-        .widget<DecoratedBox>(find.byType(DecoratedBox))
+        .widget<DecoratedBox>(find.byType(DecoratedBox).first)
         .decoration as BoxDecoration;
     expect(decoration.color, const Color(0xffeef5ff));
     expect(decoration.border!.top.color, const Color(0xff0057b8));

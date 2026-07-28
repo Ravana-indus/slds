@@ -160,7 +160,7 @@ class _SldsTooltipState extends State<SldsTooltip> {
                   decoration: BoxDecoration(
                     color: background,
                     borderRadius:
-                        BorderRadius.circular(tokens.dimensions.radiusMd),
+                        BorderRadius.circular(tokens.dimensions.radiusXl),
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
@@ -263,7 +263,7 @@ class _SldsTooltipState extends State<SldsTooltip> {
             decoration: BoxDecoration(
               color: tokens.colors.buttonSecondaryBackground,
               border: Border.all(color: tokens.colors.buttonSecondaryBorder),
-              borderRadius: BorderRadius.circular(tokens.dimensions.radiusMd),
+              borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
             ),
             child: Padding(
               padding:

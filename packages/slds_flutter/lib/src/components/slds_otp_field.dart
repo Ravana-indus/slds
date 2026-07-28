@@ -7,7 +7,7 @@ import '../theme/slds_theme.dart';
 enum SldsOtpFieldSize { small, medium, large }
 
 /// Figma OTP cell visual states.
-enum SldsOtpFieldState { defaultState, focused, filled, disabled }
+enum SldsOtpFieldState { defaultState, focused, filled, disabled, error, success }
 
 /// A single accessible, keyboard-operable OTP cell from Figma `515:803`.
 ///
@@ -100,11 +100,21 @@ class _SldsOtpFieldState extends State<SldsOtpField> {
         actualState == SldsOtpFieldState.disabled || !widget.enabled;
     final border = switch (actualState) {
       SldsOtpFieldState.focused => tokens.colors.inputBorderFocused,
-      SldsOtpFieldState.disabled => tokens.colors.disabledBackground,
+      SldsOtpFieldState.disabled => tokens.colors.disabledBorder,
+      SldsOtpFieldState.error => tokens.colors.inputBorderError,
+      SldsOtpFieldState.success => tokens.colors.success,
       _ => tokens.colors.inputBorderDefault,
     };
-    final foreground =
-        disabled ? tokens.colors.disabledForeground : tokens.colors.inputLabel;
+    final emphasizedBorder = actualState == SldsOtpFieldState.focused ||
+        actualState == SldsOtpFieldState.error ||
+        actualState == SldsOtpFieldState.success;
+    final foreground = disabled
+        ? tokens.colors.disabledForeground
+        : switch (actualState) {
+            SldsOtpFieldState.error => tokens.colors.inputBorderError,
+            SldsOtpFieldState.success => tokens.colors.success,
+            _ => tokens.colors.inputLabel,
+          };
     return Semantics(
       textField: true,
       enabled: !disabled,
@@ -117,7 +127,9 @@ class _SldsOtpFieldState extends State<SldsOtpField> {
             color: tokens.colors.surfaceCard,
             border: Border.all(
               color: border,
-              width: actualState == SldsOtpFieldState.focused ? 1.5 : 1,
+              width: emphasizedBorder
+                  ? tokens.dimensions.emphasizedBorderWidth
+                  : tokens.dimensions.controlBorderWidth,
             ),
             borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
           ),

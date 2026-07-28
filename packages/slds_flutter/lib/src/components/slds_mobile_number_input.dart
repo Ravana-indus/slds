@@ -298,15 +298,15 @@ class _SldsMobileNumberInputState extends State<SldsMobileNumberInput> {
                       SizedBox(width: dimensions.space4),
                       SizedBox(
                         width:
-                            widget.trailingWidth ?? dimensions.iconButtonMedium,
-                        height: dimensions.iconButtonMedium,
+                            widget.trailingWidth ?? dimensions.buttonHeightSmall,
+                        height: dimensions.buttonHeightSmall,
                         child: Center(
                           child: IconTheme.merge(
                             data: IconThemeData(
                               color: disabled
                                   ? colors.disabledForeground
-                                  : colors.textSecondary,
-                              size: dimensions.iconSizeMedium,
+                                  : colors.inputIcon,
+                              size: dimensions.space16,
                             ),
                             child: widget.trailing!,
                           ),

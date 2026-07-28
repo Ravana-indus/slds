@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "widgetbook",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-lc",
+        "cd packages/slds_flutter/widgetbook && flutter run -d chrome --web-port 7357"
+      ],
+      "port": 7357
+    }
+  ]
+}

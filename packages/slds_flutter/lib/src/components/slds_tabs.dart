@@ -76,7 +76,7 @@ class SldsTabBar extends StatelessWidget {
           width: resolved,
           padding: EdgeInsets.all(tokens.dimensions.space4),
           decoration: BoxDecoration(
-            color: tokens.colors.surfaceHover,
+            color: tokens.colors.surfaceCard,
             borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
             boxShadow: state == SldsComponentState.focus
                 ? sldsFocusRing(tokens)
@@ -238,7 +238,7 @@ class _SldsTabButtonState extends State<_SldsTabButton> {
                     ),
                     child: Text(
                       '${widget.item.badgeCount}',
-                      style: tokens.typography.caption1.copyWith(
+                      style: tokens.typography.caption2.copyWith(
                         color: context.slds.colors.badgeInReviewText,
                       ),
                       textAlign: TextAlign.center,
@@ -351,9 +351,11 @@ class _TabStyle {
             foreground: c.textTertiary,
             border: c.borderDecorative);
       case SldsComponentState.defaultState:
+        // Figma's tab label color is constant across selected/unselected —
+        // only the pill fill and shadow change.
         return _TabStyle(
           background: selected ? c.surfacePage : transparent,
-          foreground: selected ? c.textPrimary : c.textSecondary,
+          foreground: c.textPrimary,
           border: transparent,
         );
     }

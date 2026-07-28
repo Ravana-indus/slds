@@ -24,6 +24,8 @@ export 'src/components/slds_divider.dart';
 export 'src/components/slds_dropdown.dart';
 export 'src/components/slds_empty_state.dart';
 export 'src/components/slds_error_state.dart';
+export 'src/components/slds_error_summary.dart';
+export 'src/components/slds_language_selector.dart';
 export 'src/components/slds_form_field.dart';
 export 'src/components/slds_filter_button.dart';
 export 'src/components/slds_filter_dropdown.dart';

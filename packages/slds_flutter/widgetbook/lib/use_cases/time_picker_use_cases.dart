@@ -31,5 +31,7 @@ class _TimePickerDemoState extends State<_TimePickerDemo> {
     pmLabel: 'PM',
     hourSemanticLabelBuilder: (value) => 'Hour $value',
     minuteSemanticLabelBuilder: (value) => 'Minute $value',
+    onCancel: () {},
+    onApply: () {},
   );
 }

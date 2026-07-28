@@ -225,7 +225,7 @@ class _SldsInputState extends State<SldsInput> {
         : error || focused
             ? dimensions.emphasizedBorderWidth
             : dimensions.controlBorderWidth;
-    final horizontalPadding = widget.horizontalPadding ?? dimensions.space16;
+    final horizontalPadding = widget.horizontalPadding ?? dimensions.space8;
     final labelColor = disabled ? colors.disabledForeground : colors.inputLabel;
     final supportText = error ? widget.errorText : widget.helperText;
     final supportColor = disabled
@@ -275,7 +275,7 @@ class _SldsInputState extends State<SldsInput> {
                         child: widget.leading!,
                         color: disabled
                             ? colors.disabledForeground
-                            : colors.textSecondary,
+                            : colors.inputIcon,
                         dimension: widget.affordanceSlotDimension,
                         intrinsic: widget.intrinsicAffordanceSlots,
                       ),
@@ -326,7 +326,7 @@ class _SldsInputState extends State<SldsInput> {
                         child: widget.trailing!,
                         color: disabled
                             ? colors.disabledForeground
-                            : colors.textSecondary,
+                            : colors.inputIcon,
                         dimension: widget.affordanceSlotDimension,
                         intrinsic: widget.intrinsicAffordanceSlots,
                       ),
@@ -390,13 +390,15 @@ class _SldsInputIconSlot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dimensions = context.slds.dimensions;
+    // Figma Text Input leading/trailing slots are 28px (Icon Button Small),
+    // distinct from the 36px info-button affordance rendered separately.
     final themedChild = IconTheme.merge(
-      data: IconThemeData(color: color, size: dimensions.iconSizeMedium),
+      data: IconThemeData(color: color, size: dimensions.space16),
       child: child,
     );
     if (intrinsic) return themedChild;
     return SizedBox.square(
-      dimension: dimension ?? dimensions.iconButtonMedium,
+      dimension: dimension ?? dimensions.buttonHeightSmall,
       child: Center(child: themedChild),
     );
   }

@@ -27,7 +27,9 @@ void main() {
     final helper = tester.widget<Text>(find.text('Help Text')).style!;
     expect(helper.fontSize, 12);
     expect(helper.height, closeTo(16 / 12, .0001));
-    expect(tester.getSize(find.byType(Icon)), const Size(20, 20));
+    // Figma leading/trailing input affordances are 16px (Icon Button Small),
+    // distinct from the 36px info-button slot.
+    expect(tester.getSize(find.byType(Icon)), const Size(16, 16));
   });
 
   testWidgets('renders every Figma state at 361dp', (tester) async {

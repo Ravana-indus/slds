@@ -147,22 +147,10 @@ class _SldsIconButtonState extends State<SldsIconButton> {
 
 /// The destructive Figma variant uses a red focus treatment; every other
 /// variant uses the shared gold SLDS focus treatment.
-List<BoxShadow> _focusRing(SldsTokenSet tokens, SldsButtonVariant variant) {
-  if (variant != SldsButtonVariant.destructive) return sldsFocusRing(tokens);
-  return [
-    BoxShadow(
-      color: tokens.colors.buttonDestructiveHover,
-      spreadRadius: tokens.dimensions.focusRingSpread,
-      blurRadius: tokens.dimensions.space0,
-    ),
-    BoxShadow(
-      color: tokens.colors.buttonDestructiveHover.withAlpha(
-        tokens.dimensions.transparentAlpha,
-      ),
-      blurRadius: tokens.dimensions.space6,
-    ),
-  ];
-}
+List<BoxShadow> _focusRing(SldsTokenSet tokens, SldsButtonVariant variant) =>
+    variant == SldsButtonVariant.destructive
+        ? sldsDestructiveFocusRing(tokens)
+        : sldsFocusRing(tokens);
 
 class _IconButtonStyle {
   const _IconButtonStyle(
@@ -266,8 +254,8 @@ _IconButtonStyle _style(
   final c = tokens.colors;
   final width = tokens.dimensions.controlBorderWidth;
   if (state == SldsButtonState.disabled) {
-    return _IconButtonStyle(c.disabledBackground, c.disabledForeground,
-        c.disabledBackground, width);
+    return _IconButtonStyle(
+        c.disabledBackground, c.disabledForeground, c.disabledBorder, width);
   }
   final hover = state == SldsButtonState.hover;
   final pressed = state == SldsButtonState.pressed;

@@ -143,7 +143,7 @@ class SldsLinkButton extends StatelessWidget {
     final tokens = context.slds;
     final color = variant == SldsLinkButtonVariant.destructive
         ? tokens.colors.buttonDestructiveBackground
-        : tokens.colors.textPrimary;
+        : tokens.colors.textSecondary;
     return Semantics(
       button: true,
       link: true,
@@ -155,13 +155,13 @@ class SldsLinkButton extends StatelessWidget {
           height: 24,
           child: Align(
             alignment: Alignment.centerLeft,
+            // Figma's Link Button is always underlined; visualState only
+            // documents the hover state for catalog/testing purposes.
             child: Text(
               label,
               style: tokens.typography.fieldLabel.copyWith(
                 color: color,
-                decoration: visualState == SldsLinkButtonState.hover
-                    ? TextDecoration.underline
-                    : TextDecoration.none,
+                decoration: TextDecoration.underline,
               ),
             ),
           ),

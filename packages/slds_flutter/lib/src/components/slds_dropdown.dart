@@ -210,7 +210,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
             height: dimensions.inputHeight,
             padding: EdgeInsets.symmetric(horizontal: dimensions.space8),
             decoration: BoxDecoration(
-              color: _enabled ? colors.surfacePage : colors.disabledBackground,
+              color: _enabled ? colors.surfaceCard : colors.disabledBackground,
               border: Border.all(
                 color: _enabled
                     ? colors.inputBorderDefault
@@ -312,7 +312,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
           hintText: widget.searchPlaceholder,
           prefixIcon: Icon(Icons.search,
               size: dimensions.iconSizeMedium,
-              color: tokens.colors.textSecondary),
+              color: tokens.colors.inputIcon),
           contentPadding: EdgeInsets.symmetric(
               horizontal: dimensions.space12, vertical: dimensions.space12),
           enabledBorder: OutlineInputBorder(

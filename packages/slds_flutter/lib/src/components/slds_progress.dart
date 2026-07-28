@@ -204,7 +204,7 @@ class _ProgressStyle {
       case SldsComponentState.defaultState:
       case null:
         return _ProgressStyle(
-            fill: c.success, track: c.surfaceHover, label: c.textSecondary);
+            fill: c.success, track: c.surfaceCard, label: c.textSecondary);
     }
   }
 }

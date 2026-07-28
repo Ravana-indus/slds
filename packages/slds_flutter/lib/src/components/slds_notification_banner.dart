@@ -81,7 +81,7 @@ class SldsNotificationBanner extends StatelessWidget {
                 TextButton(
                   onPressed: onAction,
                   style: TextButton.styleFrom(
-                    foregroundColor: tokens.colors.textTertiary,
+                    foregroundColor: tokens.colors.textSecondary,
                     minimumSize: const Size(0, 24),
                     padding: EdgeInsets.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -134,7 +134,7 @@ class _BannerStyle {
         SldsNotificationBannerVariant.warning => _BannerStyle(
             tokens.colors.badgePendingBackground,
             tokens.colors.warning,
-            tokens.colors.badgePendingText,
+            tokens.colors.bannerWarningTitle,
             Icons.error,
           ),
         SldsNotificationBannerVariant.error => _BannerStyle(

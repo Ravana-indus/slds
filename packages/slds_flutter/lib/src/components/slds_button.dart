@@ -228,7 +228,9 @@ class _SldsButtonState extends State<SldsButton> {
               ),
               borderRadius: BorderRadius.circular(radius),
               boxShadow: renderedState == SldsButtonState.focus
-                  ? sldsFocusRing(tokens)
+                  ? (widget.variant == SldsButtonVariant.destructive
+                      ? sldsDestructiveFocusRing(tokens)
+                      : sldsFocusRing(tokens))
                   : null,
             ),
             child: DefaultTextStyle.merge(
@@ -374,7 +376,7 @@ class _SldsButtonVisualStyle {
       return _SldsButtonVisualStyle(
         background: colors.disabledBackground,
         foreground: colors.disabledForeground,
-        border: colors.disabledBackground,
+        border: colors.disabledBorder,
         borderWidth: borderWidth,
       );
     }

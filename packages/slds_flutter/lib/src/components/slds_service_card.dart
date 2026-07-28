@@ -37,10 +37,10 @@ class SldsServiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.slds;
     final background = switch (visualState) {
-      SldsServiceCardVisualState.defaultState => tokens.colors.surfaceHover,
-      SldsServiceCardVisualState.hover => tokens.colors.surfacePrimary,
+      SldsServiceCardVisualState.defaultState => tokens.colors.listBackground,
+      SldsServiceCardVisualState.hover => tokens.colors.listBackgroundHover,
       SldsServiceCardVisualState.selected => tokens.colors.disabledBackground,
-      SldsServiceCardVisualState.active => tokens.colors.borderDecorative,
+      SldsServiceCardVisualState.active => tokens.colors.disabledBackground,
     };
     return Semantics(
       button: onTap != null,

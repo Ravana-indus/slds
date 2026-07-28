@@ -114,7 +114,8 @@ class SldsTimePicker extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: Text(title,
                             maxLines: 1,
-                            style: tokens.typography.timePickerLabel),
+                            style: tokens.typography.timePickerLabel
+                                .copyWith(color: tokens.colors.textPrimary)),
                       ),
                     ),
                   ]),
@@ -457,19 +458,28 @@ class _ClockValue extends StatelessWidget {
         child: InkWell(
           onTap: onPressed,
           customBorder: const CircleBorder(),
-          child: Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: selected
-                  ? tokens.colors.buttonPrimaryBackground
-                  : tokens.colors.surfaceCard.withValues(alpha: 0),
-              shape: BoxShape.circle,
+          child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: Container(
+              // Figma nests a smaller 36px gold indicator inside the 48px
+              // tap target rather than filling it.
+              width: selected ? 36 : 48,
+              height: selected ? 36 : 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: selected
+                    ? tokens.colors.buttonPrimaryBackground
+                    : tokens.colors.surfaceCard.withValues(alpha: 0),
+                shape: BoxShape.circle,
+              ),
+              child: Text(value.toString().padLeft(2, '0'),
+                  style: tokens.typography.timePickerLabel
+                      .copyWith(color: tokens.colors.textPrimary)),
             ),
-            child: Text(value.toString().padLeft(2, '0'),
-                style: tokens.typography.timePickerLabel),
           ),
+        ),
         ),
       ),
     );

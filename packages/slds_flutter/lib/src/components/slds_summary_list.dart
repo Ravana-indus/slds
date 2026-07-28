@@ -18,33 +18,35 @@ class SldsSummaryList extends StatelessWidget {
     final t = context.slds;
     return Semantics(
         label: semanticLabel,
-        child: Container(
-            decoration: BoxDecoration(
-                border: Border.all(color: t.colors.borderDecorative),
-                borderRadius: BorderRadius.circular(12)),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              for (var i = 0; i < items.length; i++) ...[
-                _row(t, items[i]),
-                if (i < items.length - 1)
-                  Divider(height: 1, color: t.colors.borderDecorative)
-              ]
-            ])));
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (var i = 0; i < items.length; i++) ...[
+            _row(t, items[i]),
+            if (i < items.length - 1)
+              Divider(height: 1, color: t.colors.disabledBackground)
+          ]
+        ]));
   }
 
   Widget _row(SldsTokenSet t, SldsSummaryItem item) => SizedBox(
       height: 72,
-      child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(item.label,
-                    style: t.typography.body2
-                        .copyWith(color: t.colors.textSecondary)),
-                if (item.trailing != null)
-                  item.trailing!
-                else if (item.value != null)
-                  Text(item.value!, style: t.typography.body1)
-              ])));
+      child: ColoredBox(
+        color: t.colors.listBackground,
+        child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(item.label,
+                      style: t.typography.body2
+                          .copyWith(color: t.colors.textSecondary)),
+                  const SizedBox(height: 4),
+                  if (item.trailing != null)
+                    item.trailing!
+                  else if (item.value != null)
+                    Text(item.value!,
+                        style: t.typography.body1
+                            .copyWith(color: t.colors.textPrimary)),
+                ])),
+      ));
 }

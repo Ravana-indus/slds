@@ -136,6 +136,7 @@ class SldsUpload extends StatelessWidget {
                                           child: Text(uploadActionLabel,
                                               style: tokens.typography.body1
                                                   .copyWith(
+                                                color: colors.textSecondary,
                                                 decoration:
                                                     TextDecoration.underline,
                                               )),

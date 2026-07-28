@@ -63,7 +63,7 @@ void main() {
           .style!
           .foregroundColor!
           .resolve(<WidgetState>{}),
-      SldsTokenSet.light().colors.textTertiary,
+      SldsTokenSet.light().colors.textSecondary,
     );
     expect(tester.getSize(find.byType(Container)), const Size(452, 60));
   });

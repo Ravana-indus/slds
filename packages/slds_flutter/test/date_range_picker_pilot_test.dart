@@ -25,7 +25,9 @@ void main() {
         range: SldsDateRange(DateTime(2026, 1, 3), DateTime(2026, 2, 4))));
     expect(find.text('January'), findsOneWidget);
     expect(find.text('February'), findsOneWidget);
-    expect(find.byType(SldsDateCell), findsNWidgets(59));
+    // Both 5-row grids (Jan starts Thu, Feb starts Sun) render Dec/Mar
+    // spillover days per the Figma calendar.
+    expect(find.byType(SldsDateCell), findsNWidgets(70));
   });
   testWidgets('starts and completes an ordered date range', (tester) async {
     SldsDateRange? result;

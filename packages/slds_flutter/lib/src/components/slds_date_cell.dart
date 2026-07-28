@@ -40,16 +40,20 @@ class SldsDateCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.slds;
     final disabled = state == SldsDateCellState.disabled;
+    final rangeMiddle = leftPanel && rightPanel;
     final fill = switch (state) {
       SldsDateCellState.selected => tokens.colors.buttonPrimaryBackground,
       SldsDateCellState.hover => tokens.colors.buttonPrimaryHover,
       SldsDateCellState.focused => tokens.colors.badgePendingBackground,
-      _ => tokens.colors.surfaceCard,
+      _ => rangeMiddle
+          ? tokens.colors.badgePendingBackground
+          : tokens.colors.surfaceCard,
     };
+    final onGoldFill = state == SldsDateCellState.selected || rangeMiddle;
     final foreground = disabled
         ? tokens.colors.disabledForeground
-        : state == SldsDateCellState.defaultState
-            ? tokens.colors.textPrimary
+        : onGoldFill
+            ? tokens.colors.textStaticBlack
             : tokens.colors.textPrimary;
     return Semantics(
       container: true,

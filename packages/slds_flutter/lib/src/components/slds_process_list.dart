@@ -23,17 +23,13 @@ class SldsProcessList extends StatelessWidget {
     final t = context.slds;
     return Semantics(
         label: semanticLabel,
-        child: Container(
-            decoration: BoxDecoration(
-                border: Border.all(color: t.colors.borderDecorative),
-                borderRadius: BorderRadius.circular(12)),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              for (var i = 0; i < steps.length; i++) ...[
-                _row(t, i, steps[i]),
-                if (i < steps.length - 1)
-                  Divider(height: 1, color: t.colors.borderDecorative)
-              ]
-            ])));
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (var i = 0; i < steps.length; i++) ...[
+            _row(t, i, steps[i]),
+            if (i < steps.length - 1)
+              Divider(height: 1, color: t.colors.disabledBackground)
+          ]
+        ]));
   }
 
   Widget _row(SldsTokenSet t, int i, SldsProcessStep step) {
@@ -51,28 +47,35 @@ class SldsProcessList extends StatelessWidget {
           t.colors.textSecondary
         )
     };
-    return Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                  color: pair.$1, borderRadius: BorderRadius.circular(8)),
-              child: Text('${i + 1}',
-                  style: t.typography.title1.copyWith(color: pair.$2))),
-          const SizedBox(width: 16),
-          Expanded(
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                Text(step.title, style: t.typography.body1),
-                if (step.description != null)
-                  Text(step.description!,
-                      style: t.typography.body2
-                          .copyWith(color: t.colors.textSecondary))
-              ]))
-        ]));
+    return ColoredBox(
+        color: t.colors.listBackground,
+        child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child:
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                      color: pair.$1, borderRadius: BorderRadius.circular(8)),
+                  child: Text('${i + 1}',
+                      style: t.typography.title1.copyWith(color: pair.$2))),
+              const SizedBox(width: 16),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text(step.title,
+                        style: t.typography.body1
+                            .copyWith(color: t.colors.textPrimary)),
+                    if (step.description != null) ...[
+                      const SizedBox(height: 4),
+                      Text(step.description!,
+                          style: t.typography.body2
+                              .copyWith(color: t.colors.textSecondary)),
+                    ],
+                  ]))
+            ])));
   }
 }

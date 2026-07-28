@@ -258,24 +258,26 @@ class _ListItemStyle {
     switch (state) {
       case SldsComponentState.hover:
         return _ListItemStyle(
-          background: c.surfaceHover,
+          background: c.listBackgroundHover,
           foreground: c.textPrimary,
           secondary: c.textSecondary,
           border: transparent,
         );
       case SldsComponentState.focus:
+        // Figma's "Selected" fill, with the focus ring retained for real
+        // keyboard-focus visibility (not shown in the static design).
         return _ListItemStyle(
-          background: c.surfacePage,
+          background: c.disabledBackground,
           foreground: c.textPrimary,
           secondary: c.textSecondary,
           border: c.focusRing,
         );
       case SldsComponentState.active:
         return _ListItemStyle(
-          background: c.buttonPrimaryBackground,
-          foreground: c.buttonPrimaryLabel,
-          secondary: c.buttonPrimaryLabel,
-          border: c.buttonPrimaryBackground,
+          background: c.disabledBackground,
+          foreground: c.textPrimary,
+          secondary: c.textSecondary,
+          border: transparent,
         );
       case SldsComponentState.disabled:
         return _ListItemStyle(

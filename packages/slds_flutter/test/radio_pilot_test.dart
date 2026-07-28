@@ -3,8 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:slds_flutter/slds_flutter.dart';
 
 void main() {
-  testWidgets('locks Figma radio control and selected-dot geometry',
+  testWidgets(
+      'locks Figma radio control geometry and the selected check-mark size',
       (tester) async {
+    // Figma's selected Radio shows a small check glyph inside a gold
+    // outline ring, not a filled dot.
     const expected = {
       SldsRadioSize.defaultSize: (16.0, 6.0),
       SldsRadioSize.large: (20.0, 8.0),
@@ -27,16 +30,7 @@ void main() {
       final contract = expected[size]!;
       expect(tester.getSize(find.byType(AnimatedContainer)),
           Size.square(contract.$1));
-      final dot = find.descendant(
-        of: find.byType(SldsRadio<int>),
-        matching: find.byWidgetPredicate(
-          (widget) =>
-              widget is Container &&
-              widget.decoration is BoxDecoration &&
-              (widget.decoration! as BoxDecoration).shape == BoxShape.circle,
-        ),
-      );
-      expect(tester.getSize(dot.last), Size.square(contract.$2));
+      expect(tester.widget<Icon>(find.byIcon(Icons.check)).size, contract.$2);
     }
   });
 

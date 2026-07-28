@@ -157,9 +157,8 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
         widget.visualState == SldsSearchBarState.filled;
     final borderColor =
         focused ? colors.inputBorderFocused : colors.inputBorderDefault;
-    final borderWidth = focused
-        ? dimensions.emphasizedBorderWidth
-        : dimensions.controlBorderWidth;
+    // Figma's Search Bar uses the emphasized 1.5px border even at rest.
+    final borderWidth = dimensions.emphasizedBorderWidth;
 
     return LayoutBuilder(builder: (context, constraints) {
       final referenceWidth =
@@ -185,7 +184,7 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
                   boxShadow: focused ? sldsFocusRing(tokens) : null,
                 ),
                 child: Row(children: [
-                  Icon(Icons.search, size: 20, color: colors.textSecondary),
+                  Icon(Icons.search, size: 20, color: colors.inputIcon),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Semantics(

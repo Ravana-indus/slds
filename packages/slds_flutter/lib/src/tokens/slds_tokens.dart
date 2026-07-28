@@ -17,6 +17,8 @@ class SldsColorTokens {
     required this.borderDecorative,
     required this.focusRing,
     required this.focusHalo,
+    required this.focusRingError,
+    required this.focusHaloError,
     required this.headerBackground,
     required this.mastheadBackground,
     required this.serviceCardIcon,
@@ -43,9 +45,17 @@ class SldsColorTokens {
     required this.buttonDestructivePressed,
     required this.disabledBackground,
     required this.disabledForeground,
+    required this.disabledBorder,
+    required this.textStaticBlack,
+    required this.notificationBadgeBackground,
+    required this.bannerWarningTitle,
+    required this.badgeArchivedText,
+    required this.listBackground,
+    required this.listBackgroundHover,
     required this.inputLabel,
     required this.inputPlaceholder,
     required this.inputHelper,
+    required this.inputIcon,
     required this.inputBorderDefault,
     required this.inputBorderFocused,
     required this.inputBorderError,
@@ -110,6 +120,12 @@ class SldsColorTokens {
 
   /// Focus halo.
   final Color focusHalo;
+
+  /// Figma Focus/Error ring — destructive Button/Icon Button focus outline.
+  final Color focusRingError;
+
+  /// Figma Focus/Error halo — destructive Button/Icon Button focus glow.
+  final Color focusHaloError;
 
   /// Top navigation surface.
   final Color headerBackground;
@@ -189,6 +205,27 @@ class SldsColorTokens {
   /// Disabled foreground.
   final Color disabledForeground;
 
+  /// Figma Button/Disabled/Border — lighter than [disabledBackground].
+  final Color disabledBorder;
+
+  /// Figma Text/Static Black — label colour on amber/gold fills.
+  final Color textStaticBlack;
+
+  /// Figma Red/500 — the small notification-count badge on Bottom Tab Bar.
+  final Color notificationBadgeBackground;
+
+  /// Figma Banner/Warning/Title — darker than the warning icon/border.
+  final Color bannerWarningTitle;
+
+  /// Figma Badge/Archived/Text — lighter than the shared Neutral/Draft text.
+  final Color badgeArchivedText;
+
+  /// Figma List/Background — Service Card and List Item resting fill.
+  final Color listBackground;
+
+  /// Figma List/Background/Hover.
+  final Color listBackgroundHover;
+
   /// Input label.
   final Color inputLabel;
 
@@ -197,6 +234,9 @@ class SldsColorTokens {
 
   /// Input helper text.
   final Color inputHelper;
+
+  /// Input leading/trailing icon.
+  final Color inputIcon;
 
   /// Input default border.
   final Color inputBorderDefault;
@@ -301,6 +341,8 @@ class SldsColorTokens {
     Color? borderDecorative,
     Color? focusRing,
     Color? focusHalo,
+    Color? focusRingError,
+    Color? focusHaloError,
     Color? headerBackground,
     Color? mastheadBackground,
     Color? serviceCardIcon,
@@ -327,9 +369,17 @@ class SldsColorTokens {
     Color? buttonDestructivePressed,
     Color? disabledBackground,
     Color? disabledForeground,
+    Color? disabledBorder,
+    Color? textStaticBlack,
+    Color? notificationBadgeBackground,
+    Color? bannerWarningTitle,
+    Color? badgeArchivedText,
+    Color? listBackground,
+    Color? listBackgroundHover,
     Color? inputLabel,
     Color? inputPlaceholder,
     Color? inputHelper,
+    Color? inputIcon,
     Color? inputBorderDefault,
     Color? inputBorderFocused,
     Color? inputBorderError,
@@ -373,6 +423,8 @@ class SldsColorTokens {
         borderDecorative: borderDecorative ?? this.borderDecorative,
         focusRing: focusRing ?? this.focusRing,
         focusHalo: focusHalo ?? this.focusHalo,
+        focusRingError: focusRingError ?? this.focusRingError,
+        focusHaloError: focusHaloError ?? this.focusHaloError,
         headerBackground: headerBackground ?? this.headerBackground,
         mastheadBackground: mastheadBackground ?? this.mastheadBackground,
         serviceCardIcon: serviceCardIcon ?? this.serviceCardIcon,
@@ -407,9 +459,18 @@ class SldsColorTokens {
             buttonDestructivePressed ?? this.buttonDestructivePressed,
         disabledBackground: disabledBackground ?? this.disabledBackground,
         disabledForeground: disabledForeground ?? this.disabledForeground,
+        disabledBorder: disabledBorder ?? this.disabledBorder,
+        textStaticBlack: textStaticBlack ?? this.textStaticBlack,
+        notificationBadgeBackground:
+            notificationBadgeBackground ?? this.notificationBadgeBackground,
+        bannerWarningTitle: bannerWarningTitle ?? this.bannerWarningTitle,
+        badgeArchivedText: badgeArchivedText ?? this.badgeArchivedText,
+        listBackground: listBackground ?? this.listBackground,
+        listBackgroundHover: listBackgroundHover ?? this.listBackgroundHover,
         inputLabel: inputLabel ?? this.inputLabel,
         inputPlaceholder: inputPlaceholder ?? this.inputPlaceholder,
         inputHelper: inputHelper ?? this.inputHelper,
+        inputIcon: inputIcon ?? this.inputIcon,
         inputBorderDefault: inputBorderDefault ?? this.inputBorderDefault,
         inputBorderFocused: inputBorderFocused ?? this.inputBorderFocused,
         inputBorderError: inputBorderError ?? this.inputBorderError,
@@ -452,17 +513,19 @@ class SldsColorTokens {
 
   /// Light color mode.
   factory SldsColorTokens.light() => const SldsColorTokens(
-        textPrimary: Color(0xff111111),
+        textPrimary: Color(0xff222222),
         textSecondary: Color(0xff676c73),
-        textTertiary: Color(0xffb8bdc4),
-        surfacePage: Color(0xfffafafb),
+        textTertiary: Color(0xffbcbcbc),
+        surfacePage: Color(0xfff7f7f7),
         surfaceCard: Color(0xffffffff),
         surfaceHover: Color(0xfff5f6f8),
         surfacePrimary: Color(0xfffdfdfd),
-        borderDefault: Color(0xff8e949e),
+        borderDefault: Color(0xffbcbcbc),
         borderDecorative: Color(0xffdadde2),
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
+        focusRingError: Color(0xfff47272),
+        focusHaloError: Color(0xfff47272),
         headerBackground: Color(0xfff7f7f7),
         mastheadBackground: Color(0xff8d153a),
         serviceCardIcon: Color(0xff6c3df5),
@@ -472,30 +535,38 @@ class SldsColorTokens {
         headerBorder: Color(0xffdddddd),
         headerProgressTrack: Color(0xffffffff),
         buttonPrimaryBackground: Color(0xffffc700),
-        buttonPrimaryLabel: Color(0xff111111),
+        buttonPrimaryLabel: Color(0xff222222),
         buttonPrimaryHover: Color(0xffe0ae00),
         buttonPrimaryPressed: Color(0xffe0ae00),
         buttonSecondaryBackground: Color(0xffffffff),
-        buttonSecondaryLabel: Color(0xff111111),
-        buttonSecondaryBorder: Color(0xffdadde2),
-        buttonSecondaryHover: Color(0xfff5f6f8),
-        buttonSecondaryPressed: Color(0xfff5f6f8),
-        buttonGhostLabel: Color(0xff111111),
-        buttonGhostHover: Color(0xfff5f6f8),
-        buttonGhostPressed: Color(0xfff5f6f8),
+        buttonSecondaryLabel: Color(0xff222222),
+        buttonSecondaryBorder: Color(0xffcdcdcd),
+        buttonSecondaryHover: Color(0xffeeeeee),
+        buttonSecondaryPressed: Color(0xffffffff),
+        buttonGhostLabel: Color(0xff222222),
+        buttonGhostHover: Color(0xffeeeeee),
+        buttonGhostPressed: Color(0xffffffff),
         buttonDestructiveBackground: Color(0xffd32f2f),
         buttonDestructiveLabel: Color(0xffffffff),
         buttonDestructiveHover: Color(0xffb91c1c),
         buttonDestructivePressed: Color(0xffb91c1c),
-        disabledBackground: Color(0xffeceef1),
-        disabledForeground: Color(0xffb8bdc4),
-        inputLabel: Color(0xff111111),
-        inputPlaceholder: Color(0xffb8bdc4),
-        inputHelper: Color(0xff676c73),
-        inputBorderDefault: Color(0xff8e949e),
+        disabledBackground: Color(0xffdddddd),
+        disabledForeground: Color(0xffbcbcbc),
+        disabledBorder: Color(0xffeeeeee),
+        textStaticBlack: Color(0xff000000),
+        notificationBadgeBackground: Color(0xffdc2626),
+        bannerWarningTitle: Color(0xff503d00),
+        badgeArchivedText: Color(0xffbcbcbc),
+        listBackground: Color(0xfff7f7f7),
+        listBackgroundHover: Color(0xffeeeeee),
+        inputLabel: Color(0xff222222),
+        inputPlaceholder: Color(0xffbcbcbc),
+        inputHelper: Color(0xff898989),
+        inputIcon: Color(0xffababab),
+        inputBorderDefault: Color(0xffbcbcbc),
         inputBorderFocused: Color(0xffffc700),
         inputBorderError: Color(0xffd32f2f),
-        inputBorderDisabled: Color(0xffeceef1),
+        inputBorderDisabled: Color(0xffeeeeee),
         error: Color(0xffd32f2f),
         success: Color(0xff1faa63),
         warning: Color(0xffb38a00),
@@ -507,9 +578,9 @@ class SldsColorTokens {
         badgeErrorText: Color(0xffd32f2f),
         badgeErrorBackground: Color(0xfffdecea),
         badgeInfoText: Color(0xff0d6b7b),
-        badgeInfoBackground: Color(0xfff5f6f8),
-        badgeNeutralText: Color(0xff676c73),
-        badgeNeutralBackground: Color(0xfff5f6f8),
+        badgeInfoBackground: Color(0xffffffff),
+        badgeNeutralText: Color(0xff898989),
+        badgeNeutralBackground: Color(0xffeeeeee),
         badgeSubmittedText: Color(0xff0e9db0),
         badgeSubmittedBackground: Color(0xffd0f0f5),
         badgeInReviewText: Color(0xff1a56d6),
@@ -520,7 +591,7 @@ class SldsColorTokens {
         badgeEscalatedBackground: Color(0xfffef0e3),
         badgeOnHoldText: Color(0xff6747c7),
         badgeOnHoldBackground: Color(0xffede9ff),
-        tooltipBackground: Color(0xff111111),
+        tooltipBackground: Color(0xff222222),
         tooltipText: Color(0xffffffff),
       );
 
@@ -537,6 +608,8 @@ class SldsColorTokens {
         borderDecorative: Color(0xff374151),
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
+        focusRingError: Color(0xfff47272),
+        focusHaloError: Color(0xfff47272),
         headerBackground: Color(0xff212529),
         mastheadBackground: Color(0xff8d153a),
         serviceCardIcon: Color(0xffa78bfa),
@@ -563,9 +636,17 @@ class SldsColorTokens {
         buttonDestructivePressed: Color(0xffb91c1c),
         disabledBackground: Color(0xff212529),
         disabledForeground: Color(0xff676c73),
+        disabledBorder: Color(0xff2e3338),
+        textStaticBlack: Color(0xff000000),
+        notificationBadgeBackground: Color(0xffdc2626),
+        bannerWarningTitle: Color(0xffffe880),
+        badgeArchivedText: Color(0xff676c73),
+        listBackground: Color(0xff111111),
+        listBackgroundHover: Color(0xff212529),
         inputLabel: Color(0xffffffff),
         inputPlaceholder: Color(0xff676c73),
         inputHelper: Color(0xffb8bdc4),
+        inputIcon: Color(0xffb8bdc4),
         inputBorderDefault: Color(0xff3f4548),
         inputBorderFocused: Color(0xffffc700),
         inputBorderError: Color(0xfff47272),
@@ -611,6 +692,8 @@ class SldsColorTokens {
         borderDecorative: Color(0xff000000),
         focusRing: Color(0xff000000),
         focusHalo: Color(0xff000000),
+        focusRingError: Color(0xff000000),
+        focusHaloError: Color(0xff000000),
         headerBackground: Color(0xffffffff),
         mastheadBackground: Color(0xff000000),
         serviceCardIcon: Color(0xff000000),
@@ -637,9 +720,17 @@ class SldsColorTokens {
         buttonDestructivePressed: Color(0xff7f1d1d),
         disabledBackground: Color(0xfff0f0f0),
         disabledForeground: Color(0xff595959),
+        disabledBorder: Color(0xff595959),
+        textStaticBlack: Color(0xff000000),
+        notificationBadgeBackground: Color(0xffdc2626),
+        bannerWarningTitle: Color(0xff503d00),
+        badgeArchivedText: Color(0xff595959),
+        listBackground: Color(0xffffffff),
+        listBackgroundHover: Color(0xffe8e8e8),
         inputLabel: Color(0xff000000),
         inputPlaceholder: Color(0xff595959),
         inputHelper: Color(0xff000000),
+        inputIcon: Color(0xff000000),
         inputBorderDefault: Color(0xff000000),
         inputBorderFocused: Color(0xff000000),
         inputBorderError: Color(0xff000000),
@@ -726,6 +817,9 @@ class SldsDimensionTokens {
 
   /// 40px spacing.
   double get space40 => _value('space40', 40);
+
+  /// Small radius.
+  double get radiusSm => _value('radiusSm', 2);
 
   /// Medium radius.
   double get radiusMd => _value('radiusMd', 4);

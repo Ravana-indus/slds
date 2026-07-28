@@ -75,12 +75,12 @@ class _SldsRadioState<T> extends State<SldsRadio<T>> {
     final size = widget.size == SldsRadioSize.large
         ? dimensions.radioLarge
         : dimensions.radioDefault;
-    final dotSize = widget.size == SldsRadioSize.large ? 8.0 : 6.0;
+    final markSize = widget.size == SldsRadioSize.large ? 8.0 : 6.0;
     final fill = !enabled
         ? colors.disabledBackground
-        : selected || focused
+        : selected
             ? colors.surfacePage
-            : colors.surfaceHover;
+            : colors.surfaceCard;
     final Color border;
     if (!enabled) {
       border = colors.disabledForeground;
@@ -125,17 +125,16 @@ class _SldsRadioState<T> extends State<SldsRadio<T>> {
                 ),
                 boxShadow: focused ? sldsFocusRing(tokens) : null,
               ),
+              // Figma's selected Radio shows a small check glyph inside a
+              // gold outline ring, not a filled dot.
               child: selected
                   ? Center(
-                      child: Container(
-                        width: dotSize,
-                        height: dotSize,
-                        decoration: BoxDecoration(
-                          color: enabled
-                              ? colors.inputBorderFocused
-                              : colors.disabledForeground,
-                          shape: BoxShape.circle,
-                        ),
+                      child: Icon(
+                        Icons.check,
+                        size: markSize,
+                        color: enabled
+                            ? colors.inputBorderFocused
+                            : colors.disabledForeground,
                       ),
                     )
                   : null,

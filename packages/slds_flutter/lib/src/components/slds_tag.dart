@@ -41,7 +41,7 @@ class SldsTag extends StatelessWidget {
       label: label,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: 15,
+          horizontal: 16,
           vertical: 2,
         ),
         decoration: BoxDecoration(

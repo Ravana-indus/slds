@@ -29,12 +29,12 @@ class SldsDivider extends StatelessWidget {
     final tokens = context.slds;
     final line = Expanded(
         child: Divider(
-            height: 1, thickness: 1, color: tokens.colors.borderDecorative));
+            height: 1, thickness: 1, color: tokens.colors.disabledBackground));
     if (variant == SldsDividerVariant.defaultLine) {
       return Semantics(
           label: semanticLabel,
           child: Divider(
-              height: 1, thickness: 1, color: tokens.colors.borderDecorative));
+              height: 1, thickness: 1, color: tokens.colors.disabledBackground));
     }
     return Semantics(
       label: semanticLabel ?? label,

@@ -120,7 +120,7 @@ class SldsFormField extends StatelessWidget {
                           width: dimensions.controlBorderWidth,
                         ),
                         borderRadius: fieldStyle?.borderRadius ??
-                            BorderRadius.circular(dimensions.radius2xl),
+                            BorderRadius.circular(dimensions.radius3xl),
                       ),
                       child: Padding(
                         padding: fieldStyle?.padding ?? EdgeInsets.all(inset),
@@ -145,12 +145,17 @@ class SldsFormField extends StatelessWidget {
                       left: inset - dimensions.space4,
                       top: -dimensions.space12,
                       child: ExcludeSemantics(
-                        child: ColoredBox(
-                          color:
-                              fieldStyle?.backgroundColor ?? colors.surfaceCard,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: fieldStyle?.backgroundColor ??
+                                colors.surfaceCard,
+                            borderRadius:
+                                BorderRadius.circular(dimensions.radiusXl),
+                          ),
                           child: Padding(
                             padding: EdgeInsets.symmetric(
                               horizontal: dimensions.space4,
+                              vertical: dimensions.space2,
                             ),
                             child: Text(
                               label,

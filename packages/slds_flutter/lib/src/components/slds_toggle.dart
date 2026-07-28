@@ -59,7 +59,7 @@ class _SldsToggleState extends State<SldsToggle> {
       trackColor = colors.disabledBackground;
     }
     final thumbColor =
-        enabled ? colors.surfacePrimary : colors.disabledForeground;
+        enabled ? colors.surfacePage : colors.disabledForeground;
 
     return Semantics(
       toggled: widget.value,
@@ -112,19 +112,22 @@ class _SldsToggleState extends State<SldsToggle> {
                   decoration: BoxDecoration(
                     color: thumbColor,
                     shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: colors.textPrimary.withAlpha(
-                          dimensions.elevationAlpha,
-                        ),
-                        blurRadius: dimensions.elevationBlur,
-                        offset: Offset(
-                          dimensions.space0,
-                          dimensions.elevationOffsetY,
-                        ),
-                        spreadRadius: dimensions.elevationSpread,
-                      ),
-                    ],
+                    // Figma's disabled thumb has no elevation shadow.
+                    boxShadow: enabled
+                        ? [
+                            BoxShadow(
+                              color: colors.textPrimary.withAlpha(
+                                dimensions.elevationAlpha,
+                              ),
+                              blurRadius: dimensions.elevationBlur,
+                              offset: Offset(
+                                dimensions.space0,
+                                dimensions.elevationOffsetY,
+                              ),
+                              spreadRadius: dimensions.elevationSpread,
+                            ),
+                          ]
+                        : null,
                   ),
                 ),
               ),
