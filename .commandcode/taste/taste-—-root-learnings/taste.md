@@ -9,9 +9,12 @@
 - Documentation must be professional and user-facing; never include internal tooling references (e.g., "Codex", "MCP server", internal paths) in published docs or design system pages. Confidence: 0.80
 - Use pnpm as the package manager for JavaScript/TypeScript tooling (Storybook, Next.js). Confidence: 0.70
 - Use Storybook for React/Next.js component documentation and Widgetbook for Flutter component browsing. Confidence: 0.80
+- Widgetbook is the designated visual QA environment for Flutter components. Every component must be reviewed in Widgetbook side-by-side against its Figma design to verify correct rendering, text styling, scaling behavior, and state variants. Confidence: 0.75
 - Figma Dev Mode MCP is the mechanism for accessing Figma design data programmatically. Confidence: 0.90
 - Prefers MCP (Model Context Protocol) over REST APIs for external tool integrations. When given a choice between MCP and a REST API, MCP is the default. Confidence: 0.85
 - Components must be fully configurable — no fixed pixel widths that break on mobile viewports. All components must accept width/height overrides and work on standard 360dp-wide phone screens. Confidence: 0.90
+- When a component supports multiple size variants (e.g., sm, md, lg), all internal elements — including icons, text, padding, and spacing — must scale proportionally with the size variant. Resizing only the outer container is insufficient; the entire component interior must respond to size changes. Confidence: 0.80
+- Components must implement all relevant state variants: hover, active, disabled, focus, error, success, loading, and any additional states defined in Figma. Nested component configurations (e.g., icon-only, icon+label, leading vs. trailing icon) must also be covered — missing state or nested-component variants is grounds for rejection. Confidence: 0.75
 - Follow semantic versioning with changelogs, deprecation policies, and migration guides for the design system package. Confidence: 0.75
 - Tiered delivery approach: Tier 1 components first (Button, Input, TextArea, Checkbox, Radio, Toggle, Dropdown, Badge, Card, Dialog, Snackbar), then Tier 2 (Tab, Accordion, List, Pagination, Progress, Stepper, Avatar, Chip, Tag, Tooltip, NavigationDrawer). Confidence: 0.80
 - Do not translate email addresses or similar structured identifiers when rendering components in different languages. Confidence: 0.70
