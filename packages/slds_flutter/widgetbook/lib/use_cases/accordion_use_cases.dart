@@ -33,7 +33,6 @@ Widget accordionInteractiveUseCase(BuildContext context) {
   return Center(
     child: SldsAccordion(
       title: copy.$1,
-      child: Text(copy.$2),
       expanded: visualState == SldsAccordionVisualState.expanded,
       visualState: visualState,
       focused: knobs.boolean(label: 'Focused'),
@@ -44,6 +43,7 @@ Widget accordionInteractiveUseCase(BuildContext context) {
         max: 720,
       ),
       onChanged: disabled ? null : (_) {},
+      child: Text(copy.$2),
     ),
   );
 }
@@ -59,16 +59,16 @@ Widget accordionMatrixUseCase(BuildContext context) => Column(
   children: [
     SldsAccordion(
       title: 'Accordion Name',
-      child: _sourceContent(),
       visualState: SldsAccordionVisualState.collapsed,
       onChanged: (_) {},
+      child: _sourceContent(),
     ),
     const SizedBox(height: 16),
     SldsAccordion(
       title: 'Accordion Name',
-      child: _sourceContent(),
       visualState: SldsAccordionVisualState.expanded,
       onChanged: (_) {},
+      child: _sourceContent(),
     ),
   ],
 );

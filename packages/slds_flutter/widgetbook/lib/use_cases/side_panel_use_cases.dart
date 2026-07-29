@@ -14,9 +14,6 @@ Widget sidePanelUseCase(BuildContext context) => SldsSidePanel(
   bodyHeight: 900,
   closeSemanticLabel: 'Close panel',
   onClose: () {},
-  child: const Text(
-    'A side panel provides contextual information or asks for a decision.',
-  ),
   footerActions: [
     SldsButton.label(
       label: 'Cancel',
@@ -25,6 +22,9 @@ Widget sidePanelUseCase(BuildContext context) => SldsSidePanel(
     ),
     SldsButton.label(label: 'Save Changes', onPressed: () {}),
   ],
+  child: const Text(
+    'A side panel provides contextual information or asks for a decision.',
+  ),
 );
 
 @widgetbook.UseCase(
