@@ -46,15 +46,17 @@ class SldsBackToTop extends StatelessWidget {
                 height: 60,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
+                  // Figma rests this control on the raised grey surface with
+                  // the default border, not a white card with decorative grey.
                   color: state == SldsBackToTopState.pressed
                       ? tokens.colors.buttonPrimaryBackground
-                      : tokens.colors.surfaceCard,
+                      : tokens.colors.surfaceRaised,
                   border: Border.all(
                     color: state == SldsBackToTopState.pressed
-                        ? tokens.colors.surfaceCard
+                        ? tokens.colors.surfaceRaised
                         : state == SldsBackToTopState.hover
                             ? tokens.colors.buttonPrimaryBackground
-                            : tokens.colors.borderDecorative,
+                            : tokens.colors.borderDefault,
                   ),
                   boxShadow: focused ? sldsFocusRing(tokens) : null,
                 ),

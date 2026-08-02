@@ -153,7 +153,7 @@ class _FlyoutCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
           boxShadow: [
             BoxShadow(
-              color: tokens.colors.textPrimary.withAlpha(20),
+              color: tokens.colors.shadowColor.withAlpha(20),
               blurRadius: 16,
               offset: const Offset(0, 8),
             ),

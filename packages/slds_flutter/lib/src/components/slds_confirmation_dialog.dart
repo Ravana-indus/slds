@@ -50,7 +50,7 @@ class SldsConfirmationDialog extends StatelessWidget {
                     BorderRadius.circular(tokens.dimensions.radius3xl),
                 boxShadow: [
                   BoxShadow(
-                    color: tokens.colors.textPrimary.withAlpha(31),
+                    color: tokens.colors.shadowColor.withAlpha(31),
                     blurRadius: tokens.dimensions.elevationBlur,
                     offset: const Offset(0, 10),
                     spreadRadius: tokens.dimensions.elevationSpread,

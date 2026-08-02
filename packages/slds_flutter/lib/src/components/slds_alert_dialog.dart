@@ -47,7 +47,7 @@ class SldsAlertDialog extends StatelessWidget {
               borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
               boxShadow: [
                 BoxShadow(
-                  color: tokens.colors.textPrimary.withAlpha(
+                  color: tokens.colors.shadowColor.withAlpha(
                     tokens.dimensions.elevationAlpha,
                   ),
                   blurRadius: tokens.dimensions.elevationBlur,

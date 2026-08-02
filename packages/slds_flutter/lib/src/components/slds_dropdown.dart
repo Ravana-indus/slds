@@ -354,8 +354,9 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.symmetric(horizontal: dimensions.space12),
           decoration: BoxDecoration(
+            // Figma's highlighted dropdown item uses the raised grey surface.
             color: selected
-                ? tokens.colors.surfaceHover
+                ? tokens.colors.surfaceRaised
                 : tokens.colors.surfacePage,
             borderRadius: BorderRadius.circular(dimensions.radiusXl),
           ),

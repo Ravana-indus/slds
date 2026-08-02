@@ -191,7 +191,10 @@ class _SldsTabButtonState extends State<_SldsTabButton> {
               color: style.background,
               borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
               border: Border.all(color: style.border),
-              boxShadow: widget.selected ? _tabShadow(tokens) : null,
+              boxShadow:
+                  widget.selected || state == SldsComponentState.active
+                      ? _tabShadow(tokens)
+                      : null,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -280,7 +283,7 @@ class _SldsTabButtonState extends State<_SldsTabButton> {
     return [
       BoxShadow(
         color:
-            tokens.colors.textPrimary.withAlpha(tokens.dimensions.raisedAlpha),
+            tokens.colors.shadowColor.withAlpha(tokens.dimensions.raisedAlpha),
         blurRadius: tokens.dimensions.space2,
         offset: Offset(tokens.dimensions.space0, tokens.dimensions.space1),
       ),
@@ -336,10 +339,12 @@ class _TabStyle {
             foreground: c.textPrimary,
             border: c.borderDecorative);
       case SldsComponentState.active:
+        // Figma's active tab is the light surface pill with a dark label and a
+        // subtle raised shadow — not a solid gold fill.
         return _TabStyle(
-            background: c.buttonPrimaryBackground,
-            foreground: c.buttonPrimaryLabel,
-            border: c.buttonPrimaryBackground);
+            background: c.surfacePage,
+            foreground: c.textPrimary,
+            border: transparent);
       case SldsComponentState.loading:
         return _TabStyle(
             background: c.badgePendingBackground,

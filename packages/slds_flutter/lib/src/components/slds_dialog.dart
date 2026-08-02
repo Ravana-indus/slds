@@ -53,7 +53,7 @@ class SldsDialog extends StatelessWidget {
     final shadows = <BoxShadow>[
       if (state == SldsComponentState.focus) ...sldsFocusRing(tokens),
       BoxShadow(
-        color: tokens.colors.textPrimary.withAlpha(
+        color: tokens.colors.shadowColor.withAlpha(
           tokens.dimensions.elevationAlpha,
         ),
         blurRadius: tokens.dimensions.elevationBlur,

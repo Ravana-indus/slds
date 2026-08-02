@@ -11,6 +11,7 @@ class SldsColorTokens {
     required this.textTertiary,
     required this.surfacePage,
     required this.surfaceCard,
+    required this.surfaceRaised,
     required this.surfaceHover,
     required this.surfacePrimary,
     required this.borderDefault,
@@ -19,6 +20,7 @@ class SldsColorTokens {
     required this.focusHalo,
     required this.focusRingError,
     required this.focusHaloError,
+    required this.shadowColor,
     required this.headerBackground,
     required this.mastheadBackground,
     required this.serviceCardIcon,
@@ -103,6 +105,10 @@ class SldsColorTokens {
   /// Card and overlay surface.
   final Color surfaceCard;
 
+  /// Raised grey surface for elevated blocks (snackbar, back-to-top, dropdown
+  /// hover). Figma calls this out as distinct from the white card surface.
+  final Color surfaceRaised;
+
   /// Hover surface.
   final Color surfaceHover;
 
@@ -126,6 +132,10 @@ class SldsColorTokens {
 
   /// Figma Focus/Error halo — destructive Button/Icon Button focus glow.
   final Color focusHaloError;
+
+  /// Base colour for elevation shadows. Figma uses pure black at the
+  /// elevation alpha rather than tinting from the text colour.
+  final Color shadowColor;
 
   /// Top navigation surface.
   final Color headerBackground;
@@ -335,6 +345,7 @@ class SldsColorTokens {
     Color? textTertiary,
     Color? surfacePage,
     Color? surfaceCard,
+    Color? surfaceRaised,
     Color? surfaceHover,
     Color? surfacePrimary,
     Color? borderDefault,
@@ -343,6 +354,7 @@ class SldsColorTokens {
     Color? focusHalo,
     Color? focusRingError,
     Color? focusHaloError,
+    Color? shadowColor,
     Color? headerBackground,
     Color? mastheadBackground,
     Color? serviceCardIcon,
@@ -417,6 +429,7 @@ class SldsColorTokens {
         textTertiary: textTertiary ?? this.textTertiary,
         surfacePage: surfacePage ?? this.surfacePage,
         surfaceCard: surfaceCard ?? this.surfaceCard,
+        surfaceRaised: surfaceRaised ?? this.surfaceRaised,
         surfaceHover: surfaceHover ?? this.surfaceHover,
         surfacePrimary: surfacePrimary ?? this.surfacePrimary,
         borderDefault: borderDefault ?? this.borderDefault,
@@ -425,6 +438,7 @@ class SldsColorTokens {
         focusHalo: focusHalo ?? this.focusHalo,
         focusRingError: focusRingError ?? this.focusRingError,
         focusHaloError: focusHaloError ?? this.focusHaloError,
+        shadowColor: shadowColor ?? this.shadowColor,
         headerBackground: headerBackground ?? this.headerBackground,
         mastheadBackground: mastheadBackground ?? this.mastheadBackground,
         serviceCardIcon: serviceCardIcon ?? this.serviceCardIcon,
@@ -518,6 +532,7 @@ class SldsColorTokens {
         textTertiary: Color(0xffbcbcbc),
         surfacePage: Color(0xfff7f7f7),
         surfaceCard: Color(0xffffffff),
+        surfaceRaised: Color(0xffeeeeee),
         surfaceHover: Color(0xfff5f6f8),
         surfacePrimary: Color(0xfffdfdfd),
         borderDefault: Color(0xffbcbcbc),
@@ -526,6 +541,7 @@ class SldsColorTokens {
         focusHalo: Color(0xffffe880),
         focusRingError: Color(0xfff47272),
         focusHaloError: Color(0xfff47272),
+        shadowColor: Color(0xff000000),
         headerBackground: Color(0xfff7f7f7),
         mastheadBackground: Color(0xff8d153a),
         serviceCardIcon: Color(0xff6c3df5),
@@ -602,6 +618,7 @@ class SldsColorTokens {
         textTertiary: Color(0xff676c73),
         surfacePage: Color(0xff111111),
         surfaceCard: Color(0xff212529),
+        surfaceRaised: Color(0xff2b3035),
         surfaceHover: Color(0xff212529),
         surfacePrimary: Color(0xff212529),
         borderDefault: Color(0xff3f4548),
@@ -610,6 +627,7 @@ class SldsColorTokens {
         focusHalo: Color(0xffffe880),
         focusRingError: Color(0xfff47272),
         focusHaloError: Color(0xfff47272),
+        shadowColor: Color(0xff000000),
         headerBackground: Color(0xff212529),
         mastheadBackground: Color(0xff8d153a),
         serviceCardIcon: Color(0xffa78bfa),
@@ -686,6 +704,7 @@ class SldsColorTokens {
         textTertiary: Color(0xff000000),
         surfacePage: Color(0xffffffff),
         surfaceCard: Color(0xffffffff),
+        surfaceRaised: Color(0xffe8e8e8),
         surfaceHover: Color(0xffe8e8e8),
         surfacePrimary: Color(0xffffffff),
         borderDefault: Color(0xff000000),
@@ -694,6 +713,7 @@ class SldsColorTokens {
         focusHalo: Color(0xff000000),
         focusRingError: Color(0xff000000),
         focusHaloError: Color(0xff000000),
+        shadowColor: Color(0xff000000),
         headerBackground: Color(0xffffffff),
         mastheadBackground: Color(0xff000000),
         serviceCardIcon: Color(0xff000000),

@@ -102,7 +102,7 @@ class SldsPopover extends StatelessWidget {
           borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
           boxShadow: [
             BoxShadow(
-              color: tokens.colors.textPrimary.withAlpha(31),
+              color: tokens.colors.shadowColor.withAlpha(31),
               blurRadius: tokens.dimensions.elevationBlur,
               offset: const Offset(0, 10),
               spreadRadius: tokens.dimensions.elevationSpread,

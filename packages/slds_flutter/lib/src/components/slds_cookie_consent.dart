@@ -127,7 +127,7 @@ class SldsCookieConsent extends StatelessWidget {
             borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
             boxShadow: [
               BoxShadow(
-                  color: tokens.colors.textPrimary.withAlpha(31),
+                  color: tokens.colors.shadowColor.withAlpha(31),
                   offset: Offset(0, 10),
                   blurRadius: 15,
                   spreadRadius: -3)

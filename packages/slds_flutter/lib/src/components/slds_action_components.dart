@@ -84,8 +84,21 @@ class SldsFloatingActionButton extends StatelessWidget {
             border: Border.all(
               color: disabledAppearance ? colors.disabledBackground : border,
             ),
-            boxShadow:
-                state == SldsButtonState.focus ? sldsFocusRing(tokens) : null,
+            // Figma keeps an Elevation/3 drop shadow on the FAB at all times;
+            // the focus ring stacks on top of it rather than replacing it.
+            boxShadow: [
+              if (state == SldsButtonState.focus) ...sldsFocusRing(tokens),
+              BoxShadow(
+                color: colors.shadowColor.withAlpha(
+                  tokens.dimensions.elevationAlpha,
+                ),
+                blurRadius: tokens.dimensions.cardShadowBlur,
+                offset: Offset(
+                  tokens.dimensions.space0,
+                  tokens.dimensions.cardShadowOffsetY,
+                ),
+              ),
+            ],
           ),
           child: Center(
             child: state == SldsButtonState.loading
@@ -195,9 +208,10 @@ class SldsButtonGroup extends StatelessWidget {
             ? referenceWidth.clamp(0, constraints.maxWidth).toDouble()
             : referenceWidth,
         height: 36,
+        // Figma's segmented group is square-cornered and uses the secondary
+        // button border, not the decorative grey.
         decoration: BoxDecoration(
-          border: Border.all(color: tokens.colors.borderDecorative),
-          borderRadius: BorderRadius.circular(tokens.dimensions.radiusXl),
+          border: Border.all(color: tokens.colors.buttonSecondaryBorder),
         ),
         child: Row(children: children),
       ),

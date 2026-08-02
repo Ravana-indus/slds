@@ -116,7 +116,7 @@ class _SldsToggleState extends State<SldsToggle> {
                     boxShadow: enabled
                         ? [
                             BoxShadow(
-                              color: colors.textPrimary.withAlpha(
+                              color: colors.shadowColor.withAlpha(
                                 dimensions.elevationAlpha,
                               ),
                               blurRadius: dimensions.elevationBlur,

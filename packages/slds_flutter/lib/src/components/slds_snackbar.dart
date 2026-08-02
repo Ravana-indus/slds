@@ -53,7 +53,7 @@ class SldsSnackbar extends StatelessWidget {
     final shadows = <BoxShadow>[
       if (state == SldsComponentState.focus) ...sldsFocusRing(tokens),
       BoxShadow(
-        color: tokens.colors.textPrimary.withAlpha(
+        color: tokens.colors.shadowColor.withAlpha(
           tokens.dimensions.elevationAlpha,
         ),
         blurRadius: tokens.dimensions.snackbarShadowBlur,
@@ -77,9 +77,10 @@ class SldsSnackbar extends StatelessWidget {
               vertical: tokens.dimensions.space12,
             ),
             decoration: BoxDecoration(
+              // Figma fills the snackbar with the raised grey surface.
               color: disabled
                   ? tokens.colors.disabledBackground
-                  : tokens.colors.surfaceCard,
+                  : tokens.colors.surfaceRaised,
               borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
               border: border == null ? null : Border.all(color: border),
               boxShadow: shadows,

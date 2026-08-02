@@ -68,7 +68,7 @@ class SldsPanel extends StatelessWidget {
               borderRadius: BorderRadius.circular(tokens.dimensions.radius3xl),
               boxShadow: [
                 BoxShadow(
-                  color: tokens.colors.textPrimary.withAlpha(31),
+                  color: tokens.colors.shadowColor.withAlpha(31),
                   blurRadius: 15,
                   spreadRadius: -3,
                   offset: const Offset(0, 10),

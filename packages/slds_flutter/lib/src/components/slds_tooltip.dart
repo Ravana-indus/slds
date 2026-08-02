@@ -138,7 +138,7 @@ class _SldsTooltipState extends State<SldsTooltip> {
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
-                  color: tokens.colors.textPrimary.withAlpha(26),
+                  color: tokens.colors.shadowColor.withAlpha(26),
                   blurRadius: 6,
                   spreadRadius: -1,
                   offset: const Offset(0, 4),

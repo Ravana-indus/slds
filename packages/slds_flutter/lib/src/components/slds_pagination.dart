@@ -435,7 +435,7 @@ class _PageStyle {
         return _PageStyle(
             background: c.surfaceHover,
             foreground: c.textPrimary,
-            border: c.borderDecorative);
+            border: c.buttonSecondaryBorder);
       case SldsComponentState.active:
         return _PageStyle(
             background: c.buttonPrimaryBackground,
@@ -446,7 +446,7 @@ class _PageStyle {
         return _PageStyle(
           background: selected ? c.buttonPrimaryBackground : c.surfaceCard,
           foreground: selected ? c.buttonPrimaryLabel : c.textPrimary,
-          border: selected ? c.buttonPrimaryBackground : c.borderDecorative,
+          border: selected ? c.buttonPrimaryBackground : c.buttonSecondaryBorder,
         );
     }
   }

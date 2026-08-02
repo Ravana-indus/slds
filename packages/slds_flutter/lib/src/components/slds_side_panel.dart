@@ -52,7 +52,13 @@ class SldsSidePanel extends StatelessWidget {
         child: SizedBox(
           width: width,
           child: Container(
-            color: tokens.colors.surfaceCard,
+            // Figma draws a left edge border where the panel meets the page.
+            decoration: BoxDecoration(
+              color: tokens.colors.surfaceCard,
+              border: Border(
+                left: BorderSide(color: tokens.colors.borderDefault),
+              ),
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

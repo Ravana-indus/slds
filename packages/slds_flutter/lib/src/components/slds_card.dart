@@ -68,7 +68,7 @@ class SldsCard extends StatelessWidget {
       if (state == SldsComponentState.focus) ...sldsFocusRing(tokens),
       if (elevated)
         BoxShadow(
-          color: tokens.colors.textPrimary.withAlpha(
+          color: tokens.colors.shadowColor.withAlpha(
             tokens.dimensions.elevationAlpha,
           ),
           blurRadius: tokens.dimensions.cardShadowBlur,
