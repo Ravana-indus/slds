@@ -30,6 +30,8 @@ import 'package:slds_widgetbook/use_cases/bottom_tab_bar_use_cases.dart'
     as _slds_widgetbook_use_cases_bottom_tab_bar_use_cases;
 import 'package:slds_widgetbook/use_cases/breadcrumb_use_cases.dart'
     as _slds_widgetbook_use_cases_breadcrumb_use_cases;
+import 'package:slds_widgetbook/use_cases/button_dock_use_cases.dart'
+    as _slds_widgetbook_use_cases_button_dock_use_cases;
 import 'package:slds_widgetbook/use_cases/button_use_cases.dart'
     as _slds_widgetbook_use_cases_button_use_cases;
 import 'package:slds_widgetbook/use_cases/check_button_use_cases.dart'
@@ -211,6 +213,30 @@ final directories = <_widgetbook.WidgetbookNode>[
                     .buttonInteractiveUseCase,
                 designLink:
                     'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG?node-id=213-1969',
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'Button Dock',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SldsButtonDock',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'All three slots',
+                builder: _slds_widgetbook_use_cases_button_dock_use_cases
+                    .buttonDockUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=217-10145',
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Optional slots',
+                builder: _slds_widgetbook_use_cases_button_dock_use_cases
+                    .buttonDockOptionalSlotsUseCase,
+                designLink:
+                    'https://www.figma.com/design/FicNTPKmH6HF7KZaZYRDKG/SLDS_Alpha-V0.1?node-id=217-10145',
               ),
             ],
           ),

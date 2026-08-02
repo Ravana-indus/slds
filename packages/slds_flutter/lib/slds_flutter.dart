@@ -7,6 +7,7 @@ export 'src/components/slds_breadcrumb.dart';
 export 'src/components/slds_bottom_sheet.dart';
 export 'src/components/slds_bottom_tab_bar.dart';
 export 'src/components/slds_button.dart';
+export 'src/components/slds_button_dock.dart';
 export 'src/components/slds_action_components.dart';
 export 'src/components/slds_icon_button.dart';
 export 'src/components/slds_icon_card.dart';
