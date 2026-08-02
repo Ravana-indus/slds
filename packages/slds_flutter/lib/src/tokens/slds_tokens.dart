@@ -16,6 +16,7 @@ class SldsColorTokens {
     required this.surfacePrimary,
     required this.borderDefault,
     required this.borderDecorative,
+    required this.cardBorder,
     required this.focusRing,
     required this.focusHalo,
     required this.focusRingError,
@@ -120,6 +121,10 @@ class SldsColorTokens {
 
   /// Decorative border.
   final Color borderDecorative;
+
+  /// Figma Card/Border — the card family's outline, lighter than the
+  /// decorative border used elsewhere.
+  final Color cardBorder;
 
   /// Focus ring.
   final Color focusRing;
@@ -350,6 +355,7 @@ class SldsColorTokens {
     Color? surfacePrimary,
     Color? borderDefault,
     Color? borderDecorative,
+    Color? cardBorder,
     Color? focusRing,
     Color? focusHalo,
     Color? focusRingError,
@@ -434,6 +440,7 @@ class SldsColorTokens {
         surfacePrimary: surfacePrimary ?? this.surfacePrimary,
         borderDefault: borderDefault ?? this.borderDefault,
         borderDecorative: borderDecorative ?? this.borderDecorative,
+        cardBorder: cardBorder ?? this.cardBorder,
         focusRing: focusRing ?? this.focusRing,
         focusHalo: focusHalo ?? this.focusHalo,
         focusRingError: focusRingError ?? this.focusRingError,
@@ -537,6 +544,7 @@ class SldsColorTokens {
         surfacePrimary: Color(0xfffdfdfd),
         borderDefault: Color(0xffbcbcbc),
         borderDecorative: Color(0xffdadde2),
+        cardBorder: Color(0xffdddddd),
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
         focusRingError: Color(0xfff47272),
@@ -545,7 +553,7 @@ class SldsColorTokens {
         headerBackground: Color(0xfff7f7f7),
         mastheadBackground: Color(0xff8d153a),
         serviceCardIcon: Color(0xff6c3df5),
-        summaryBoxAccent: Color(0xff00a7bd),
+        summaryBoxAccent: Color(0xff0e9db0),
         tagApproved: Color(0xff059669),
         tagNotice: Color(0xfff57c00),
         headerBorder: Color(0xffdddddd),
@@ -623,6 +631,7 @@ class SldsColorTokens {
         surfacePrimary: Color(0xff212529),
         borderDefault: Color(0xff3f4548),
         borderDecorative: Color(0xff374151),
+        cardBorder: Color(0xff3f4548),
         focusRing: Color(0xffffd740),
         focusHalo: Color(0xffffe880),
         focusRingError: Color(0xfff47272),
@@ -709,6 +718,7 @@ class SldsColorTokens {
         surfacePrimary: Color(0xffffffff),
         borderDefault: Color(0xff000000),
         borderDecorative: Color(0xff000000),
+        cardBorder: Color(0xff000000),
         focusRing: Color(0xff000000),
         focusHalo: Color(0xff000000),
         focusRingError: Color(0xff000000),

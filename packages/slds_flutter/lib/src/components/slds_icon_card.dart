@@ -47,7 +47,7 @@ class SldsIconCard extends StatelessWidget {
               : const EdgeInsets.fromLTRB(12, 12, 12, 8),
           decoration: BoxDecoration(
               color: t.colors.surfaceCard,
-              border: Border.all(color: t.colors.disabledBackground),
+              border: Border.all(color: t.colors.cardBorder),
               borderRadius: BorderRadius.circular(featured || quick ? 16 : 12)),
           child: Stack(children: [
             Column(

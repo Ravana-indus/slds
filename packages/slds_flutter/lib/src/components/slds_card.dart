@@ -137,11 +137,11 @@ class SldsCard extends StatelessWidget {
       case SldsComponentState.empty:
       case SldsComponentState.disabled:
       case SldsComponentState.loading:
-        return colors.borderDecorative;
+        return colors.cardBorder;
       case _:
         return variant == SldsCardVariant.elevated
             ? null
-            : colors.borderDecorative;
+            : colors.cardBorder;
     }
   }
 }
