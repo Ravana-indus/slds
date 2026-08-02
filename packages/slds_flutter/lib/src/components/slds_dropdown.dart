@@ -308,8 +308,13 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
         controller: _searchController,
         readOnly: readOnly,
         onChanged: readOnly ? null : (_) => _refreshOverlay(),
+        cursorColor: tokens.colors.textPrimary,
         decoration: InputDecoration(
           hintText: widget.searchPlaceholder,
+          hintStyle: tokens.typography.body1
+              .copyWith(color: tokens.colors.inputPlaceholder),
+          filled: true,
+          fillColor: tokens.colors.surfaceCard,
           prefixIcon: Icon(Icons.search,
               size: dimensions.iconSizeMedium,
               color: tokens.colors.inputIcon),
