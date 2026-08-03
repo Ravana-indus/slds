@@ -211,11 +211,14 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
             padding: EdgeInsets.symmetric(horizontal: dimensions.space8),
             decoration: BoxDecoration(
               color: _enabled ? colors.surfaceCard : colors.disabledBackground,
+              // Figma's Dropdown trigger uses a 1.6px border in both its
+              // default and disabled states (node 543:6440/543:6445),
+              // unlike Text Input's 1px default border.
               border: Border.all(
                 color: _enabled
                     ? colors.inputBorderDefault
                     : colors.inputBorderDisabled,
-                width: dimensions.emphasizedBorderWidth,
+                width: dimensions.inputDisabledBorderWidth,
               ),
               borderRadius: BorderRadius.circular(dimensions.radius2xl),
               boxShadow: _focused ? sldsFocusRing(tokens) : null,
@@ -271,11 +274,11 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
         padding: EdgeInsets.symmetric(vertical: dimensions.space8),
         decoration: BoxDecoration(
           color: tokens.colors.surfacePage,
-          border: Border.all(color: tokens.colors.borderDecorative),
+          border: Border.all(color: tokens.colors.cardBorder),
           borderRadius: BorderRadius.circular(dimensions.radius3xl),
           boxShadow: [
             BoxShadow(
-              color: tokens.colors.textPrimary
+              color: tokens.colors.shadowColor
                   .withAlpha(dimensions.elevationAlpha),
               blurRadius: dimensions.elevationBlur,
               offset: Offset(0, dimensions.elevationOffsetY),
@@ -314,7 +317,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
           hintStyle: tokens.typography.body1
               .copyWith(color: tokens.colors.inputPlaceholder),
           filled: true,
-          fillColor: tokens.colors.surfaceCard,
+          fillColor: tokens.colors.surfacePage,
           prefixIcon: Icon(Icons.search,
               size: dimensions.iconSizeMedium,
               color: tokens.colors.inputIcon),
@@ -323,7 +326,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(dimensions.radius2xl),
             borderSide: BorderSide(
-                color: tokens.colors.borderDecorative,
+                color: tokens.colors.cardBorder,
                 width: dimensions.emphasizedBorderWidth),
           ),
           focusedBorder: OutlineInputBorder(
@@ -355,7 +358,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
         borderRadius: BorderRadius.circular(dimensions.radiusXl),
         child: Container(
           width: double.infinity,
-          height: selected ? 38 : 40,
+          height: 38,
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.symmetric(horizontal: dimensions.space12),
           decoration: BoxDecoration(
