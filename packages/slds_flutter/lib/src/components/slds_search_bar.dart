@@ -159,6 +159,15 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
         focused ? colors.inputBorderFocused : colors.inputBorderDefault;
     // Figma's Search Bar uses the emphasized 1.5px border even at rest.
     final borderWidth = dimensions.emphasizedBorderWidth;
+    // Figma's mobile Search Bar (node 797:8768) is a fully rounded pill on
+    // the white input background; Web is a 12px-radius field on the grey
+    // page surface. These are genuinely distinct device layouts, not just
+    // usage context.
+    final isMobile = widget.device == SldsSearchBarDevice.mobile;
+    final fieldFill = isMobile ? colors.surfaceCard : colors.surfacePage;
+    final fieldRadius = isMobile
+        ? BorderRadius.circular(dimensions.radiusFull)
+        : BorderRadius.circular(dimensions.radius2xl);
 
     return LayoutBuilder(builder: (context, constraints) {
       final referenceWidth =
@@ -178,9 +187,9 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
                 height: dimensions.inputHeight,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: colors.surfacePage,
+                  color: fieldFill,
                   border: Border.all(color: borderColor, width: borderWidth),
-                  borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                  borderRadius: fieldRadius,
                   boxShadow: focused ? sldsFocusRing(tokens) : null,
                 ),
                 child: Row(children: [

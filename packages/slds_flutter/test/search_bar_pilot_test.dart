@@ -10,6 +10,31 @@ Widget _host(Widget child) => MaterialApp(
     );
 
 void main() {
+  testWidgets(
+      'mobile is a pill on the white surface; web is a rounded field on the '
+      'page surface',
+      (tester) async {
+    final tokens = SldsTokenSet.light();
+    for (final device in SldsSearchBarDevice.values) {
+      await tester.pumpWidget(_host(SldsSearchBar(
+        placeholder: 'Search',
+        device: device,
+      )));
+      final container = tester
+          .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
+          .first;
+      final decoration = container.decoration as BoxDecoration;
+      final radius = (decoration.borderRadius as BorderRadius).topLeft.x;
+      if (device == SldsSearchBarDevice.mobile) {
+        expect(decoration.color, tokens.colors.surfaceCard);
+        expect(radius, tokens.dimensions.radiusFull);
+      } else {
+        expect(decoration.color, tokens.colors.surfacePage);
+        expect(radius, tokens.dimensions.radius2xl);
+      }
+    }
+  });
+
   testWidgets('locks Figma device widths, field typography, and clear slot',
       (tester) async {
     const widths = {
