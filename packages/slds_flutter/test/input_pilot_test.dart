@@ -34,6 +34,38 @@ void main() {
     }
   });
 
+  testWidgets(
+      'compact size matches the Figma 32px field with caption-scale text',
+      (tester) async {
+    for (final state in SldsInputState.values) {
+      await tester.pumpWidget(_host(SldsInput(
+        label: 'Email',
+        placeholder: 'info@example.com',
+        required: true,
+        errorText: 'Error Text',
+        helperText: 'Help Text',
+        visualState: state,
+        size: SldsInputSize.compact,
+        width: 361,
+      )));
+
+      expect(tester.getSize(find.byType(AnimatedContainer)).height, 32);
+    }
+
+    // Figma keeps the label at caption-scale but the required marker at
+    // body-scale in the compact field — an intentional mismatch, not a bug.
+    await tester.pumpWidget(_host(const SldsInput(
+      label: 'Email',
+      required: true,
+      size: SldsInputSize.compact,
+      width: 361,
+    )));
+    final label = tester.widget<Text>(find.text('Email'));
+    final marker = tester.widget<Text>(find.text('*'));
+    expect(label.style?.fontSize, 12);
+    expect(marker.style?.fontSize, 16);
+  });
+
   testWidgets('uses actual focus as the default focused visual treatment',
       (tester) async {
     final focusNode = FocusNode();

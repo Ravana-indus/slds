@@ -12,6 +12,11 @@ import 'slds_state.dart';
 /// variants.
 enum SldsInputState { defaultState, focused, error, disabled }
 
+/// Figma Text Input `Size` property. [compact] is the 32px mobile-density
+/// field (`radius-lg`, caption-scale label/value/help text); [standard] is
+/// the 52px default field.
+enum SldsInputSize { standard, compact }
+
 class SldsInput extends StatefulWidget {
   /// Creates an SLDS input.
   const SldsInput({
@@ -22,6 +27,7 @@ class SldsInput extends StatefulWidget {
     this.helperText,
     this.errorText,
     this.required = false,
+    this.size = SldsInputSize.standard,
     this.visualState,
     @Deprecated('Use visualState: SldsInputState instead.') this.state,
     this.leading,
@@ -63,6 +69,10 @@ class SldsInput extends StatefulWidget {
 
   /// Whether the field is required.
   final bool required;
+
+  /// Figma `Size` property: [SldsInputSize.standard] (52px) or
+  /// [SldsInputSize.compact] (32px).
+  final SldsInputSize size;
 
   /// Figma `State` property for visual documentation and golden tests.
   final SldsInputState? visualState;
@@ -226,6 +236,12 @@ class _SldsInputState extends State<SldsInput> {
             ? dimensions.emphasizedBorderWidth
             : dimensions.controlBorderWidth;
     final horizontalPadding = widget.horizontalPadding ?? dimensions.space8;
+    final compact = widget.size == SldsInputSize.compact;
+    final fieldHeight =
+        compact ? dimensions.inputHeightCompact : dimensions.inputHeight;
+    final fieldRadius = compact ? dimensions.radiusLg : dimensions.radius2xl;
+    final valueStyle =
+        compact ? tokens.typography.caption1 : tokens.typography.body1;
     final labelColor = disabled ? colors.disabledForeground : colors.inputLabel;
     final supportText = error ? widget.errorText : widget.helperText;
     final supportColor = disabled
@@ -255,17 +271,18 @@ class _SldsInputState extends State<SldsInput> {
                 requiredColor: disabled
                     ? colors.disabledForeground
                     : colors.inputBorderError,
+                compact: compact,
               ),
               SizedBox(height: dimensions.space4),
               AnimatedContainer(
                 duration: tokens.motion.fast,
-                height: dimensions.inputHeight,
+                height: fieldHeight,
                 padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                 decoration: BoxDecoration(
                   color:
                       disabled ? colors.disabledBackground : colors.surfaceCard,
                   border: Border.all(color: borderColor, width: borderWidth),
-                  borderRadius: BorderRadius.circular(dimensions.radius2xl),
+                  borderRadius: BorderRadius.circular(fieldRadius),
                   boxShadow: focused ? sldsFocusRing(tokens) : null,
                 ),
                 child: Row(
@@ -298,7 +315,7 @@ class _SldsInputState extends State<SldsInput> {
                           autovalidateMode: widget.autovalidateMode,
                           textInputAction: widget.textInputAction,
                           obscureText: widget.obscureText,
-                          style: tokens.typography.body1.copyWith(
+                          style: valueStyle.copyWith(
                             color: disabled
                                 ? colors.disabledForeground
                                 : colors.textPrimary,
@@ -306,13 +323,14 @@ class _SldsInputState extends State<SldsInput> {
                           decoration: InputDecoration(
                             border: InputBorder.none,
                             constraints: BoxConstraints(
-                              minHeight: dimensions.tapTargetMin,
+                              minHeight:
+                                  compact ? 0 : dimensions.tapTargetMin,
                             ),
                             contentPadding: EdgeInsets.symmetric(
                               vertical: dimensions.space8,
                             ),
                             hintText: widget.placeholder,
-                            hintStyle: tokens.typography.body1.copyWith(
+                            hintStyle: valueStyle.copyWith(
                               color: colors.inputPlaceholder,
                             ),
                             counterText: '',
@@ -410,6 +428,7 @@ class _SldsFieldLabel extends StatelessWidget {
     required this.required,
     required this.color,
     required this.requiredColor,
+    this.compact = false,
   });
 
   final String label;
@@ -417,9 +436,17 @@ class _SldsFieldLabel extends StatelessWidget {
   final Color color;
   final Color requiredColor;
 
+  /// Figma's compact Text Input keeps a caption-scale label but a body-scale
+  /// required marker — an intentional size mismatch in the source, not an
+  /// authoring slip, so it is reproduced here.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.slds;
+    final labelStyle =
+        compact ? tokens.typography.caption1 : tokens.typography.fieldLabel;
+    final requiredStyle = tokens.typography.fieldLabel;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -427,13 +454,13 @@ class _SldsFieldLabel extends StatelessWidget {
           child: Text(
             label,
             locale: Localizations.maybeLocaleOf(context),
-            style: tokens.typography.fieldLabel.copyWith(color: color),
+            style: labelStyle.copyWith(color: color),
           ),
         ),
         if (required)
           Text(
             '*',
-            style: tokens.typography.fieldLabel.copyWith(color: requiredColor),
+            style: requiredStyle.copyWith(color: requiredColor),
           ),
       ],
     );

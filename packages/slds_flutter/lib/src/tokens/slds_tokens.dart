@@ -854,6 +854,9 @@ class SldsDimensionTokens {
   /// Medium radius.
   double get radiusMd => _value('radiusMd', 4);
 
+  /// Large radius. Figma's compact Text Input field radius.
+  double get radiusLg => _value('radiusLg', 6);
+
   /// XL radius.
   double get radiusXl => _value('radiusXl', 8);
 
@@ -886,6 +889,9 @@ class SldsDimensionTokens {
 
   /// Figma input height.
   double get inputHeight => _value('inputHeight', 52);
+
+  /// Figma compact Text Input field height (mobile-density fields).
+  double get inputHeightCompact => _value('inputHeightCompact', 32);
 
   /// Figma text area content height.
   double get textAreaHeight => _value('textAreaHeight', 128);

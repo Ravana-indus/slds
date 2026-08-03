@@ -41,6 +41,11 @@ Widget inputInteractiveUseCase(BuildContext context) {
   final showInfoButton = knobs.boolean(label: 'Show info button');
   final required = knobs.boolean(label: 'Required');
   final helper = knobs.boolean(label: 'Show helper text');
+  final size = knobs.object.dropdown(
+    label: 'Size',
+    options: SldsInputSize.values,
+    labelBuilder: (value) => value.name,
+  );
   return Center(
     child: SldsInput(
       label: label.value,
@@ -48,6 +53,7 @@ Widget inputInteractiveUseCase(BuildContext context) {
       helperText: helper ? 'Help Text' : null,
       errorText: 'Error Text',
       required: required,
+      size: size,
       visualState: state,
       leading: leading
           ? Semantics(label: 'Account', child: const Icon(Icons.star_border))
@@ -80,6 +86,36 @@ Widget inputFigmaMatrixUseCase(BuildContext context) => Center(
           errorText: 'Error Text',
           required: true,
           visualState: state,
+          width: 361,
+          leading: const ExcludeSemantics(child: Icon(Icons.star_border)),
+          trailing: const ExcludeSemantics(child: Icon(Icons.star_border)),
+          showInfoButton: true,
+          onInfoPressed: () {},
+        ),
+    ],
+  ),
+);
+
+@widgetbook.UseCase(
+  name: 'Compact size (mobile density)',
+  type: SldsInput,
+  path: '[Input]/Text Input',
+  designLink: _figmaTextInput,
+)
+Widget inputCompactMatrixUseCase(BuildContext context) => Center(
+  child: Wrap(
+    spacing: 32,
+    runSpacing: 24,
+    children: [
+      for (final state in SldsInputState.values)
+        SldsInput(
+          label: 'Email',
+          placeholder: 'info@example.com',
+          helperText: 'Help Text',
+          errorText: 'Error Text',
+          required: true,
+          visualState: state,
+          size: SldsInputSize.compact,
           width: 361,
           leading: const ExcludeSemantics(child: Icon(Icons.star_border)),
           trailing: const ExcludeSemantics(child: Icon(Icons.star_border)),
