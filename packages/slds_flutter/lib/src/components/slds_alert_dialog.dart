@@ -37,70 +37,83 @@ class SldsAlertDialog extends StatelessWidget {
       container: true,
       child: Align(
         alignment: Alignment.topLeft,
-        child: SizedBox(
-          width: 300,
-          height: 152,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: tokens.colors.surfaceCard,
-              borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
-              boxShadow: [
-                BoxShadow(
-                  color: tokens.colors.shadowColor.withAlpha(
-                    tokens.dimensions.elevationAlpha,
-                  ),
-                  blurRadius: tokens.dimensions.elevationBlur,
-                  offset: Offset(0, tokens.dimensions.elevationOffsetY),
-                  spreadRadius: tokens.dimensions.elevationSpread,
-                ),
-              ],
+        child: LayoutBuilder(builder: (context, constraints) {
+          // The Figma dialog is 300x152, but the parent is always the final
+          // bound so the dialog never overflows a narrow phone, and its height
+          // is a minimum so localized copy can grow it.
+          const referenceWidth = 300.0;
+          final width = constraints.hasBoundedWidth
+              ? referenceWidth.clamp(0.0, constraints.maxWidth).toDouble()
+              : referenceWidth;
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: width,
+              minWidth: width,
+              minHeight: MediaQuery.textScalerOf(context).scale(152),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: tokens.typography.desktopTitle1.copyWith(
-                    color: tokens.colors.textPrimary,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: tokens.colors.surfaceCard,
+                borderRadius:
+                    BorderRadius.circular(tokens.dimensions.radius2xl),
+                boxShadow: [
+                  BoxShadow(
+                    color: tokens.colors.shadowColor.withAlpha(
+                      tokens.dimensions.elevationAlpha,
+                    ),
+                    blurRadius: tokens.dimensions.elevationBlur,
+                    offset: Offset(0, tokens.dimensions.elevationOffsetY),
+                    spreadRadius: tokens.dimensions.elevationSpread,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  message,
-                  style: tokens.typography.body2.copyWith(
-                    color: tokens.colors.textSecondary,
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: tokens.typography.desktopTitle1.copyWith(
+                      color: tokens.colors.textPrimary,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 36,
-                  width: double.infinity,
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
+                  Text(
+                    message,
+                    style: tokens.typography.body2.copyWith(
+                      color: tokens.colors.textSecondary,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 36,
+                    width: double.infinity,
+                    child: Align(
                       alignment: Alignment.centerRight,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (cancelAction != null) cancelAction!,
-                          if (cancelAction != null) const SizedBox(width: 8),
-                          if (declineAction != null) declineAction!,
-                          if (declineAction != null) const SizedBox(width: 8),
-                          confirmAction,
-                        ],
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (cancelAction != null) cancelAction!,
+                            if (cancelAction != null) const SizedBox(width: 8),
+                            if (declineAction != null) declineAction!,
+                            if (declineAction != null) const SizedBox(width: 8),
+                            confirmAction,
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }

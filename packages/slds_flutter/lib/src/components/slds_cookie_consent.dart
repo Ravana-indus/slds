@@ -258,25 +258,35 @@ class _Action extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.slds.colors;
-    return SizedBox(
-        height: 36,
-        child: Material(
-            color: primary ? c.buttonPrimaryBackground : c.surfaceCard,
-            borderRadius:
-                BorderRadius.circular(context.slds.dimensions.radiusXl),
-            child: InkWell(
-                onTap: onPressed,
+    // A bare InkWell exposes no button role, so the action reads as plain text
+    // to a screen reader without this.
+    return Semantics(
+        button: true,
+        enabled: onPressed != null,
+        label: label,
+        onTap: onPressed,
+        // The inner Text would otherwise form its own node, leaving the button
+        // role on a separate, unlabelled one.
+        excludeSemantics: true,
+        child: SizedBox(
+            height: 36,
+            child: Material(
+                color: primary ? c.buttonPrimaryBackground : c.surfaceCard,
                 borderRadius:
                     BorderRadius.circular(context.slds.dimensions.radiusXl),
-                child: Container(
-                    alignment: Alignment.center,
-                    decoration: primary
-                        ? null
-                        : BoxDecoration(
-                            border: Border.all(color: c.borderDecorative),
-                            borderRadius: BorderRadius.circular(
-                                context.slds.dimensions.radiusXl)),
-                    child:
-                        Text(label, style: context.slds.typography.body1)))));
+                child: InkWell(
+                    onTap: onPressed,
+                    borderRadius:
+                        BorderRadius.circular(context.slds.dimensions.radiusXl),
+                    child: Container(
+                        alignment: Alignment.center,
+                        decoration: primary
+                            ? null
+                            : BoxDecoration(
+                                border: Border.all(color: c.borderDecorative),
+                                borderRadius: BorderRadius.circular(
+                                    context.slds.dimensions.radiusXl)),
+                        child: Text(label,
+                            style: context.slds.typography.body1))))));
   }
 }

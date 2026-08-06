@@ -29,35 +29,46 @@ class SldsLoadingSpinner extends StatelessWidget {
       liveRegion: true,
       child: Align(
         alignment: Alignment.topLeft,
-        child: SizedBox(
-          width: 393,
-          height: 98,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox.square(
-                  dimension: 72,
-                  child: CustomPaint(
-                    painter:
-                        _SldsLoadingMarkPainter(tokens.colors.textSecondary),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: tokens.typography.body1.copyWith(
-                    color: tokens.colors.textSecondary,
-                  ),
-                ),
-              ],
+        child: LayoutBuilder(builder: (context, constraints) {
+          // 393 is the Figma mobile reference width, not a floor: clamp to the
+          // parent so the spinner fits narrower phones.
+          const referenceWidth = 393.0;
+          final width = constraints.hasBoundedWidth
+              ? referenceWidth.clamp(0.0, constraints.maxWidth).toDouble()
+              : referenceWidth;
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: width,
+              minWidth: width,
+              minHeight: MediaQuery.textScalerOf(context).scale(98),
             ),
-          ),
-        ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox.square(
+                    dimension: 72,
+                    child: CustomPaint(
+                      painter:
+                          _SldsLoadingMarkPainter(tokens.colors.textSecondary),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: tokens.typography.body1.copyWith(
+                      color: tokens.colors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }),
       ),
     );
   }

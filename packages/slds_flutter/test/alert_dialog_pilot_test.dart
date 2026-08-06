@@ -26,11 +26,15 @@ void main() {
       ),
     ));
 
+    // 300x152 is the Figma reference, now expressed as constraints so the
+    // dialog clamps to a narrow phone and grows with the user's text size.
     final dialog = find.byWidgetPredicate(
       (widget) =>
-          widget is SizedBox && widget.width == 300 && widget.height == 152,
+          widget is ConstrainedBox && widget.constraints.minWidth == 300,
     );
-    expect(tester.getSize(dialog), const Size(300, 152));
+    final dialogSize = tester.getSize(dialog.first);
+    expect(dialogSize.width, 300);
+    expect(dialogSize.height, greaterThanOrEqualTo(152));
     final titleStyle = tester.widget<Text>(find.text('Alert Title')).style!;
     expect(titleStyle.fontSize, 18);
     expect(titleStyle.height, closeTo(28 / 18, .0001));
