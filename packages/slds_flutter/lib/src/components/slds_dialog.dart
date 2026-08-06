@@ -4,7 +4,19 @@ import '../theme/slds_theme.dart';
 import 'slds_focus.dart';
 import 'slds_state.dart';
 
-/// Figma-backed SLDS dialog body.
+/// Figma Dialog (`533:3910`, 300x178) — the plain two-action dialog.
+///
+/// This is one of three separate dialog components in the design source, kept
+/// separate here because Figma defines them as distinct component sets with
+/// different geometry and different property axes:
+///
+/// * [SldsDialog] — 300x178, title, message, up to two actions.
+/// * `SldsAlertDialog` — 300x152 (`430:4660`), adds a decline action for
+///   three-way choices.
+/// * `SldsConfirmationDialog` — 462x192 (`1165:1272`), the wider desktop
+///   confirmation with a required confirm action.
+///
+/// Use [showSldsDialog] to present any of them as a modal route.
 class SldsDialog extends StatelessWidget {
   /// Creates an SLDS dialog.
   const SldsDialog({

@@ -3,6 +3,11 @@ import 'package:flutter/material.dart';
 import '../theme/slds_theme.dart';
 
 /// The layouts supplied by the Figma Flyout component set `1017:32937`.
+///
+/// The desktop Flyout and `SldsFlyoutMobile` are separate Figma component
+/// sets with different variant axes — desktop offers double, single and basic
+/// layouts, mobile offers default, expanded and basic — so they are not two
+/// sizes of one component and are not merged behind a device flag.
 enum SldsFlyoutType { defaultState, double, single, basic }
 
 /// A caller-owned destination inside a Flyout section.

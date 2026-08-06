@@ -24,6 +24,8 @@ class _DatePickerDemoState extends State<_DatePickerDemo> {
 
   @override
   Widget build(BuildContext context) => SldsDatePicker(
+    cancelLabel: 'Cancel',
+    applyLabel: 'Apply',
     displayedMonth: _month,
     selectedDate: _selected,
     onDisplayedMonthChanged: (value) => setState(() => _month = value),

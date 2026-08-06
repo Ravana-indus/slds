@@ -12,6 +12,8 @@ void main() {
         data: SldsTokenSet.light(),
         child: Scaffold(
             body: SldsTimePicker(
+          cancelLabel: 'Cancel',
+          applyLabel: 'Apply',
           title: 'Set your time',
           value: const TimeOfDay(hour: 0, minute: 0),
           onChanged: onChanged ?? (_) {},

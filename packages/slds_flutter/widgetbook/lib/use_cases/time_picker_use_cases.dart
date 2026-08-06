@@ -22,6 +22,8 @@ class _TimePickerDemoState extends State<_TimePickerDemo> {
   SldsTimePickerField _field = SldsTimePickerField.hour;
   @override
   Widget build(BuildContext context) => SldsTimePicker(
+    cancelLabel: 'Cancel',
+    applyLabel: 'Apply',
     title: 'Set your time',
     value: _value,
     onChanged: (value) => setState(() => _value = value),

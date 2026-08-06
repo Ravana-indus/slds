@@ -18,6 +18,8 @@ void main() {
     await tester.binding.setSurfaceSize(dateSize);
     await tester.pumpWidget(_app(
         SldsDatePicker(
+          cancelLabel: 'Cancel',
+          applyLabel: 'Apply',
           displayedMonth: DateTime(2026, 1),
           selectedDate: DateTime(2026, 1, 18),
           onDisplayedMonthChanged: (_) {},
@@ -35,6 +37,8 @@ void main() {
     await tester.binding.setSurfaceSize(rangeSize);
     await tester.pumpWidget(_app(
         SldsDateRangePicker(
+          cancelLabel: 'Cancel',
+          applyLabel: 'Apply',
           displayedMonth: DateTime(2026, 1),
           range: SldsDateRange(DateTime(2026, 1, 13), DateTime(2026, 1, 18)),
           onDisplayedMonthChanged: (_) {},
@@ -82,6 +86,8 @@ void main() {
     await tester.binding.setSurfaceSize(size);
     await tester.pumpWidget(_app(
       SldsTimePicker(
+        cancelLabel: 'Cancel',
+        applyLabel: 'Apply',
         title: 'Set Your Time',
         value: const TimeOfDay(hour: 7, minute: 0),
         onChanged: (_) {},

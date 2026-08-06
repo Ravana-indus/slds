@@ -22,8 +22,8 @@ class SldsDatePicker extends StatelessWidget {
     this.selectedDate,
     this.firstDate,
     this.lastDate,
-    this.cancelLabel = 'Cancel',
-    this.applyLabel = 'Apply',
+    required this.cancelLabel,
+    required this.applyLabel,
     this.onCancel,
     this.onApply,
     this.width,
@@ -47,7 +47,12 @@ class SldsDatePicker extends StatelessWidget {
   /// Inclusive latest selectable date.
   final DateTime? lastDate;
 
+
+  /// Localized cancel label. Required so the picker never ships an
+  /// English default into a Sinhala or Tamil screen.
   final String cancelLabel;
+
+  /// Localized apply label.
   final String applyLabel;
   final VoidCallback? onCancel;
   final VoidCallback? onApply;

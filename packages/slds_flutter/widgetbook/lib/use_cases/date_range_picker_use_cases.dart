@@ -24,6 +24,8 @@ class _DateRangeDemoState extends State<_DateRangeDemo> {
   DateTime _month = DateTime(2026, 1);
   @override
   Widget build(BuildContext context) => SldsDateRangePicker(
+    cancelLabel: 'Cancel',
+    applyLabel: 'Apply',
     displayedMonth: _month,
     onDisplayedMonthChanged: (value) => setState(() => _month = value),
     onRangeChanged: (value) => setState(() => _range = value),

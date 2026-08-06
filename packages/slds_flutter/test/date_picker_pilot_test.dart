@@ -9,6 +9,8 @@ void main() {
           body: SldsTheme(
             data: SldsTokenSet.light(),
             child: SldsDatePicker(
+              cancelLabel: 'Cancel',
+              applyLabel: 'Apply',
               displayedMonth: DateTime(2026, 1),
               selectedDate: DateTime(2026, 1, 3),
               firstDate: DateTime(2026, 1, 2),

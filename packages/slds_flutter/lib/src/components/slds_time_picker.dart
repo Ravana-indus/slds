@@ -26,8 +26,8 @@ class SldsTimePicker extends StatelessWidget {
     required this.hourSemanticLabelBuilder,
     required this.minuteSemanticLabelBuilder,
     this.titleLeading,
-    this.cancelLabel = 'Cancel',
-    this.applyLabel = 'Apply',
+    required this.cancelLabel,
+    required this.applyLabel,
     this.onCancel,
     this.onApply,
     this.width,
@@ -63,7 +63,12 @@ class SldsTimePicker extends StatelessWidget {
   /// Optional Figma-backed leading clock icon supplied by the application.
   final Widget? titleLeading;
 
+
+  /// Localized cancel label. Required so the picker never ships an
+  /// English default into a Sinhala or Tamil screen.
   final String cancelLabel;
+
+  /// Localized apply label.
   final String applyLabel;
   final VoidCallback? onCancel;
   final VoidCallback? onApply;

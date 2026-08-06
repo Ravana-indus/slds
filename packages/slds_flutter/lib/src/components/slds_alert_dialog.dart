@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
 
-/// Figma Alert Dialog composition with caller-owned actions.
+/// Figma Alert Dialog (`430:4660`, 300x152) — a blocking choice with an
+/// optional decline path.
+///
+/// Distinct from [SldsDialog] and `SldsConfirmationDialog` in the design
+/// source; see [SldsDialog] for when to reach for each.
 class SldsAlertDialog extends StatelessWidget {
   /// Creates an alert dialog.
   const SldsAlertDialog({

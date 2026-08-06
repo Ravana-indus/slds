@@ -1,3 +1,15 @@
+/// The complete SLDS surface: every component, for every platform.
+///
+/// Prefer one of the narrower entry points, which is what most applications
+/// actually want:
+///
+/// * `package:slds_flutter/mobile.dart` — the mobile component set
+/// * `package:slds_flutter/web.dart` — web and dashboard components
+/// * `package:slds_flutter/sections.dart` — page-level sections
+///
+/// This entry point still exports everything and keeps working, so existing
+/// imports do not break; it simply pulls in components a given application
+/// has no use for.
 library slds_flutter;
 
 export 'src/components/slds_badge.dart';
@@ -33,6 +45,7 @@ export 'src/components/slds_filter_dropdown.dart';
 export 'src/components/slds_filter_side_bar.dart';
 export 'src/components/slds_filter_top_bar.dart';
 export 'src/components/slds_feedback_widget.dart';
+export 'src/components/slds_focus.dart';
 export 'src/components/slds_footer.dart';
 export 'src/components/slds_flyout.dart';
 export 'src/components/slds_flyout_mobile.dart';

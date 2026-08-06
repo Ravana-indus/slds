@@ -10,6 +10,8 @@ void main() {
               data: SldsTokenSet.light(),
               child: Scaffold(
                   body: SldsDateRangePicker(
+                cancelLabel: 'Cancel',
+                applyLabel: 'Apply',
                 displayedMonth: DateTime(2026, 1),
                 onDisplayedMonthChanged: (_) {},
                 onRangeChanged: onChanged ?? (_) {},

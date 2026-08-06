@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../theme/slds_theme.dart';
 
-/// Figma Confirmation Dialog composition with caller-owned actions.
+/// Figma Confirmation Dialog (`1165:1272`, 462x192) — the wider confirmation
+/// used on desktop surfaces.
+///
+/// Distinct from [SldsDialog] and `SldsAlertDialog` in the design source; see
+/// [SldsDialog] for when to reach for each.
 class SldsConfirmationDialog extends StatelessWidget {
   /// Creates a confirmation dialog.
   const SldsConfirmationDialog({
