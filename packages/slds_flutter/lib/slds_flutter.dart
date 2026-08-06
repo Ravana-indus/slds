@@ -88,6 +88,7 @@ export 'src/components/slds_tooltip.dart';
 export 'src/components/slds_toggle.dart';
 export 'src/components/slds_upload.dart';
 export 'src/components/slds_warning_text.dart';
+export 'src/overlays/slds_overlays.dart';
 export 'src/theme/slds_theme.dart';
 export 'src/theme/slds_theme_extension.dart';
 export 'src/tokens/slds_tokens.dart';

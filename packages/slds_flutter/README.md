@@ -82,6 +82,38 @@ SldsTheme(data: brand, child: child)
 
 Dimensions are overridden by name: `SldsDimensionTokens(overrides: {'inputHeight': 48})`.
 
+## Presenting overlays
+
+Overlay components are presentational: they render a dialog or sheet body and
+report callbacks. The route, barrier, safe area, and dismissal live in helpers
+so applications do not each rebuild that plumbing.
+
+```dart
+final confirmed = await showSldsDialog<bool>(
+  context: context,
+  builder: (dialogContext) => SldsConfirmationDialog(
+    title: 'Discard changes?',
+    description: 'Your edits will be lost.',
+    confirmAction: SldsButton.label(
+      label: 'Discard',
+      onPressed: () => Navigator.of(dialogContext).pop(true),
+    ),
+  ),
+);
+```
+
+`showSldsBottomSheet` behaves the same way and is scroll-controlled, so a tall
+body scrolls and the sheet lifts above the keyboard.
+
+`showSldsSnackbar` presents a floating snackbar through an overlay entry rather
+than `ScaffoldMessenger`, which keeps the Figma geometry and works without a
+`Scaffold`. It auto-dismisses after 4 seconds by default; pass `duration: null`
+for one that stays until you call `dismiss()` on the returned controller.
+
+Each helper re-provides the calling context's tokens inside the route, so an
+overlay keeps your branding even when `SldsTheme` is mounted below the
+`Navigator`.
+
 ## Widgetbook
 
 [Widgetbook](https://widgetbook.io) is the visual catalog for every component in this package, organized by category (Actions, Forms & Inputs, Navigation, Feedback & Status, Display & Data, Overlays) with light/dark/high-contrast/reduced-motion theme switching built in.
