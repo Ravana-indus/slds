@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         working-directory: packages/slds_flutter
         run: flutter pub get
+      - name: Verify tokens match their JSON source
+        working-directory: packages/slds_flutter
+        run: dart run tool/generate_tokens.dart --check
       - name: Analyze
         working-directory: packages/slds_flutter
         run: flutter analyze

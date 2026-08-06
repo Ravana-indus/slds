@@ -30,311 +30,1449 @@
       "navigationDrawer": "inferred from navigation and list primitives"
     }
   },
-  "modes": {
-    "light": {
-      "colors": {
-        "textPrimary": "#111111",
-        "textSecondary": "#676c73",
-        "textTertiary": "#b8bdc4",
-        "surfacePage": "#fafafb",
-        "surfaceCard": "#ffffff",
-        "surfaceHover": "#f5f6f8",
-        "surfacePrimary": "#fdfdfd",
-        "borderDefault": "#8e949e",
-        "borderDecorative": "#dadde2",
-        "focusRing": "#ffd740",
-        "focusHalo": "#ffe880",
-        "buttonPrimaryBackground": "#ffc700",
-        "buttonPrimaryLabel": "#111111",
-        "buttonPrimaryHover": "#e0ae00",
-        "buttonPrimaryPressed": "#e0ae00",
-        "buttonSecondaryBackground": "#ffffff",
-        "buttonSecondaryLabel": "#111111",
-        "buttonSecondaryBorder": "#dadde2",
-        "buttonSecondaryHover": "#f5f6f8",
-        "buttonSecondaryPressed": "#f5f6f8",
-        "buttonGhostLabel": "#111111",
-        "buttonGhostHover": "#f5f6f8",
-        "buttonGhostPressed": "#f5f6f8",
-        "buttonDestructiveBackground": "#d32f2f",
-        "buttonDestructiveLabel": "#ffffff",
-        "buttonDestructiveHover": "#b91c1c",
-        "buttonDestructivePressed": "#b91c1c",
-        "disabledBackground": "#eceef1",
-        "disabledForeground": "#b8bdc4",
-        "inputLabel": "#111111",
-        "inputPlaceholder": "#b8bdc4",
-        "inputHelper": "#676c73",
-        "inputBorderDefault": "#8e949e",
-        "inputBorderFocused": "#ffc700",
-        "inputBorderError": "#d32f2f",
-        "inputBorderDisabled": "#eceef1",
-        "error": "#d32f2f",
-        "success": "#1faa63",
-        "warning": "#b38a00",
-        "info": "#0d6b7b",
-        "badgeSuccessText": "#1faa63",
-        "badgeSuccessBackground": "#e0f2ec",
-        "badgePendingText": "#b38a00",
-        "badgePendingBackground": "#fff8d6",
-        "badgeErrorText": "#d32f2f",
-        "badgeErrorBackground": "#fdecea",
-        "badgeInfoText": "#0d6b7b",
-        "badgeInfoBackground": "#f5f6f8",
-        "badgeNeutralText": "#676c73",
-        "badgeNeutralBackground": "#f5f6f8",
-        "badgeSubmittedText": "#0e9db0",
-        "badgeSubmittedBackground": "#d0f0f5",
-        "badgeInReviewText": "#1a56d6",
-        "badgeInReviewBackground": "#e3edff",
-        "badgeApprovedText": "#059669",
-        "badgeApprovedBackground": "#e0f2ec",
-        "badgeEscalatedText": "#f57c00",
-        "badgeEscalatedBackground": "#fef0e3",
-        "badgeOnHoldText": "#6747c7",
-        "badgeOnHoldBackground": "#ede9ff",
-        "tooltipBackground": "#111111",
-        "tooltipText": "#ffffff"
-      }
+  "colors": {
+    "textPrimary": {
+      "doc": [
+        "Primary text."
+      ],
+      "light": "#222222",
+      "dark": "#ffffff",
+      "highContrast": "#000000"
     },
-    "dark": {
-      "colors": {
-        "textPrimary": "#ffffff",
-        "textSecondary": "#b8bdc4",
-        "textTertiary": "#676c73",
-        "surfacePage": "#111111",
-        "surfaceCard": "#212529",
-        "surfaceHover": "#212529",
-        "surfacePrimary": "#212529",
-        "borderDefault": "#3f4548",
-        "borderDecorative": "#374151",
-        "focusRing": "#ffd740",
-        "focusHalo": "#ffe880",
-        "buttonPrimaryBackground": "#ffc700",
-        "buttonPrimaryLabel": "#111111",
-        "buttonPrimaryHover": "#ffd740",
-        "buttonPrimaryPressed": "#ffd740",
-        "buttonSecondaryBackground": "#212529",
-        "buttonSecondaryLabel": "#ffffff",
-        "buttonSecondaryBorder": "#374151",
-        "buttonSecondaryHover": "#212529",
-        "buttonSecondaryPressed": "#1f2937",
-        "buttonGhostLabel": "#ffffff",
-        "buttonGhostHover": "#212529",
-        "buttonGhostPressed": "#1f2937",
-        "buttonDestructiveBackground": "#d32f2f",
-        "buttonDestructiveLabel": "#ffffff",
-        "buttonDestructiveHover": "#b91c1c",
-        "buttonDestructivePressed": "#b91c1c",
-        "disabledBackground": "#212529",
-        "disabledForeground": "#676c73",
-        "inputLabel": "#ffffff",
-        "inputPlaceholder": "#676c73",
-        "inputHelper": "#b8bdc4",
-        "inputBorderDefault": "#3f4548",
-        "inputBorderFocused": "#ffc700",
-        "inputBorderError": "#f47272",
-        "inputBorderDisabled": "#3f4548",
-        "error": "#f47272",
-        "success": "#5dc896",
-        "warning": "#ffe880",
-        "info": "#7dd8e8",
-        "badgeSuccessText": "#5dc896",
-        "badgeSuccessBackground": "#062b1a",
-        "badgePendingText": "#ffe880",
-        "badgePendingBackground": "#2e2200",
-        "badgeErrorText": "#f47272",
-        "badgeErrorBackground": "#330d0d",
-        "badgeInfoText": "#7dd8e8",
-        "badgeInfoBackground": "#061f24",
-        "badgeNeutralText": "#b8bdc4",
-        "badgeNeutralBackground": "#212529",
-        "badgeSubmittedText": "#67d2e1",
-        "badgeSubmittedBackground": "#0a1733",
-        "badgeInReviewText": "#93c5fd",
-        "badgeInReviewBackground": "#0a1733",
-        "badgeApprovedText": "#34d399",
-        "badgeApprovedBackground": "#064e3b",
-        "badgeEscalatedText": "#fb923c",
-        "badgeEscalatedBackground": "#2e1800",
-        "badgeOnHoldText": "#a78bfa",
-        "badgeOnHoldBackground": "#1a0f38",
-        "tooltipBackground": "#ffffff",
-        "tooltipText": "#111111"
-      }
+    "textSecondary": {
+      "doc": [
+        "Secondary text."
+      ],
+      "light": "#676c73",
+      "dark": "#b8bdc4",
+      "highContrast": "#000000"
     },
-    "highContrast": {
-      "colors": {
-        "textPrimary": "#000000",
-        "textSecondary": "#000000",
-        "textTertiary": "#000000",
-        "surfacePage": "#ffffff",
-        "surfaceCard": "#ffffff",
-        "surfaceHover": "#e8e8e8",
-        "surfacePrimary": "#ffffff",
-        "borderDefault": "#000000",
-        "borderDecorative": "#000000",
-        "focusRing": "#000000",
-        "focusHalo": "#000000",
-        "buttonPrimaryBackground": "#ffc700",
-        "buttonPrimaryLabel": "#000000",
-        "buttonPrimaryHover": "#e0ae00",
-        "buttonPrimaryPressed": "#b38a00",
-        "buttonSecondaryBackground": "#ffffff",
-        "buttonSecondaryLabel": "#000000",
-        "buttonSecondaryBorder": "#000000",
-        "buttonSecondaryHover": "#e8e8e8",
-        "buttonSecondaryPressed": "#d0d0d0",
-        "buttonGhostLabel": "#000000",
-        "buttonGhostHover": "#e8e8e8",
-        "buttonGhostPressed": "#d0d0d0",
-        "buttonDestructiveBackground": "#b91c1c",
-        "buttonDestructiveLabel": "#ffffff",
-        "buttonDestructiveHover": "#991b1b",
-        "buttonDestructivePressed": "#7f1d1d",
-        "disabledBackground": "#f0f0f0",
-        "disabledForeground": "#595959",
-        "inputLabel": "#000000",
-        "inputPlaceholder": "#595959",
-        "inputHelper": "#000000",
-        "inputBorderDefault": "#000000",
-        "inputBorderFocused": "#000000",
-        "inputBorderError": "#000000",
-        "inputBorderDisabled": "#595959",
-        "error": "#b91c1c",
-        "success": "#065f46",
-        "warning": "#503d00",
-        "info": "#0f4855",
-        "badgeSuccessText": "#065f46",
-        "badgeSuccessBackground": "#ffffff",
-        "badgePendingText": "#503d00",
-        "badgePendingBackground": "#ffffff",
-        "badgeErrorText": "#b91c1c",
-        "badgeErrorBackground": "#ffffff",
-        "badgeInfoText": "#0f4855",
-        "badgeInfoBackground": "#ffffff",
-        "badgeNeutralText": "#000000",
-        "badgeNeutralBackground": "#ffffff",
-        "badgeSubmittedText": "#0f4855",
-        "badgeSubmittedBackground": "#ffffff",
-        "badgeInReviewText": "#1e3a8a",
-        "badgeInReviewBackground": "#ffffff",
-        "badgeApprovedText": "#065f46",
-        "badgeApprovedBackground": "#ffffff",
-        "badgeEscalatedText": "#7c2d12",
-        "badgeEscalatedBackground": "#ffffff",
-        "badgeOnHoldText": "#4c1d95",
-        "badgeOnHoldBackground": "#ffffff",
-        "tooltipBackground": "#000000",
-        "tooltipText": "#ffffff"
-      }
+    "textTertiary": {
+      "doc": [
+        "Tertiary text."
+      ],
+      "light": "#bcbcbc",
+      "dark": "#676c73",
+      "highContrast": "#000000"
+    },
+    "surfacePage": {
+      "doc": [
+        "Root page surface."
+      ],
+      "light": "#f7f7f7",
+      "dark": "#111111",
+      "highContrast": "#ffffff"
+    },
+    "surfaceCard": {
+      "doc": [
+        "Card and overlay surface."
+      ],
+      "light": "#ffffff",
+      "dark": "#212529",
+      "highContrast": "#ffffff"
+    },
+    "surfaceRaised": {
+      "doc": [
+        "Raised grey surface for elevated blocks (snackbar, back-to-top, dropdown",
+        "hover). Figma calls this out as distinct from the white card surface."
+      ],
+      "light": "#eeeeee",
+      "dark": "#2b3035",
+      "highContrast": "#e8e8e8"
+    },
+    "surfaceHover": {
+      "doc": [
+        "Hover surface."
+      ],
+      "light": "#f5f6f8",
+      "dark": "#212529",
+      "highContrast": "#e8e8e8"
+    },
+    "surfacePrimary": {
+      "doc": [
+        "Control fill surface."
+      ],
+      "light": "#fdfdfd",
+      "dark": "#212529",
+      "highContrast": "#ffffff"
+    },
+    "borderDefault": {
+      "doc": [
+        "Default border."
+      ],
+      "light": "#bcbcbc",
+      "dark": "#3f4548",
+      "highContrast": "#000000"
+    },
+    "borderDecorative": {
+      "doc": [
+        "Decorative border."
+      ],
+      "light": "#dadde2",
+      "dark": "#374151",
+      "highContrast": "#000000"
+    },
+    "cardBorder": {
+      "doc": [
+        "Figma Card/Border — the card family's outline, lighter than the",
+        "decorative border used elsewhere."
+      ],
+      "light": "#dddddd",
+      "dark": "#3f4548",
+      "highContrast": "#000000"
+    },
+    "focusRing": {
+      "doc": [
+        "Focus ring."
+      ],
+      "light": "#ffd740",
+      "dark": "#ffd740",
+      "highContrast": "#000000"
+    },
+    "focusHalo": {
+      "doc": [
+        "Focus halo."
+      ],
+      "light": "#ffe880",
+      "dark": "#ffe880",
+      "highContrast": "#000000"
+    },
+    "focusRingError": {
+      "doc": [
+        "Figma Focus/Error ring — destructive Button/Icon Button focus outline."
+      ],
+      "light": "#f47272",
+      "dark": "#f47272",
+      "highContrast": "#000000"
+    },
+    "focusHaloError": {
+      "doc": [
+        "Figma Focus/Error halo — destructive Button/Icon Button focus glow."
+      ],
+      "light": "#f47272",
+      "dark": "#f47272",
+      "highContrast": "#000000"
+    },
+    "shadowColor": {
+      "doc": [
+        "Base colour for elevation shadows. Figma uses pure black at the",
+        "elevation alpha rather than tinting from the text colour."
+      ],
+      "light": "#000000",
+      "dark": "#000000",
+      "highContrast": "#000000"
+    },
+    "headerBackground": {
+      "doc": [
+        "Top navigation surface."
+      ],
+      "light": "#f7f7f7",
+      "dark": "#212529",
+      "highContrast": "#ffffff"
+    },
+    "mastheadBackground": {
+      "doc": [
+        "Government masthead surface."
+      ],
+      "light": "#8d153a",
+      "dark": "#8d153a",
+      "highContrast": "#000000"
+    },
+    "serviceCardIcon": {
+      "doc": [
+        "Leading icon colour for a Service Card."
+      ],
+      "light": "#6c3df5",
+      "dark": "#a78bfa",
+      "highContrast": "#000000"
+    },
+    "summaryBoxAccent": {
+      "doc": [
+        "Summary Box outline, icon, and title colour."
+      ],
+      "light": "#0e9db0",
+      "dark": "#7dd8e8",
+      "highContrast": "#000000"
+    },
+    "tagApproved": {
+      "doc": [
+        "Approved Tag fill from Figma."
+      ],
+      "light": "#059669",
+      "dark": "#5dc896",
+      "highContrast": "#000000"
+    },
+    "tagNotice": {
+      "doc": [
+        "Notice Tag fill from Figma."
+      ],
+      "light": "#f57c00",
+      "dark": "#ffe880",
+      "highContrast": "#000000"
+    },
+    "headerBorder": {
+      "doc": [
+        "Top navigation divider."
+      ],
+      "light": "#dddddd",
+      "dark": "#3f4548",
+      "highContrast": "#000000"
+    },
+    "headerProgressTrack": {
+      "doc": [
+        "Incomplete top navigation progress segment."
+      ],
+      "light": "#ffffff",
+      "dark": "#111111",
+      "highContrast": "#ffffff"
+    },
+    "buttonPrimaryBackground": {
+      "doc": [
+        "Primary button background."
+      ],
+      "light": "#ffc700",
+      "dark": "#ffc700",
+      "highContrast": "#ffc700"
+    },
+    "buttonPrimaryLabel": {
+      "doc": [
+        "Primary button label."
+      ],
+      "light": "#222222",
+      "dark": "#111111",
+      "highContrast": "#000000"
+    },
+    "buttonPrimaryHover": {
+      "doc": [
+        "Primary button hover background."
+      ],
+      "light": "#e0ae00",
+      "dark": "#ffd740",
+      "highContrast": "#e0ae00"
+    },
+    "buttonPrimaryPressed": {
+      "doc": [
+        "Primary button pressed background."
+      ],
+      "light": "#e0ae00",
+      "dark": "#ffd740",
+      "highContrast": "#b38a00"
+    },
+    "buttonSecondaryBackground": {
+      "doc": [
+        "Secondary button background."
+      ],
+      "light": "#ffffff",
+      "dark": "#212529",
+      "highContrast": "#ffffff"
+    },
+    "buttonSecondaryLabel": {
+      "doc": [
+        "Secondary button label."
+      ],
+      "light": "#222222",
+      "dark": "#ffffff",
+      "highContrast": "#000000"
+    },
+    "buttonSecondaryBorder": {
+      "doc": [
+        "Secondary button border."
+      ],
+      "light": "#cdcdcd",
+      "dark": "#374151",
+      "highContrast": "#000000"
+    },
+    "buttonSecondaryHover": {
+      "doc": [
+        "Secondary button hover background."
+      ],
+      "light": "#eeeeee",
+      "dark": "#212529",
+      "highContrast": "#e8e8e8"
+    },
+    "buttonSecondaryPressed": {
+      "doc": [
+        "Secondary button pressed background."
+      ],
+      "light": "#ffffff",
+      "dark": "#1f2937",
+      "highContrast": "#d0d0d0"
+    },
+    "buttonGhostLabel": {
+      "doc": [
+        "Ghost button label."
+      ],
+      "light": "#222222",
+      "dark": "#ffffff",
+      "highContrast": "#000000"
+    },
+    "buttonGhostHover": {
+      "doc": [
+        "Ghost button hover background."
+      ],
+      "light": "#eeeeee",
+      "dark": "#212529",
+      "highContrast": "#e8e8e8"
+    },
+    "buttonGhostPressed": {
+      "doc": [
+        "Ghost button pressed background."
+      ],
+      "light": "#ffffff",
+      "dark": "#1f2937",
+      "highContrast": "#d0d0d0"
+    },
+    "buttonDestructiveBackground": {
+      "doc": [
+        "Destructive button background."
+      ],
+      "light": "#d32f2f",
+      "dark": "#d32f2f",
+      "highContrast": "#b91c1c"
+    },
+    "buttonDestructiveLabel": {
+      "doc": [
+        "Destructive button label."
+      ],
+      "light": "#ffffff",
+      "dark": "#ffffff",
+      "highContrast": "#ffffff"
+    },
+    "buttonDestructiveHover": {
+      "doc": [
+        "Destructive button hover background."
+      ],
+      "light": "#b91c1c",
+      "dark": "#b91c1c",
+      "highContrast": "#991b1b"
+    },
+    "buttonDestructivePressed": {
+      "doc": [
+        "Destructive button pressed background."
+      ],
+      "light": "#b91c1c",
+      "dark": "#b91c1c",
+      "highContrast": "#7f1d1d"
+    },
+    "disabledBackground": {
+      "doc": [
+        "Disabled fill."
+      ],
+      "light": "#dddddd",
+      "dark": "#212529",
+      "highContrast": "#f0f0f0"
+    },
+    "disabledForeground": {
+      "doc": [
+        "Disabled foreground."
+      ],
+      "light": "#bcbcbc",
+      "dark": "#676c73",
+      "highContrast": "#595959"
+    },
+    "disabledBorder": {
+      "doc": [
+        "Figma Button/Disabled/Border — lighter than [disabledBackground]."
+      ],
+      "light": "#eeeeee",
+      "dark": "#2e3338",
+      "highContrast": "#595959"
+    },
+    "textStaticBlack": {
+      "doc": [
+        "Figma Text/Static Black — label colour on amber/gold fills."
+      ],
+      "light": "#000000",
+      "dark": "#000000",
+      "highContrast": "#000000"
+    },
+    "notificationBadgeBackground": {
+      "doc": [
+        "Figma Red/500 — the small notification-count badge on Bottom Tab Bar."
+      ],
+      "light": "#dc2626",
+      "dark": "#dc2626",
+      "highContrast": "#dc2626"
+    },
+    "bannerWarningTitle": {
+      "doc": [
+        "Figma Banner/Warning/Title — darker than the warning icon/border."
+      ],
+      "light": "#503d00",
+      "dark": "#ffe880",
+      "highContrast": "#503d00"
+    },
+    "badgeArchivedText": {
+      "doc": [
+        "Figma Badge/Archived/Text — lighter than the shared Neutral/Draft text."
+      ],
+      "light": "#bcbcbc",
+      "dark": "#676c73",
+      "highContrast": "#595959"
+    },
+    "listBackground": {
+      "doc": [
+        "Figma List/Background — Service Card and List Item resting fill."
+      ],
+      "light": "#f7f7f7",
+      "dark": "#111111",
+      "highContrast": "#ffffff"
+    },
+    "listBackgroundHover": {
+      "doc": [
+        "Figma List/Background/Hover."
+      ],
+      "light": "#eeeeee",
+      "dark": "#212529",
+      "highContrast": "#e8e8e8"
+    },
+    "inputLabel": {
+      "doc": [
+        "Input label."
+      ],
+      "light": "#222222",
+      "dark": "#ffffff",
+      "highContrast": "#000000"
+    },
+    "inputPlaceholder": {
+      "doc": [
+        "Input placeholder."
+      ],
+      "light": "#bcbcbc",
+      "dark": "#676c73",
+      "highContrast": "#595959"
+    },
+    "inputHelper": {
+      "doc": [
+        "Input helper text."
+      ],
+      "light": "#898989",
+      "dark": "#b8bdc4",
+      "highContrast": "#000000"
+    },
+    "inputIcon": {
+      "doc": [
+        "Input leading/trailing icon."
+      ],
+      "light": "#ababab",
+      "dark": "#b8bdc4",
+      "highContrast": "#000000"
+    },
+    "inputBorderDefault": {
+      "doc": [
+        "Input default border."
+      ],
+      "light": "#bcbcbc",
+      "dark": "#3f4548",
+      "highContrast": "#000000"
+    },
+    "inputBorderFocused": {
+      "doc": [
+        "Input focus border."
+      ],
+      "light": "#ffc700",
+      "dark": "#ffc700",
+      "highContrast": "#000000"
+    },
+    "inputBorderError": {
+      "doc": [
+        "Input error border."
+      ],
+      "light": "#d32f2f",
+      "dark": "#f47272",
+      "highContrast": "#000000"
+    },
+    "inputBorderDisabled": {
+      "doc": [
+        "Input disabled border."
+      ],
+      "light": "#eeeeee",
+      "dark": "#3f4548",
+      "highContrast": "#595959"
+    },
+    "error": {
+      "doc": [
+        "Error color."
+      ],
+      "light": "#d32f2f",
+      "dark": "#f47272",
+      "highContrast": "#b91c1c"
+    },
+    "success": {
+      "doc": [
+        "Success color."
+      ],
+      "light": "#1faa63",
+      "dark": "#5dc896",
+      "highContrast": "#065f46"
+    },
+    "warning": {
+      "doc": [
+        "Warning color."
+      ],
+      "light": "#b38a00",
+      "dark": "#ffe880",
+      "highContrast": "#503d00"
+    },
+    "info": {
+      "doc": [
+        "Info color."
+      ],
+      "light": "#0d6b7b",
+      "dark": "#7dd8e8",
+      "highContrast": "#0f4855"
+    },
+    "badgeSuccessText": {
+      "doc": [
+        "Success badge text."
+      ],
+      "light": "#1faa63",
+      "dark": "#5dc896",
+      "highContrast": "#065f46"
+    },
+    "badgeSuccessBackground": {
+      "doc": [
+        "Success badge background."
+      ],
+      "light": "#e0f2ec",
+      "dark": "#062b1a",
+      "highContrast": "#ffffff"
+    },
+    "badgePendingText": {
+      "doc": [
+        "Pending badge text."
+      ],
+      "light": "#b38a00",
+      "dark": "#ffe880",
+      "highContrast": "#503d00"
+    },
+    "badgePendingBackground": {
+      "doc": [
+        "Pending badge background."
+      ],
+      "light": "#fff8d6",
+      "dark": "#2e2200",
+      "highContrast": "#ffffff"
+    },
+    "badgeErrorText": {
+      "doc": [
+        "Error badge text."
+      ],
+      "light": "#d32f2f",
+      "dark": "#f47272",
+      "highContrast": "#b91c1c"
+    },
+    "badgeErrorBackground": {
+      "doc": [
+        "Error badge background."
+      ],
+      "light": "#fdecea",
+      "dark": "#330d0d",
+      "highContrast": "#ffffff"
+    },
+    "badgeInfoText": {
+      "doc": [
+        "Info badge text."
+      ],
+      "light": "#0d6b7b",
+      "dark": "#7dd8e8",
+      "highContrast": "#0f4855"
+    },
+    "badgeInfoBackground": {
+      "doc": [
+        "Info badge background."
+      ],
+      "light": "#ffffff",
+      "dark": "#061f24",
+      "highContrast": "#ffffff"
+    },
+    "badgeNeutralText": {
+      "doc": [
+        "Neutral badge text."
+      ],
+      "light": "#898989",
+      "dark": "#b8bdc4",
+      "highContrast": "#000000"
+    },
+    "badgeNeutralBackground": {
+      "doc": [
+        "Neutral badge background."
+      ],
+      "light": "#eeeeee",
+      "dark": "#212529",
+      "highContrast": "#ffffff"
+    },
+    "badgeSubmittedText": {
+      "doc": [
+        "Submitted badge text."
+      ],
+      "light": "#0e9db0",
+      "dark": "#67d2e1",
+      "highContrast": "#0f4855"
+    },
+    "badgeSubmittedBackground": {
+      "doc": [
+        "Submitted badge background."
+      ],
+      "light": "#d0f0f5",
+      "dark": "#0a1733",
+      "highContrast": "#ffffff"
+    },
+    "badgeInReviewText": {
+      "doc": [
+        "In review badge text."
+      ],
+      "light": "#1a56d6",
+      "dark": "#93c5fd",
+      "highContrast": "#1e3a8a"
+    },
+    "badgeInReviewBackground": {
+      "doc": [
+        "In review badge background."
+      ],
+      "light": "#e3edff",
+      "dark": "#0a1733",
+      "highContrast": "#ffffff"
+    },
+    "badgeApprovedText": {
+      "doc": [
+        "Approved badge text."
+      ],
+      "light": "#059669",
+      "dark": "#34d399",
+      "highContrast": "#065f46"
+    },
+    "badgeApprovedBackground": {
+      "doc": [
+        "Approved badge background."
+      ],
+      "light": "#e0f2ec",
+      "dark": "#064e3b",
+      "highContrast": "#ffffff"
+    },
+    "badgeEscalatedText": {
+      "doc": [
+        "Escalated badge text."
+      ],
+      "light": "#f57c00",
+      "dark": "#fb923c",
+      "highContrast": "#7c2d12"
+    },
+    "badgeEscalatedBackground": {
+      "doc": [
+        "Escalated badge background."
+      ],
+      "light": "#fef0e3",
+      "dark": "#2e1800",
+      "highContrast": "#ffffff"
+    },
+    "badgeOnHoldText": {
+      "doc": [
+        "On hold badge text."
+      ],
+      "light": "#6747c7",
+      "dark": "#a78bfa",
+      "highContrast": "#4c1d95"
+    },
+    "badgeOnHoldBackground": {
+      "doc": [
+        "On hold badge background."
+      ],
+      "light": "#ede9ff",
+      "dark": "#1a0f38",
+      "highContrast": "#ffffff"
+    },
+    "tooltipBackground": {
+      "doc": [
+        "Tooltip surface."
+      ],
+      "light": "#222222",
+      "dark": "#ffffff",
+      "highContrast": "#000000"
+    },
+    "tooltipText": {
+      "doc": [
+        "Tooltip text."
+      ],
+      "light": "#ffffff",
+      "dark": "#111111",
+      "highContrast": "#ffffff"
     }
   },
   "dimensions": {
-    "space0": 0,
-    "space1": 1,
-    "space2": 2,
-    "space4": 4,
-    "space6": 6,
-    "space8": 8,
-    "space12": 12,
-    "space16": 16,
-    "space20": 20,
-    "space24": 24,
-    "space32": 32,
-    "space40": 40,
-    "radiusMd": 4,
-    "radiusXl": 8,
-    "radius2xl": 12,
-    "radius3xl": 16,
-    "radiusFull": 9999,
-    "buttonHeightSmall": 28,
-    "buttonHeightMedium": 36,
-    "buttonHeightLarge": 48,
-    "buttonHeightExtraLarge": 56,
-    "inputWidth": 361,
-    "inputHeight": 52,
-    "textAreaHeight": 128,
-    "checkboxDefault": 16,
-    "checkboxLarge": 24,
-    "radioDefault": 16,
-    "radioLarge": 20,
-    "toggleWidth": 50.4,
-    "toggleHeight": 28,
-    "toggleThumb": 22.4,
-    "cardWidth": 343,
-    "cardHeight": 200,
-    "cardImageHeight": 160,
-    "dialogWidth": 324,
-    "snackbarWidth": 361,
-    "tabStripWidth": 451,
-    "tabBadgeMinWidth": 16,
-    "tabBadgeWidth": 24,
-    "listItemWidth": 400,
-    "listSlotSize": 40,
-    "accordionWidth": 400,
-    "progressWidth": 339,
-    "progressLabelWidth": 40,
-    "progressSegmentHeight": 6,
-    "stepperWidth": 393,
-    "avatarSize16": 16,
-    "avatarSize20": 20,
-    "avatarSize24": 24,
-    "avatarSize32": 32,
-    "avatarSize40": 40,
-    "avatarSize48": 48,
-    "avatarSize56": 56,
-    "avatarIconExtraSmall": 11.2,
-    "avatarIconSmall": 14,
-    "avatarIconMedium": 16,
-    "avatarIconLarge": 24,
-    "avatarIconExtraLarge": 28,
-    "tooltipWidth": 320,
-    "tooltipTitleWidth": 72,
-    "tooltipArrowWidth": 28,
-    "tooltipArrowHeight": 6,
-    "paginationItemSize": 36,
-    "navigationDrawerWidth": 320,
-    "tapTargetMin": 48,
-    "transparentAlpha": 0,
-    "elevationAlpha": 31,
-    "raisedAlpha": 13,
-    "controlBorderWidth": 1,
-    "emphasizedBorderWidth": 1.5,
-    "inputDisabledBorderWidth": 1.6,
-    "progressStrokeWidth": 2,
-    "focusRingSpread": 3,
-    "elevationBlur": 15,
-    "elevationOffsetY": 10,
-    "elevationSpread": -3,
-    "cardShadowBlur": 8,
-    "cardShadowOffsetY": 2,
-    "dropdownMenuWidth": 362,
-    "iconButtonMedium": 36,
-    "iconSizeMedium": 20,
-    "snackbarShadowBlur": 7.5
+    "space0": {
+      "doc": [
+        "No spacing."
+      ],
+      "value": 0
+    },
+    "space1": {
+      "doc": [
+        "1px spacing."
+      ],
+      "value": 1
+    },
+    "space2": {
+      "doc": [
+        "2px spacing."
+      ],
+      "value": 2
+    },
+    "space4": {
+      "doc": [
+        "4px spacing."
+      ],
+      "value": 4
+    },
+    "space6": {
+      "doc": [
+        "6px spacing."
+      ],
+      "value": 6
+    },
+    "space8": {
+      "doc": [
+        "8px spacing."
+      ],
+      "value": 8
+    },
+    "space10": {
+      "doc": [
+        "10px spacing."
+      ],
+      "value": 10
+    },
+    "space12": {
+      "doc": [
+        "12px spacing."
+      ],
+      "value": 12
+    },
+    "space16": {
+      "doc": [
+        "16px spacing."
+      ],
+      "value": 16
+    },
+    "space20": {
+      "doc": [
+        "20px spacing."
+      ],
+      "value": 20
+    },
+    "space24": {
+      "doc": [
+        "24px spacing."
+      ],
+      "value": 24
+    },
+    "space32": {
+      "doc": [
+        "32px spacing."
+      ],
+      "value": 32
+    },
+    "space40": {
+      "doc": [
+        "40px spacing."
+      ],
+      "value": 40
+    },
+    "radiusSm": {
+      "doc": [
+        "Small radius."
+      ],
+      "value": 2
+    },
+    "radiusMd": {
+      "doc": [
+        "Medium radius."
+      ],
+      "value": 4
+    },
+    "radiusLg": {
+      "doc": [
+        "Large radius. Figma's compact Text Input field radius."
+      ],
+      "value": 6
+    },
+    "radiusXl": {
+      "doc": [
+        "XL radius."
+      ],
+      "value": 8
+    },
+    "radius2xl": {
+      "doc": [
+        "2XL radius."
+      ],
+      "value": 12
+    },
+    "radius3xl": {
+      "doc": [
+        "3XL radius."
+      ],
+      "value": 16
+    },
+    "radius4xl": {
+      "doc": [
+        "4XL radius."
+      ],
+      "value": 24
+    },
+    "radiusFull": {
+      "doc": [
+        "Full radius."
+      ],
+      "value": 9999
+    },
+    "buttonHeightSmall": {
+      "doc": [
+        "Small button height."
+      ],
+      "value": 28
+    },
+    "buttonHeightMedium": {
+      "doc": [
+        "Medium button height."
+      ],
+      "value": 36
+    },
+    "buttonHeightLarge": {
+      "doc": [
+        "Large button height."
+      ],
+      "value": 48
+    },
+    "buttonHeightExtraLarge": {
+      "doc": [
+        "Extra large button height."
+      ],
+      "value": 56
+    },
+    "inputWidth": {
+      "doc": [
+        "Figma input width."
+      ],
+      "value": 361
+    },
+    "inputHeight": {
+      "doc": [
+        "Figma input height."
+      ],
+      "value": 52
+    },
+    "inputHeightCompact": {
+      "doc": [
+        "Figma compact Text Input field height (mobile-density fields)."
+      ],
+      "value": 32
+    },
+    "textAreaHeight": {
+      "doc": [
+        "Figma text area content height."
+      ],
+      "value": 128
+    },
+    "checkboxDefault": {
+      "doc": [
+        "Default checkbox size."
+      ],
+      "value": 16
+    },
+    "checkboxLarge": {
+      "doc": [
+        "Large checkbox size."
+      ],
+      "value": 24
+    },
+    "radioDefault": {
+      "doc": [
+        "Default radio size."
+      ],
+      "value": 16
+    },
+    "radioLarge": {
+      "doc": [
+        "Large radio size."
+      ],
+      "value": 20
+    },
+    "toggleWidth": {
+      "doc": [
+        "Toggle width."
+      ],
+      "value": 50.4
+    },
+    "toggleHeight": {
+      "doc": [
+        "Toggle height."
+      ],
+      "value": 28
+    },
+    "toggleThumb": {
+      "doc": [
+        "Toggle thumb size."
+      ],
+      "value": 22.4
+    },
+    "cardWidth": {
+      "doc": [
+        "Card width."
+      ],
+      "value": 343
+    },
+    "cardHeight": {
+      "doc": [
+        "Card height."
+      ],
+      "value": 200
+    },
+    "cardImageHeight": {
+      "doc": [
+        "Card image height."
+      ],
+      "value": 160
+    },
+    "dialogWidth": {
+      "doc": [
+        "Dialog width."
+      ],
+      "value": 300
+    },
+    "snackbarWidth": {
+      "doc": [
+        "Snackbar width."
+      ],
+      "value": 361
+    },
+    "tabStripWidth": {
+      "doc": [
+        "Figma tab strip width."
+      ],
+      "value": 451
+    },
+    "tabBadgeMinWidth": {
+      "doc": [
+        "Minimum tab badge width."
+      ],
+      "value": 16
+    },
+    "tabBadgeWidth": {
+      "doc": [
+        "Default tab badge width."
+      ],
+      "value": 24
+    },
+    "listItemWidth": {
+      "doc": [
+        "Figma list item width."
+      ],
+      "value": 400
+    },
+    "listSlotSize": {
+      "doc": [
+        "List leading slot size."
+      ],
+      "value": 40
+    },
+    "accordionWidth": {
+      "doc": [
+        "Figma accordion width."
+      ],
+      "value": 400
+    },
+    "progressWidth": {
+      "doc": [
+        "Figma progress bar width."
+      ],
+      "value": 339
+    },
+    "progressLabelWidth": {
+      "doc": [
+        "Figma progress label width."
+      ],
+      "value": 40
+    },
+    "progressSegmentHeight": {
+      "doc": [
+        "Progress and step segment height."
+      ],
+      "value": 6
+    },
+    "stepperWidth": {
+      "doc": [
+        "Figma stepper width."
+      ],
+      "value": 393
+    },
+    "avatarSize16": {
+      "doc": [
+        "16px avatar size."
+      ],
+      "value": 16
+    },
+    "avatarSize20": {
+      "doc": [
+        "20px avatar size."
+      ],
+      "value": 20
+    },
+    "avatarSize24": {
+      "doc": [
+        "24px avatar size."
+      ],
+      "value": 24
+    },
+    "avatarSize32": {
+      "doc": [
+        "32px avatar size."
+      ],
+      "value": 32
+    },
+    "avatarSize40": {
+      "doc": [
+        "40px avatar size."
+      ],
+      "value": 40
+    },
+    "avatarSize48": {
+      "doc": [
+        "48px avatar size."
+      ],
+      "value": 48
+    },
+    "avatarSize56": {
+      "doc": [
+        "56px avatar size."
+      ],
+      "value": 56
+    },
+    "avatarIconExtraSmall": {
+      "doc": [
+        "16px avatar icon slot."
+      ],
+      "value": 11.2
+    },
+    "avatarIconSmall": {
+      "doc": [
+        "Small avatar icon size."
+      ],
+      "value": 14
+    },
+    "avatarIconMedium": {
+      "doc": [
+        "Medium avatar icon size."
+      ],
+      "value": 16
+    },
+    "avatarIconLarge": {
+      "doc": [
+        "Large avatar icon size."
+      ],
+      "value": 24
+    },
+    "avatarIconExtraLarge": {
+      "doc": [
+        "Extra large avatar icon size."
+      ],
+      "value": 28
+    },
+    "tooltipWidth": {
+      "doc": [
+        "Tooltip panel width."
+      ],
+      "value": 320
+    },
+    "tooltipTitleWidth": {
+      "doc": [
+        "Compact title-only tooltip width."
+      ],
+      "value": 72
+    },
+    "tooltipArrowWidth": {
+      "doc": [
+        "Tooltip arrow width."
+      ],
+      "value": 28
+    },
+    "tooltipArrowHeight": {
+      "doc": [
+        "Tooltip arrow height."
+      ],
+      "value": 6
+    },
+    "paginationItemSize": {
+      "doc": [
+        "Pagination item frame."
+      ],
+      "value": 36
+    },
+    "navigationDrawerWidth": {
+      "doc": [
+        "Navigation drawer width."
+      ],
+      "value": 320
+    },
+    "tapTargetMin": {
+      "doc": [
+        "Minimum accessible touch target size."
+      ],
+      "value": 48
+    },
+    "transparentAlpha": {
+      "doc": [
+        "Transparent alpha channel."
+      ],
+      "value": 0,
+      "type": "int"
+    },
+    "elevationAlpha": {
+      "doc": [
+        "Elevation alpha channel."
+      ],
+      "value": 31,
+      "type": "int"
+    },
+    "raisedAlpha": {
+      "doc": [
+        "Raised alpha channel."
+      ],
+      "value": 13,
+      "type": "int"
+    },
+    "controlBorderWidth": {
+      "doc": [
+        "Standard control border width."
+      ],
+      "value": 1
+    },
+    "emphasizedBorderWidth": {
+      "doc": [
+        "Emphasized control border width."
+      ],
+      "value": 1.5
+    },
+    "inputDisabledBorderWidth": {
+      "doc": [
+        "Disabled input border width from Figma text input variants."
+      ],
+      "value": 1.6
+    },
+    "progressStrokeWidth": {
+      "doc": [
+        "Circular progress stroke width."
+      ],
+      "value": 2
+    },
+    "focusRingSpread": {
+      "doc": [
+        "Focus ring spread radius."
+      ],
+      "value": 3
+    },
+    "elevationBlur": {
+      "doc": [
+        "Overlay elevation blur radius."
+      ],
+      "value": 15
+    },
+    "elevationOffsetY": {
+      "doc": [
+        "Overlay elevation y-offset."
+      ],
+      "value": 10
+    },
+    "elevationSpread": {
+      "doc": [
+        "Overlay elevation spread radius."
+      ],
+      "value": -3
+    },
+    "cardShadowBlur": {
+      "doc": [
+        "Card elevation blur radius."
+      ],
+      "value": 8
+    },
+    "cardShadowOffsetY": {
+      "doc": [
+        "Card elevation y-offset."
+      ],
+      "value": 2
+    },
+    "dropdownMenuWidth": {
+      "doc": [
+        "Dropdown open menu width."
+      ],
+      "value": 362
+    },
+    "iconButtonMedium": {
+      "doc": [
+        "Medium icon button frame."
+      ],
+      "value": 36
+    },
+    "iconSizeMedium": {
+      "doc": [
+        "Medium icon size."
+      ],
+      "value": 20
+    },
+    "snackbarShadowBlur": {
+      "doc": [
+        "Snackbar shadow blur radius."
+      ],
+      "value": 7.5
+    }
   },
   "typography": {
     "fontFamily": "Google Sans",
-    "body1Size": 15,
-    "body1LineHeight": 20,
-    "body2Size": 14,
-    "body2LineHeight": 22,
-    "caption1Size": 12,
-    "caption1LineHeight": 16,
-    "title1Size": 17,
-    "title1LineHeight": 24,
-    "heading2Size": 22,
-    "heading2LineHeight": 32,
-    "heading3Size": 26,
-    "heading3LineHeight": 36,
-    "desktopTitle1Size": 18,
-    "desktopTitle1LineHeight": 28,
-    "letterSpacing": 0
+    "styles": {
+      "bottomNavigationLabel": {
+        "doc": [
+          "Bottom Navigation label (Figma: 12px/18px regular, +0.2 tracking)."
+        ],
+        "fontSize": 12,
+        "lineHeight": 18,
+        "fontWeight": 400,
+        "letterSpacing": 0.2,
+        "overridable": true
+      },
+      "fieldLabel": {
+        "doc": [
+          "Input and selection-field label (Figma: 16px/20px regular)."
+        ],
+        "base": "body1",
+        "fontSize": 16,
+        "lineHeight": 20,
+        "fontWeight": 400,
+        "overridable": true
+      },
+      "compactLabel": {
+        "doc": [
+          "Compact component label (Figma: 16px/20px regular)."
+        ],
+        "base": "body1",
+        "fontSize": 16,
+        "lineHeight": 20,
+        "fontWeight": 400,
+        "overridable": true
+      },
+      "compactDescription": {
+        "doc": [
+          "Compact component description (Figma: 14px/22px regular)."
+        ],
+        "base": "body2",
+        "fontSize": 14,
+        "lineHeight": 22,
+        "fontWeight": 400,
+        "overridable": true
+      },
+      "body1": {
+        "doc": [
+          "Mobile body 1 style."
+        ],
+        "fontSize": 16,
+        "lineHeight": 20,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "body2": {
+        "doc": [
+          "Desktop body 2 style."
+        ],
+        "fontSize": 14,
+        "lineHeight": 22,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "caption1": {
+        "doc": [
+          "Caption style."
+        ],
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "caption2": {
+        "doc": [
+          "Desktop caption 2 style."
+        ],
+        "fontSize": 11,
+        "lineHeight": 16,
+        "fontWeight": 400,
+        "letterSpacing": 0.3,
+        "overridable": true
+      },
+      "mobileCaption2": {
+        "doc": [
+          "Mobile caption 2 style."
+        ],
+        "fontSize": 11,
+        "lineHeight": 20,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "mobileDisplay1": {
+        "doc": [
+          "Mobile display 1 style used by numeric error-state codes."
+        ],
+        "fontSize": 36,
+        "lineHeight": 44,
+        "fontWeight": 500,
+        "letterSpacing": -2,
+        "overridable": true
+      },
+      "display2": {
+        "doc": [
+          "Desktop display 2 style."
+        ],
+        "fontSize": 44,
+        "lineHeight": 56,
+        "fontWeight": 700,
+        "letterSpacing": -0.3,
+        "overridable": true
+      },
+      "heading4": {
+        "doc": [
+          "Desktop heading 4 style."
+        ],
+        "fontSize": 24,
+        "lineHeight": 32,
+        "fontWeight": 500,
+        "letterSpacing": -0.1,
+        "overridable": true
+      },
+      "snackbarCaption": {
+        "doc": [
+          "Snackbar caption style."
+        ],
+        "fontSize": 12,
+        "lineHeight": 18,
+        "fontWeight": 400,
+        "letterSpacing": 0.2,
+        "overridable": true
+      },
+      "title1": {
+        "doc": [
+          "Mobile title style."
+        ],
+        "fontSize": 18,
+        "lineHeight": 24,
+        "fontWeight": 500,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "heading1": {
+        "doc": [
+          "Mobile heading 1 style."
+        ],
+        "fontSize": 26,
+        "lineHeight": 28,
+        "fontWeight": 500,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "timePickerLabel": {
+        "doc": [
+          "Figma Time Picker title and clock-label style."
+        ],
+        "fontSize": 16,
+        "lineHeight": 26,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": false
+      },
+      "timePickerPeriod": {
+        "doc": [
+          "Figma Time Picker AM/PM selector style."
+        ],
+        "fontSize": 18,
+        "lineHeight": 28,
+        "fontWeight": 500,
+        "letterSpacing": 0,
+        "overridable": false
+      },
+      "buttonSmallLabel": {
+        "doc": [
+          "Figma small-button label style."
+        ],
+        "fontSize": 14,
+        "lineHeight": 24,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": false
+      },
+      "heading2": {
+        "doc": [
+          "Mobile heading 2 style."
+        ],
+        "fontSize": 24,
+        "lineHeight": 32,
+        "fontWeight": 500,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "desktopHeading2": {
+        "doc": [
+          "Desktop heading 2 style."
+        ],
+        "fontSize": 28,
+        "lineHeight": 40,
+        "fontWeight": 700,
+        "letterSpacing": -0.2,
+        "overridable": true
+      },
+      "heading3": {
+        "doc": [
+          "Mobile heading 3 style."
+        ],
+        "fontSize": 22,
+        "lineHeight": 36,
+        "fontWeight": 700,
+        "letterSpacing": -0.5,
+        "overridable": true
+      },
+      "desktopTitle1": {
+        "doc": [
+          "Desktop title style."
+        ],
+        "fontSize": 18,
+        "lineHeight": 28,
+        "fontWeight": 500,
+        "letterSpacing": 0,
+        "overridable": true
+      },
+      "sidePanelTitle": {
+        "doc": [
+          "Side panel title style from Figma `1165:2587`."
+        ],
+        "fontSize": 20,
+        "lineHeight": 32,
+        "fontWeight": 500,
+        "letterSpacing": -0.1,
+        "overridable": false
+      },
+      "sidePanelBody": {
+        "doc": [
+          "Side panel content style from Figma `1165:2587`."
+        ],
+        "fontSize": 16,
+        "lineHeight": 26,
+        "fontWeight": 400,
+        "letterSpacing": 0,
+        "overridable": false
+      }
+    }
   },
   "motion": {
     "fastMs": 120,
-    "normalMs": 180,
-    "reducedMs": 0
+    "normalMs": 180
   }
 }

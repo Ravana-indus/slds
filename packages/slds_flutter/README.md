@@ -34,7 +34,53 @@
 
 Every component lives in `lib/src/components/` as one file per component, named `slds_<component>.dart` (for example `slds_button.dart`, `slds_date_picker.dart`). Each file's top-doc comment cites the Figma node ID it was built from (for example `` Figma-backed top navigation bar (`346:3816`) ``), so you can jump straight from a component to its design source. All public widgets are re-exported from the single package entry point `lib/slds_flutter.dart` — that file is the fastest way to see the full component inventory at a glance.
 
-Design tokens (color, spacing, typography, radius) live in `lib/src/tokens/slds_tokens.dart` and are consumed via `context.slds` (an `SldsTheme` inherited widget) inside any component. Never hardcode a color/size in a component — add or reuse a token instead.
+Design tokens (color, spacing, typography, radius) are consumed via `context.slds` inside any component. Never hardcode a color/size in a component — add or reuse a token instead. See [Design Tokens](#design-tokens) for how to change or extend them.
+
+## Design Tokens
+
+`tokens/slds_alpha.tokens.json` is the **single source of truth**. `lib/src/tokens/slds_tokens.dart` is generated from it and must never be hand-edited — a header comment says so, and CI fails the build on drift.
+
+To change or add a token:
+
+```bash
+# 1. edit tokens/slds_alpha.tokens.json
+# 2. regenerate
+cd packages/slds_flutter
+dart run tool/generate_tokens.dart
+```
+
+`dart run tool/generate_tokens.dart --check` verifies the committed Dart matches the JSON without writing; this runs in CI.
+
+### Applying project branding
+
+Branding is a token change, not a component change. Two supported routes:
+
+**Via Material theming** (recommended — tokens travel with `Theme.of(context)`, so Material widgets inherit the same values):
+
+```dart
+final brand = SldsTokenSet.light().copyWith(
+  colors: SldsColorTokens.light().copyWith(
+    buttonPrimaryBackground: const Color(0xff8d153a),
+  ),
+  typography: const SldsTypographyTokens(fontFamily: 'Inter'),
+);
+
+MaterialApp(
+  theme: SldsThemeExtension.materialTheme(brand),
+  darkTheme: SldsThemeExtension.materialTheme(
+    SldsTokenSet.dark(),
+    brightness: Brightness.dark,
+  ),
+);
+```
+
+**Via an explicit wrapper**, which takes precedence over the theme extension when both are present:
+
+```dart
+SldsTheme(data: brand, child: child)
+```
+
+Dimensions are overridden by name: `SldsDimensionTokens(overrides: {'inputHeight': 48})`.
 
 ## Widgetbook
 
@@ -50,10 +96,6 @@ flutter run -d chrome --web-port 7357
 Then use the left sidebar tree or the search box to find a component (search matches both the category and the widget class name, e.g. `SldsButton`). Each leaf node under a component is a "use case" — a specific configuration/state of that widget, defined in `widgetbook/lib/use_cases/<component>_use_cases.dart`. Editing or adding a use case there is the way to add new catalog entries; each `@widgetbook.UseCase` annotation can carry a `designLink` pointing back at the relevant Figma node.
 
 A hosted build also deploys via Vercel (see `widgetbook/vercel.json`); check the Vercel project dashboard for the current preview URL.
-
-## Token Source
-
-`tokens/slds_alpha.tokens.json` is the source token file. Dart token constants in `lib/src/tokens/` are generated derivatives and must not be edited independently.
 
 ## Modes
 

@@ -1,6 +1,7 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
 import '../tokens/slds_tokens.dart';
+import 'slds_theme_extension.dart';
 
 /// Makes SLDS tokens available to the widget subtree.
 class SldsTheme extends InheritedWidget {
@@ -10,10 +11,18 @@ class SldsTheme extends InheritedWidget {
   /// Active token set.
   final SldsTokenSet data;
 
-  /// Reads the nearest token set, falling back to light tokens.
+  /// Reads the active token set.
+  ///
+  /// Resolution order: the nearest [SldsTheme], then an [SldsThemeExtension]
+  /// registered on the ambient Material theme, then light tokens. The middle
+  /// step lets host applications configure SLDS entirely through
+  /// `MaterialApp.theme` without also wrapping the tree in [SldsTheme].
   static SldsTokenSet of(BuildContext context) {
     final theme = context.dependOnInheritedWidgetOfExactType<SldsTheme>();
-    return theme?.data ?? SldsTokenSet.light();
+    if (theme != null) return theme.data;
+    final fromMaterial = Theme.of(context).sldsTokens;
+    if (fromMaterial != null) return fromMaterial;
+    return SldsTokenSet.light();
   }
 
   @override
