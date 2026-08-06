@@ -21,11 +21,15 @@ void main() {
       ),
     ));
 
+    // The 68px source height is now a minimum carried by a ConstrainedBox so
+    // the snackbar can grow at large text sizes, so match on the width box and
+    // assert the height as a floor.
     final snackbar = find.byWidgetPredicate(
-      (widget) =>
-          widget is SizedBox && widget.width == 361 && widget.height == 68,
+      (widget) => widget is SizedBox && widget.width == 361,
     );
-    expect(tester.getSize(snackbar), const Size(361, 68));
+    final snackbarSize = tester.getSize(snackbar.first);
+    expect(snackbarSize.width, 361);
+    expect(snackbarSize.height, greaterThanOrEqualTo(68));
     final titleStyle = tester.widget<Text>(find.text('Title Text')).style!;
     expect(titleStyle.fontSize, 14);
     expect(titleStyle.height, closeTo(22 / 14, .0001));

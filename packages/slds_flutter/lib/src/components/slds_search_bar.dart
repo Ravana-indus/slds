@@ -184,7 +184,9 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
             children: [
               AnimatedContainer(
                 duration: tokens.motion.fast,
-                height: dimensions.inputHeight,
+                constraints: BoxConstraints(
+                    minHeight: MediaQuery.textScalerOf(context)
+                        .scale(dimensions.inputHeight)),
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
                   color: fieldFill,
@@ -258,7 +260,8 @@ class _SldsSearchBarState extends State<SldsSearchBar> {
                             onTap: () =>
                                 widget.onSuggestionSelected?.call(suggestion),
                             child: SizedBox(
-                              height: 38,
+                              height:
+                                  MediaQuery.textScalerOf(context).scale(38),
                               child: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 8),

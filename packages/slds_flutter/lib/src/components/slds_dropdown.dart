@@ -207,7 +207,8 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
           onTap: _enabled ? _toggleOverlay : null,
           child: AnimatedContainer(
             duration: tokens.motion.fast,
-            height: dimensions.inputHeight,
+            height: MediaQuery.textScalerOf(context)
+                .scale(dimensions.inputHeight),
             padding: EdgeInsets.symmetric(horizontal: dimensions.space8),
             decoration: BoxDecoration(
               color: _enabled ? colors.surfaceCard : colors.disabledBackground,
@@ -306,7 +307,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
     final tokens = context.slds;
     final dimensions = tokens.dimensions;
     return SizedBox(
-      height: 44,
+      height: MediaQuery.textScalerOf(context).scale(44),
       child: TextField(
         controller: _searchController,
         readOnly: readOnly,
@@ -358,7 +359,7 @@ class _SldsDropdownState<T> extends State<SldsDropdown<T>> {
         borderRadius: BorderRadius.circular(dimensions.radiusXl),
         child: Container(
           width: double.infinity,
-          height: 38,
+          height: MediaQuery.textScalerOf(context).scale(38),
           alignment: Alignment.centerLeft,
           padding: EdgeInsets.symmetric(horizontal: dimensions.space12),
           decoration: BoxDecoration(

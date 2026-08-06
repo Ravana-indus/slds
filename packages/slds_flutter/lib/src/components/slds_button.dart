@@ -192,6 +192,13 @@ class _SldsButtonState extends State<SldsButton> {
         Text(
           widget.label!,
           style: textStyle.copyWith(color: style.foreground),
+          // A button label is a single line that may be ellipsised; wrapping
+          // it would reflow the surrounding layout rather than the button.
+          // Height still grows with the text scale via the container's
+          // minimum, so larger accessibility sizes are not clipped.
+          maxLines: 1,
+          softWrap: false,
+          overflow: TextOverflow.ellipsis,
         );
     return Semantics(
       button: true,
@@ -218,7 +225,10 @@ class _SldsButtonState extends State<SldsButton> {
           onTap: enabled ? widget.onPressed : null,
           child: AnimatedContainer(
             duration: tokens.motion.fast,
-            height: height,
+            // The Figma height is a minimum, not a cap: at accessibility text
+            // sizes the label must be able to push the button taller instead
+            // of being clipped by it.
+            constraints: BoxConstraints(minHeight: height),
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
             decoration: BoxDecoration(
               color: style.background,
@@ -262,11 +272,10 @@ class _SldsButtonState extends State<SldsButton> {
                         padding: EdgeInsets.symmetric(
                           horizontal: tokens.dimensions.space6,
                         ),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.center,
-                          child: content,
-                        ),
+                        // Deliberately not a scale-down FittedBox: shrinking
+                        // the label to fit would silently undo the larger text
+                        // size the user asked for. The button grows instead.
+                        child: content,
                       ),
                     ),
                     if (widget.trailing != null &&

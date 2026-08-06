@@ -134,8 +134,13 @@ class _SldsAccordionState extends State<SldsAccordion> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(
-                          height: dimensions.iconButtonMedium,
+                        ConstrainedBox(
+                          // The header must be at least as tall as its icon
+                          // button, but the title has to be able to push it
+                          // taller at large text sizes.
+                          constraints: BoxConstraints(
+                            minHeight: dimensions.iconButtonMedium,
+                          ),
                           child: Row(
                             children: [
                               Expanded(

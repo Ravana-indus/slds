@@ -276,7 +276,7 @@ class _SldsInputState extends State<SldsInput> {
               SizedBox(height: dimensions.space4),
               AnimatedContainer(
                 duration: tokens.motion.fast,
-                height: fieldHeight,
+                height: MediaQuery.textScalerOf(context).scale(fieldHeight),
                 padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                 decoration: BoxDecoration(
                   color:

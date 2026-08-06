@@ -70,60 +70,63 @@ class SldsSnackbar extends StatelessWidget {
         alignment: Alignment.topLeft,
         child: SizedBox(
           width: width ?? tokens.dimensions.snackbarWidth,
-          height: border == null ? 68 : 70,
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: tokens.dimensions.space16,
-              vertical: tokens.dimensions.space12,
-            ),
-            decoration: BoxDecoration(
-              // Figma fills the snackbar with the raised grey surface.
-              color: disabled
-                  ? tokens.colors.disabledBackground
-                  : tokens.colors.surfaceRaised,
-              borderRadius: BorderRadius.circular(tokens.dimensions.radius2xl),
-              border: border == null ? null : Border.all(color: border),
-              boxShadow: shadows,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        locale: Localizations.maybeLocaleOf(context),
-                        style:
-                            tokens.typography.body2.copyWith(color: titleColor),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (description != null) ...[
-                        SizedBox(height: tokens.dimensions.space4),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: border == null ? 68 : 70),
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: tokens.dimensions.space16,
+                vertical: tokens.dimensions.space12,
+              ),
+              decoration: BoxDecoration(
+                // Figma fills the snackbar with the raised grey surface.
+                color: disabled
+                    ? tokens.colors.disabledBackground
+                    : tokens.colors.surfaceRaised,
+                borderRadius:
+                    BorderRadius.circular(tokens.dimensions.radius2xl),
+                border: border == null ? null : Border.all(color: border),
+                boxShadow: shadows,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          description!,
+                          title,
                           locale: Localizations.maybeLocaleOf(context),
-                          style: tokens.typography.snackbarCaption.copyWith(
-                            color: tokens.colors.textSecondary,
-                          ),
+                          style: tokens.typography.body2
+                              .copyWith(color: titleColor),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
+                        if (description != null) ...[
+                          SizedBox(height: tokens.dimensions.space4),
+                          Text(
+                            description!,
+                            locale: Localizations.maybeLocaleOf(context),
+                            style: tokens.typography.snackbarCaption.copyWith(
+                              color: tokens.colors.textSecondary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-                if (actionLabel != null) ...[
-                  SizedBox(width: tokens.dimensions.space16),
-                  SldsButton.label(
-                    label: actionLabel!,
-                    size: SldsButtonSize.medium,
-                    onPressed: onAction,
-                  ),
+                  if (actionLabel != null) ...[
+                    SizedBox(width: tokens.dimensions.space16),
+                    SldsButton.label(
+                      label: actionLabel!,
+                      size: SldsButtonSize.medium,
+                      onPressed: onAction,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

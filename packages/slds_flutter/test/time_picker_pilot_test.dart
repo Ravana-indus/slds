@@ -58,7 +58,11 @@ void main() {
         tester.getSize(find.bySemanticsLabel('Hour 12')), const Size(48, 48));
     expect(find.text('Cancel'), findsOneWidget);
     expect(find.text('Apply'), findsOneWidget);
-    expect(tester.getSize(find.byType(SldsButton).first), const Size(109, 28));
+    // 28 is now a minimum that scales with the user's text size rather than a
+    // hard height, so the label is never clipped at accessibility sizes.
+    final actionSize = tester.getSize(find.byType(SldsButton).first);
+    expect(actionSize.width, 109);
+    expect(actionSize.height, greaterThanOrEqualTo(28));
     expect(find.bySemanticsLabel('Hour 12'), findsOneWidget);
     expect(find.bySemanticsLabel('Hour 11'), findsOneWidget);
     expect(find.bySemanticsLabel('Hour 1'), findsOneWidget);

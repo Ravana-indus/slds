@@ -65,6 +65,11 @@ void main() {
           .resolve(<WidgetState>{}),
       SldsTokenSet.light().colors.textSecondary,
     );
-    expect(tester.getSize(find.byType(Container)), const Size(452, 60));
+    // 60 is now a minimum that scales with the user's text size rather than
+    // a hard height; the extra 2px is content that the old fixed height was
+    // clipping.
+    final bannerSize = tester.getSize(find.byType(Container));
+    expect(bannerSize.width, 452);
+    expect(bannerSize.height, greaterThanOrEqualTo(60));
   });
 }

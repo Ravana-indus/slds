@@ -51,7 +51,8 @@ class SldsNotificationBanner extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 452),
         child: Container(
-          height: 60,
+          constraints: BoxConstraints(
+              minHeight: MediaQuery.textScalerOf(context).scale(60)),
           padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
           decoration: BoxDecoration(
             color: style.background,

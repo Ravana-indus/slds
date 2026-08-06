@@ -149,7 +149,13 @@ class _SldsTextAreaState extends State<SldsTextArea> {
           SizedBox(height: dimensions.space4),
           AnimatedContainer(
             duration: tokens.motion.fast,
-            height: dimensions.textAreaHeight,
+            // The text area is a deliberately sized multi-line box, and its
+            // inner Expanded needs a bounded height, so the Figma height is
+            // scaled with the user's text size rather than replaced by a
+            // minimum. Without this the box keeps its 128px at 2x and shows
+            // half as many lines.
+            height: MediaQuery.textScalerOf(context)
+                .scale(dimensions.textAreaHeight),
             padding: EdgeInsets.all(dimensions.space8),
             decoration: BoxDecoration(
               color: disabled ? colors.disabledBackground : colors.surfaceCard,
